@@ -166,6 +166,50 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
 @keyframes thud{from{transform:rotate(-8deg) scale(2.2);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
 @media(max-width:600px){.acard{grid-template-columns:minmax(0,1fr)}.acard .pic{width:60%;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 끌어다 놓기 · 팀 */
+[data-drag]{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+[data-drag].sel{outline:3px solid var(--yel);outline-offset:2px}
+[data-drag].dragging{opacity:.3}
+.ghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg) scale(1.06);opacity:.95;box-shadow:0 10px 24px rgba(0,0,0,.45);margin:0}
+.hot{outline:3px solid var(--yel)!important;outline-offset:3px;background:rgba(246,213,108,.18)!important}
+g.hot{outline:none!important}
+g.hot ellipse,g.hot rect{stroke:#f6d56c!important;stroke-width:4!important;stroke-dasharray:none!important}
+.dropbox{border:3px dashed var(--yel);border-radius:14px;min-height:88px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Gaegu';font-weight:700;font-size:1.15em;color:var(--yel);padding:.4em;background:rgba(246,213,108,.05)}
+.tm{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tm .t{font-family:'Gaegu';font-weight:700;border:2px solid var(--faint);border-radius:999px;padding:0 .7em;min-height:40px;display:inline-flex;align-items:center;gap:.3em;white-space:nowrap}
+.tm .t.cur{background:var(--yel);color:var(--board2);border-color:var(--yel)}
+.tm .t.cur:after{content:'차례';font-size:.75em;background:var(--board2);color:var(--yel);border-radius:6px;padding:0 .3em}
+.tm button{min-height:40px;padding:0 .6em;font-size:.9em}
+header.top button{padding:0 .6em}
+header.top{gap:6px 10px}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:70;background:var(--paper);color:var(--onpaper);font-family:'Gaegu';font-weight:700;font-size:clamp(20px,1.8vw,32px);padding:.25em 1em;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.toast.ok{background:var(--grn)}.toast.no{background:var(--pink)}
+.opts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ocard{background:var(--paper);color:var(--onpaper);border:none;border-radius:14px;width:clamp(110px,12vw,150px);padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:'Gaegu';font-weight:700;font-size:1.05em;line-height:1.1;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.ocard svg{width:72%;aspect-ratio:1}
+.ocard:disabled{opacity:.3;box-shadow:none}
+.rid{display:flex;flex-direction:column;gap:12px}
+.hint{font-size:1.1em;margin:0}
+.hint b{font-family:'Gaegu';color:var(--yel)}
+.turnline{font-family:'Gaegu';font-weight:700;color:var(--dim)}
+.turnline em{font-size:1.15em}
+.lslot{border:2.5px dashed #b9a87a;border-radius:10px;min-height:52px;display:flex;align-items:center;justify-content:center;font-family:'Gaegu';font-weight:700;color:#9a8a5c;text-align:center;padding:.2em}
+.pool{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;grid-column:1/-1}
+.pchip{font-family:'Gaegu';font-weight:700;background:var(--paper);color:var(--onpaper);border:none;border-radius:12px;padding:.2em .9em;min-height:48px;font-size:1.1em;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.ord{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:center;height:100%}
+.ord .yc{text-align:center}
+.ord .yr{font-family:'Gaegu';font-weight:700;font-size:1.4em;color:var(--yel)}
+.ord .lslot{border-color:var(--yel);color:var(--dim);min-height:90px;background:rgba(0,0,0,.1)}
+.ord .lslot.ok,.law .lslot.ok{border-style:solid;color:var(--onpaper);background:var(--paper)}
+.qcard{background:var(--paper);color:var(--onpaper);border:none;border-radius:14px;padding:.5em 1em;font-family:'Gaegu';font-weight:700;font-size:1.25em;line-height:1.2;box-shadow:0 5px 0 rgba(0,0,0,.3);text-align:left;max-width:100%}
+.qcard small{display:block;font-size:.7em;color:#7b6a48}
+.eraboxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.eraboxes div{border:2px dashed var(--yel);border-radius:10px;min-height:56px;display:flex;align-items:center;justify-content:center;font-family:'Gaegu';font-weight:700;color:var(--yel);text-align:center}
+.yslot{display:inline-flex;min-width:6.5em;min-height:52px;vertical-align:middle;margin:0 .2em}
+.tset{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+@media(max-width:700px){.ord{grid-template-columns:minmax(0,1fr)}.toast{white-space:normal;width:90vw;text-align:center}}
 </style>
 </head>
 <body>
@@ -173,7 +217,7 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
 
 <div class="app"><div class="board">
 <header class="top">
- <div class="brand">똑똑 한국사 · 1단원 우리 역사의 시작</div>
+ <div class="brand">똑똑 한국사 1단원</div>
  <nav class="tabs" aria-label="수업 선택">
   <button data-go="ruler">① 시간 자</button>
   <button data-go="eras">② 시대 여행</button>
@@ -181,6 +225,7 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
   <button data-go="nations">④ 여러 나라</button>
   <button data-go="dogam">⑤ 유물 도감</button>
  </nav>
+ <div class="tm" id="teams" aria-label="팀 점수"></div>
  <button class="prog" data-go="dogam" id="prog">유물 0/19 · 도장 0/8</button>
  <button id="fs">전체 화면</button>
 </header>
@@ -205,13 +250,13 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
 
 <!-- ② 시대 여행 -->
 <section class="scene" id="eras">
- <h2><span class="tag">시대 여행 · 유물 찾기</span><span id="eTitle">구석기 시대에는 어떻게 살았을까?</span></h2>
+ <h2><span class="tag">시대 여행 · 유물 수수께끼</span><span id="eTitle">구석기 시대에는 어떻게 살았을까?</span></h2>
  <div class="eras" id="eBtns"></div>
  <div class="ewrap">
-  <div class="sbox" id="eBox"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" aria-label="시대 마을 그림, 반짝이는 곳을 누르면 유물이 나와요"></svg></div>
+  <div class="sbox" id="eBox"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" aria-label="시대 마을 그림, 반짝이는 곳을 누르면 유물 수수께끼가 나와요"></svg></div>
   <div class="einfo" id="eInfo"></div>
  </div>
- <div class="trayhd"><span class="hand" style="font-weight:700;color:var(--dim)">찾은 유물</span><div class="tray" id="eTray"></div><span class="small" id="eHint" style="margin-left:auto">그림 속 <em>반짝이는 곳</em>을 눌러 유물을 찾아요</span></div>
+ <div class="trayhd"><span class="hand" style="font-weight:700;color:var(--dim)">찾은 유물</span><div class="tray" id="eTray"></div><span class="small" id="eHint" style="margin-left:auto"></span></div>
 </section>
 
 <!-- ③ 고조선 -->
@@ -232,7 +277,7 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
   <div class="mbox" id="nMap"><svg viewBox="0 0 536 600" preserveAspectRatio="xMidYMid meet" aria-label="여러 나라의 위치 지도"></svg></div>
   <div class="nright">
    <div class="card" id="nGuide"></div>
-   <div class="chips" id="nChips"></div>
+   <div id="nQ"></div>
    <div class="ncards" id="nCards"></div>
   </div>
  </div>
@@ -246,7 +291,7 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
   <div class="dgr">
    <div class="card"><h3>도장판</h3><div class="stamps" id="dStamps"></div></div>
    <div class="card eq" id="dQuiz"></div>
-   <button id="dReset" class="small" style="align-self:flex-start">도감·도장 모두 지우기</button>
+   <button id="dReset" class="small" style="align-self:flex-start">도감·도장·점수 모두 지우기</button>
   </div>
  </div>
 </section>
@@ -254,13 +299,14 @@ input[type=range]{width:100%;accent-color:var(--yel);height:44px}
 
 <div class="modal" id="mA" role="dialog" aria-modal="true" aria-labelledby="mAt"><div class="mb"><button class="mclose" data-close>닫기 ✕</button><div id="mAin"></div></div></div>
 <div class="modal" id="mS" role="dialog" aria-modal="true" aria-label="도장 받기"><div class="mb" style="width:min(460px,100%);text-align:center"><button class="mclose" data-close>닫기 ✕</button><div id="mSin"></div></div></div>
+<div class="modal" id="mT" role="dialog" aria-modal="true" aria-label="팀 설정"><div class="mb" style="width:min(520px,100%);text-align:center"><button class="mclose" data-close>닫기 ✕</button><div id="mTin"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div></div>
 
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /* ---------- 유물 그림 ---------- */
 const ST='stroke-width="2.5" stroke-linejoin="round"';
 const comb=(()=>{let s='';for(let r=0;r<5;r++){const y=26+r*9,w=24-r*3.2;for(let x=-w;x<w-2;x+=4.5)s+=`M${50+x} ${y}l3.2 6`}return s})();
@@ -325,25 +371,85 @@ const ART=[
  {k:'brush',n:'붓',e:3,x:392,y:234,d:'양쪽 끝에 털이 달린 붓이에요. 이때부터 글자를 쓰기 시작했다는 것을 알려 줘요.',w:'경상남도 창원 다호리에서 나왔어요.'}
 ];
 const AK=Object.fromEntries(ART.map(a=>[a.k,a]));
-const STAMPS=[['ruler','시간 자'],['era0','구석기'],['era1','신석기'],['era2','청동기'],['era3','철기'],['laws','8조법'],['nations','여러 나라'],['quiz','시대 맞히기']];
+const HINT={
+ handaxe:['돌을 깨뜨려 만들었어요. 한 손에 쥐고 짐승을 잡거나 땅을 팠어요.','물방울 모양이고, 이름에 ‘주먹’이 들어가요.'],
+ chopper:['돌의 한쪽만 깨뜨려 날을 만들었어요. 나무나 뼈를 내리쳐 자를 때 썼어요.','‘찍다’에서 나온 이름이에요.'],
+ tanged:['아래쪽 가는 부분을 나무 자루에 꽂아 창처럼 썼어요.','자루에 꽂는 부분을 ‘슴베’라고 해요.'],
+ makjip:['나뭇가지를 세우고 풀이나 가죽을 덮은 집이에요. 옮겨 다녀서 금방 짓고 버렸어요.','‘막 지은 집’이라는 뜻이에요.'],
+ combpot:['바닥이 뾰족해서 모래땅에 꽂아 두고 곡식을 담았어요.','겉에 빗살 같은 줄무늬가 새겨져 있어요.'],
+ quern:['넓적한 돌 위에 곡식을 올리고, 다른 돌로 밀어 가루를 냈어요.','두 개가 한 짝이에요. ‘갈다’에서 나온 이름이에요.'],
+ spindle:['가운데 구멍에 막대를 끼워 빙글빙글 돌리며 실을 뽑았어요.','바퀴처럼 둥근 돌이에요.'],
+ needle:['짐승의 뼈를 갈아 만들었어요. 실을 꿰어 옷을 지었어요.','끝이 뾰족하고 실을 꿰는 구멍이 있어요.'],
+ umjip:['땅을 둥글게 파고 기둥을 세운 뒤 풀로 지붕을 덮은 집이에요.','강가·바닷가에 머물러 살며 지었어요. 땅을 판 ‘움’ 위에 지은 집이에요.'],
+ bipa:['청동으로 만든 칼이에요. 싸움보다 지배자의 힘을 보여 주는 데 썼어요.','옛 악기 ‘비파’를 닮았어요.'],
+ mirror:['청동으로 만들었어요. 지배자가 하늘에 제사를 지낼 때 썼어요.','얼굴을 비춰 보는 물건이에요. 뒷면에 끈을 꿰는 고리가 있어요.'],
+ halfmoon:['구멍에 끈을 꿰어 손에 걸고 벼 이삭을 땄어요.','하늘에 뜬 반쪽 달을 닮았어요.'],
+ plainpot:['바닥이 평평해서 집 안에 세워 두고 곡식을 담았어요.','겉에 아무 무늬가 없어요.'],
+ dolmen:['지배자의 무덤이에요. 큰 돌을 옮기려면 많은 사람이 필요했어요.','돌을 세우고 그 위에 커다란 돌을 ‘고여’ 놓았어요.'],
+ ironfarm:['돌보다 단단해서 땅을 깊이 갈 수 있었고, 곡식을 훨씬 많이 거두게 해 주었어요.','쇠로 만든 낫과 괭이예요.'],
+ ironsword:['쇠로 만든 무기예요. 무기가 좋아지면서 나라끼리 다툼이 잦아졌어요.','청동이 아니라 쇠로 만든 칼이에요.'],
+ slim:['청동으로 만든 칼이에요. 우리 땅에서 독특하게 발전했어요.','비파형 동검보다 날씬해요.'],
+ coin:['중국의 옛날 돈이에요. 우리 땅에서 나온 것은 중국과 물건을 주고받았다는 증거예요.','칼 모양으로 생겼어요.'],
+ brush:['경상남도 창원 다호리에서 나왔어요. 이때부터 글자를 썼다는 증거예요.','양쪽 끝에 털이 달린, 글씨 쓰는 도구예요.']
+};
+const STAMPS=[['ruler','시간 자'],['era0','구석기'],['era1','신석기'],['era2','청동기'],['era3','철기'],['gojo','고조선'],['nations','여러 나라'],['quiz','시대 맞히기']];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- 저장 ---------- */
-const KEY='hanuri-khist-1';let S={found:[],stamps:[],laws:[],rev:[],match:[]};
+const KEY='hanuri-khist-1-v2';
+const fresh=()=>({found:[],stamps:[],law:[],ord:[],names:[],nq:[],tn:2,sc:[0,0,0,0],turn:0});
+let S=fresh();
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(S,v)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const has=(a,k)=>S[a].includes(k),add=(a,k)=>{if(!has(a,k)){S[a].push(k);save();return true}return false};
 function prog(){$('#prog').textContent=`유물 ${S.found.length}/${ART.length} · 도장 ${S.stamps.length}/${STAMPS.length}`}
 
+/* ---------- 팀 ---------- */
+const TC=['#f6d56c','#9dd3f0','#f5a9b8','#b9df9f'];
+function teams(){$('#teams').innerHTML=Array.from({length:S.tn},(_,i)=>`<span class="t ${i===S.turn?'cur':''}">${i+1}팀 ★${S.sc[i]}</span>`).join('')+`<button id="tSet" aria-label="팀 설정">팀 설정</button>`;
+ $('#tSet').onclick=teamSet;$$('.turnline').forEach(el=>el.innerHTML=turnTxt())}
+const turnTxt=()=>`지금 차례: <em>${S.turn+1}팀</em> · 첫 번에 맞히면 ★2, 두 번째에 ★1`;
+function teamSet(){openM('mT',`<h2>팀 설정</h2><p>몇 팀으로 할까요?</p><div class="tset">${[2,3,4].map(n=>`<button data-tn="${n}" class="${S.tn===n?'pri':''}">${n}팀</button>`).join('')}</div><div class="tset"><button id="tNext">다음 팀으로 차례 넘기기</button><button id="tZero">점수 0으로</button></div><p class="small">점수: ${Array.from({length:S.tn},(_,i)=>`${i+1}팀 ★${S.sc[i]}`).join(' · ')}</p>`);
+ $('#mTin').onclick=e=>{const b=e.target.closest('[data-tn]');if(b){S.tn=+b.dataset.tn;S.turn=S.turn%S.tn;save();teams();teamSet();return}
+  if(e.target.id==='tNext'){nextTurn();teamSet()}if(e.target.id==='tZero'){S.sc=[0,0,0,0];S.turn=0;save();teams();teamSet()}}}
+function nextTurn(){S.turn=(S.turn+1)%S.tn;save();teams()}
+let tT=0;function toast(t,c=''){const el=$('#toast');el.innerHTML=t;el.className='toast on '+c;clearTimeout(tT);tT=setTimeout(()=>el.className='toast '+c,1900)}
+/* 문제 판정: 첫 번 ★2, 두 번째 ★1, 두 번 틀리면 정답 공개 후 차례 넘김 */
+const TRY={};
+function judge(key,ok,el){const tm=S.turn+1;
+ if(ok){const p=TRY[key]?1:2;delete TRY[key];S.sc[S.turn]+=p;toast(`${tm}팀 정답! +${'★'.repeat(p)}`,'ok');nextTurn();return 'ok'}
+ if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+ if(!TRY[key]){TRY[key]=1;toast(`${tm}팀, 아쉬워요! 한 번 더`,'no');return 'retry'}
+ delete TRY[key];toast(`${tm}팀, 정답을 알아봐요`,'no');nextTurn();return 'fail'}
+function reveal(key){delete TRY[key];toast('선생님이 정답을 보여 줬어요')}
+
+/* ---------- 끌어다 놓기 (마우스·터치) + 눌러서 옮기기 ---------- */
+let drag=null,selD=null;
+const hotOff=()=>$$('.hot').forEach(x=>x.classList.remove('hot'));
+function fire(d,t){hotOff();if(selD){selD.classList.remove('sel');selD=null}
+ t.dispatchEvent(new CustomEvent('dropitem',{bubbles:true,detail:{v:d.dataset.drag,el:d,t,to:t.dataset.drop}}))}
+document.addEventListener('pointerdown',e=>{const d=e.target.closest('[data-drag]');if(!d||d.disabled||e.button>0)return;e.preventDefault();drag={el:d,x:e.clientX,y:e.clientY,moved:false,g:null,hot:null}});
+document.addEventListener('pointermove',e=>{if(!drag)return;
+ if(!drag.moved){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.moved=true;const r=drag.el.getBoundingClientRect(),g=drag.el.cloneNode(true);g.classList.add('ghost');g.classList.remove('sel');g.style.width=r.width+'px';g.style.height=r.height+'px';document.body.appendChild(g);drag.g=g;drag.el.classList.add('dragging')}
+ drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
+ const u=document.elementFromPoint(e.clientX,e.clientY),t=u&&u.closest('[data-drop]');if(t!==drag.hot){hotOff();if(t)t.classList.add('hot');drag.hot=t}});
+function endDrag(e,cancel){if(!drag)return;const d=drag;drag=null;if(d.g)d.g.remove();d.el.classList.remove('dragging');hotOff();
+ if(cancel)return;if(d.moved){if(d.hot)fire(d.el,d.hot)}else{if(selD===d.el){d.el.classList.remove('sel');selD=null}else{if(selD)selD.classList.remove('sel');selD=d.el;d.el.classList.add('sel')}}}
+document.addEventListener('pointerup',e=>endDrag(e));document.addEventListener('pointercancel',e=>endDrag(e,true));
+document.addEventListener('click',e=>{const d=e.target.closest('[data-drag]');if(d&&e.detail===0){if(selD)selD.classList.remove('sel');selD=d;d.classList.add('sel');return}
+ const t=e.target.closest('[data-drop]');if(t&&selD&&document.contains(selD))fire(selD,t)});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-drop]');if(t&&t.tagName!=='BUTTON'&&selD&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fire(selD,t)}});
+
 /* ---------- 창 ---------- */
-let lastF=null;
-function openM(id,html){lastF=document.activeElement;$('#'+id+'in').innerHTML=html;const m=$('#'+id);m.classList.add('on');m.querySelector('.mclose').focus()}
-function closeM(){const m=$('.modal.on');if(!m)return;m.classList.remove('on');if(lastF&&lastF.focus)lastF.focus();if(pendingStamp){const s=pendingStamp;pendingStamp=null;setTimeout(()=>stampPop(s),150)}}
+let lastF=null,pendingStamp=null;
+function openM(id,html){if(!$('#'+id).classList.contains('on'))lastF=document.activeElement;$('#'+id+'in').innerHTML=html;const m=$('#'+id);m.classList.add('on');m.querySelector('.mclose').focus()}
+function closeM(){const m=$('.modal.on');if(!m)return;m.classList.remove('on');if(m.id==='mA')onCloseA();if(lastF&&lastF.focus)lastF.focus();if(pendingStamp){const s=pendingStamp;pendingStamp=null;setTimeout(()=>stampPop(s),150)}}
+let onCloseA=()=>{};
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.classList.contains('modal'))closeM()});
-let pendingStamp=null;
 function stamp(k){if(!add('stamps',k))return;prog();if($('.modal.on'))pendingStamp=k;else stampPop(k)}
 function stampPop(k){const n=STAMPS.find(s=>s[0]===k)[1];openM('mS',`<div class="stampbig"><span>참 잘했어요</span><b>${n}</b><span>통과!</span></div><p class="hand" style="font-weight:700;font-size:1.3em">도장을 받았어요! (${S.stamps.length}/${STAMPS.length})</p>`)}
-function artCard(k,isNew){const a=AK[k],e=ERA[a.e];
- openM('mA',`<div class="acard"><div class="pic">${ico(k)}</div><div>${isNew?'<span class="new">새로 찾은 유물!</span> ':''}<span class="tag" style="font-size:.85em">${e.n} 시대</span><h2 id="mAt" style="margin:.2em 0 .3em">${a.n}</h2><p>${a.d}</p>${a.w?`<p class="small">${a.w}</p>`:''}<button class="pri" data-close>${isNew?'도감에 담기 ✓':'닫기'}</button></div></div>`)}
+const artInfo=(k,top='')=>{const a=AK[k],e=ERA[a.e];return `<div class="acard"><div class="pic">${ico(k)}</div><div>${top}<span class="tag" style="font-size:.85em">${e.n} 시대 ${a.site?'유적':'유물'}</span><h2 id="mAt" style="margin:.2em 0 .3em">${a.n}</h2><p>${a.d}</p>${a.w?`<p class="small">${a.w}</p>`:''}<button class="pri" data-close>닫기</button></div></div>`};
+function artCard(k){onCloseA=()=>{};openM('mA',artInfo(k))}
 
 /* ---------- 화면 전환 ---------- */
 const SC=$$('.scene');let cur=-1;const HD={};
@@ -359,7 +465,7 @@ $('#fs').onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscre
 {
  const rg=$('#rRange'),fig=$('#rFig'),sv=fig.querySelector('svg');let Y=-2333;
  const lab=y=>y<0?`기원전 ${-y}년`:`${y}년`;
- const cen=y=>{const n=Math.abs(y);return Math.ceil(n/100)};
+ const cen=y=>Math.ceil(Math.abs(y)/100);
  const cenT=y=>(y<0?'기원전 ':'')+cen(y)+'세기';
  function how(y){const n=Math.abs(y);if(n%100===0)return `${n}년은 00으로 끝나요 → 1을 더하지 않고 ${n/100}세기`;
   const f=Math.floor(n/100);return `${n}년 → 뒤 두 자리를 가리면 ${f} → ${f} + 1 = ${f+1}세기`}
@@ -382,23 +488,26 @@ $('#fs').onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscre
   const X=x(Y);o+=`<path d="M${X} ${my-30}l-9 -14h18z" fill="#f6d56c"/><line x1="${X}" x2="${X}" y1="${my-30}" y2="${my+26}" stroke="#f6d56c" stroke-width="3"/>`;
   sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=o}
  const ro=new ResizeObserver(draw);ro.observe(fig);
- // 퀴즈
+ // 팀 퀴즈: 세기 카드를 빈칸에 끌어다 놓기
  const POOL=[-2333,-194,-108,-57,-37,-18,-100,-2000,42,372,427,500,553,676,698,918,1000,1170,1392,1446,1592,1900,2000,2026];
- let qs=[],qi=0,res=[];
- function newQ(){qs=[...POOL].sort(()=>Math.random()-.5).slice(0,5);qi=0;res=[];qd()}
- function qd(){const q=$('#quiz');const dots=`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${res[i]===true?'o':res[i]===false?'x':''}"></i>`).join('')}</div>`;
-  if(qi>=5){const n=res.filter(Boolean).length;if(n>=4)stamp('ruler');
-   q.innerHTML=`<h3>몇 세기일까? 결과</h3>${dots}<p class="q" style="margin-top:.4em">${n}/5 맞혔어요! ${n>=4?'<em>도장 획득!</em>':'4개 이상 맞히면 도장!'}</p><button class="pri" id="qAgain">다시 풀기</button>`;$('#qAgain').onclick=newQ;return}
-  const y=qs[qi],c=cen(y),opts=[...new Set([c,c+1,Math.max(1,c-1)===c?c+2:c-1])].sort(()=>Math.random()-.5);
-  q.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">몇 세기일까?</h3>${dots}</div><div class="q">${lab(y)}</div><div class="ch">${opts.map(o=>`<button data-c="${o}">${(y<0?'기원전 ':'')+o}세기</button>`).join('')}</div><div class="small" id="qMsg">문제 ${qi+1}/5</div>`;
-  q.querySelector('.ch').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||res[qi]!==undefined)return;const ok=+b.dataset.c===c;res[qi]=ok;
-   b.classList.add(ok?'ok':'no');if(!ok)q.querySelector(`[data-c="${c}"]`).classList.add('ok');$('#qMsg').textContent=how(y);set(y);
-   setTimeout(()=>{qi++;qd()},ok?1100:2600)}}
+ let qs=[],qi=0,done=null,opts=[];
+ function newQ(){qs=shuf(POOL).slice(0,6);qi=0;done=null;mk();qd()}
+ function mk(){if(qi<qs.length){const c=cen(qs[qi]);opts=shuf([...new Set([c,c+1,c>1?c-1:c+2])])}}
+ function qd(){const q=$('#quiz');
+  if(qi>=qs.length){stamp('ruler');q.innerHTML=`<h3>몇 세기일까? 끝!</h3><p class="turnline"></p><p>${qs.length}문제를 모두 풀었어요.</p><button class="pri" id="qAgain">새 문제</button>`;$('#qAgain').onclick=newQ;teams();return}
+  const y=qs[qi],c=cen(y),pre=y<0?'기원전 ':'';
+  q.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">몇 세기일까?</h3><span class="small">${qi+1}/${qs.length}</span></div>
+   <div class="q">${lab(y)}은 <span class="lslot yslot" data-drop="cen" tabindex="0" style="${done?'border-style:solid;color:var(--board2);background:var(--grn)':''}">${done?pre+c+'세기':'?'}</span></div>
+   ${done?`<p class="small" style="margin:.3em 0">${how(y)}</p><button class="pri" id="qNext">다음 문제 ▶</button>`:`<div class="pool" style="justify-content:flex-start;margin-top:6px">${opts.map(o=>`<button class="pchip" data-drag="c${o}">${pre}${o}세기</button>`).join('')}</div><div class="row" style="margin-top:6px"><span class="turnline small"></span><button class="small" id="qShow" style="min-height:36px">정답 보기</button></div>`}`;
+  teams();
+  if(done){$('#qNext').onclick=()=>{qi++;done=null;mk();qd()};return}
+  $('#qShow').onclick=()=>{reveal('ruler'+qi);done='show';set(y);qd()};
+  q.querySelector('[data-drop]').addEventListener('dropitem',e=>{const v=+e.detail.v.slice(1),r=judge('ruler'+qi,v===c,e.detail.t);
+   if(r==='ok'||r==='fail'){done=r;set(y);qd()}else e.detail.el.disabled=true})}
  newQ();set(-2333);
- HD.ruler={show(){draw()}};
+ HD.ruler={show(){draw();qd()}};
 }
 
-/* ---------- ② 시대 여행 ---------- */
 const SCN=[
  // 구석기: 해질녘, 동굴, 모닥불, 막집, 강
  ()=>`<defs><linearGradient id="sk0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d86a8"/><stop offset=".75" stop-color="#f0b37a"/></linearGradient></defs>
@@ -447,33 +556,51 @@ const SCN=[
  ${[[330,214],[440,194],[520,226]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-36 0L0 -30L36 0Z" fill="#c9a76a" stroke="#6e5530" stroke-width="3"/><rect x="-30" y="0" width="60" height="28" fill="#a27b4c" stroke="#6e5530" stroke-width="2"/><rect x="-7" y="8" width="14" height="20" fill="#3b2a1a"/></g>`).join('')}
  <g fill="#4a3a2a"><circle cx="240" cy="290" r="9"/><rect x="234" y="298" width="12" height="28" rx="5"/></g>`
 ];
+
+/* ---------- ② 시대 여행: 유물 수수께끼 ---------- */
 {
- const box=$('#eBox'),sv=box.querySelector('svg');let E=0;
+ const sv=$('#eBox svg');let E=0;
  const arts=e=>ART.filter(a=>a.e===e);
  function btns(){$('#eBtns').innerHTML=ERA.map((e,i)=>{const n=arts(i).filter(a=>has('found',a.k)).length,t=arts(i).length;return (i?'<span class="arr">→</span>':'')+`<button data-e="${i}" class="${i===E?'cur':''}">${e.n} <span class="c">${n===t?'★':n+'/'+t}</span></button>`}).join('')}
  $('#eBtns').onclick=e=>{const b=e.target.closest('[data-e]');if(b){E=+b.dataset.e;render()}};
  function spots(){return arts(E).map(a=>{const f=has('found',a.k);
   if(f)return a.site?`<g class="spot" data-a="${a.k}" tabindex="0" role="button" aria-label="${a.n}"><rect x="${a.x-40}" y="${a.y-58}" width="80" height="26" rx="8" fill="#f6d56c" stroke="#1a2d24" stroke-width="2"/><text x="${a.x}" y="${a.y-39}" text-anchor="middle" font-size="18" fill="#1a2d24">${a.n}</text></g>`
    :`<g class="spot" data-a="${a.k}" tabindex="0" role="button" aria-label="${a.n}"><circle cx="${a.x}" cy="${a.y}" r="30" fill="#f2f0e8" stroke="#f6d56c" stroke-width="3"/><use href="#a-${a.k}" x="${a.x-24}" y="${a.y-24}" width="48" height="48"/><rect x="${a.x-50}" y="${a.y+32}" width="100" height="22" rx="7" fill="#1a2d24" opacity=".85"/><text x="${a.x}" y="${a.y+49}" text-anchor="middle" font-size="16" fill="#f6d56c">${a.n}</text></g>`;
-  return `<g class="spot" data-a="${a.k}" tabindex="0" role="button" aria-label="숨은 유물 찾기"><circle cx="${a.x}" cy="${a.y}" r="30" fill="transparent"/><circle class="ring" cx="${a.x}" cy="${a.y}" r="22" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-dasharray="4 4"/><path class="tw" d="M${a.x} ${a.y-15}L${a.x+4} ${a.y-4}L${a.x+15} ${a.y}L${a.x+4} ${a.y+4}L${a.x} ${a.y+15}L${a.x-4} ${a.y+4}L${a.x-15} ${a.y}L${a.x-4} ${a.y-4}Z" fill="#fff6c4" stroke="#c9a23a" stroke-width="1.5"/></g>`}).join('')}
+  return `<g class="spot" data-a="${a.k}" tabindex="0" role="button" aria-label="유물 수수께끼 열기"><circle cx="${a.x}" cy="${a.y}" r="30" fill="transparent"/><circle class="ring" cx="${a.x}" cy="${a.y}" r="22" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-dasharray="4 4"/><path class="tw" d="M${a.x} ${a.y-15}L${a.x+4} ${a.y-4}L${a.x+15} ${a.y}L${a.x+4} ${a.y+4}L${a.x} ${a.y+15}L${a.x-4} ${a.y+4}L${a.x-15} ${a.y}L${a.x-4} ${a.y-4}Z" fill="#fff6c4" stroke="#c9a23a" stroke-width="1.5"/></g>`}).join('')}
  function render(){const e=ERA[E];btns();$('#eTitle').textContent=e.title;
   sv.innerHTML=SCN[E]()+`<g id="sp">${spots()}</g><g><rect x="14" y="14" width="${e.t.length*15+120}" height="36" rx="10" fill="#1a2d24" opacity=".82"/><text x="28" y="39" font-size="22" fill="#f6d56c">${e.n} 시대 <tspan fill="#f2f0e7" font-size="18">· ${e.t}</tspan></text></g>`;
-  $('#eInfo').innerHTML=`<div class="card"><dl>${e.rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div><div class="card hl"><span class="hand" style="font-weight:700;color:var(--yel)">한 줄 정리</span><br>${e.line}</div>`+(has('stamps','era'+E)?`<div class="row">${E<3?`<button class="pri" id="eNext">${ERA[E+1].n} 시대로 ▶</button>`:`<button class="pri" data-go="gojoseon">고조선으로 ▶</button>`}</div>`:'');
+  $('#eInfo').innerHTML=`<div class="card"><dl>${e.rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div><div class="card hl"><span class="hand" style="font-weight:700;color:var(--yel)">한 줄 정리</span><br>${e.line}</div><p class="turnline"></p>`+(has('stamps','era'+E)?`<div class="row">${E<3?`<button class="pri" id="eNext">${ERA[E+1].n} 시대로 ▶</button>`:`<button class="pri" data-go="gojoseon">고조선으로 ▶</button>`}</div>`:'');
   const nb=$('#eNext');if(nb)nb.onclick=()=>{E++;render()};
   $('#eTray').innerHTML=arts(E).map(a=>has('found',a.k)?`<button class="slot got" data-a="${a.k}">${ico(a.k)}${a.n}</button>`:`<div class="slot"><span class="qm">?</span>${a.site?'유적':'유물'}</div>`).join('');
-  const n=arts(E).filter(a=>has('found',a.k)).length;$('#eHint').innerHTML=n===arts(E).length?`<em>${e.n} 시대 유물을 모두 찾았어요!</em>`:`그림 속 <em>반짝이는 곳</em>을 눌러 유물을 찾아요 (${n}/${arts(E).length})`}
- function pick(k){const isNew=add('found',k);prog();render();artCard(k,isNew);if(isNew&&arts(E).every(a=>has('found',a.k)))stamp('era'+E)}
+  const n=arts(E).filter(a=>has('found',a.k)).length;$('#eHint').innerHTML=n===arts(E).length?`<em>${e.n} 시대 유물을 모두 찾았어요!</em>`:`그림 속 <em>반짝이는 곳</em>을 눌러 수수께끼를 풀어요 (${n}/${arts(E).length})`;teams()}
+ // 수수께끼 창
+ let R=null;
+ function riddle(k){const a=AK[k],others=shuf(ART.filter(x=>x.e!==a.e)).slice(0,2).map(x=>x.k);
+  R={k,opts:shuf([k,...others]),wrong:[],state:'ask'};onCloseA=()=>{R=null;render();if(arts(E).every(x=>has('found',x.k)))stamp('era'+E)};drawR()}
+ function drawR(){const a=AK[R.k],e=ERA[a.e];
+  if(R.state!=='ask'){const top=R.state==='ok'?'<span class="new">정답! 도감에 담았어요</span> ':'<span class="new" style="background:var(--pink)">정답은 이것이었어요</span> ';openM('mA',artInfo(R.k,top));return}
+  openM('mA',`<div class="rid"><div><span class="tag">${e.n} 시대 수수께끼</span><h2 id="mAt" style="margin:.2em 0 .4em">나는 무엇일까요?</h2>
+   <p class="hint"><b>힌트 1</b> ${HINT[R.k][0]}</p>${R.wrong.length?`<p class="hint"><b>힌트 2</b> ${HINT[R.k][1]}</p>`:''}</div>
+   <div class="dropbox" data-drop="ans" tabindex="0">정답 유물을 여기로 끌어다 놓아요</div>
+   <div class="opts">${R.opts.map(o=>`<button class="ocard" data-drag="${o}" ${R.wrong.includes(o)?'disabled':''}>${ico(o)}<span>${AK[o].n}</span></button>`).join('')}</div>
+   <div class="row" style="justify-content:space-between"><span class="turnline"></span><button class="small" id="rShow" style="min-height:36px">정답 보기</button></div></div>`);
+  teams();$('#rShow').onclick=()=>{reveal('rid'+R.k);add('found',R.k);prog();R.state='fail';drawR()}}
+ $('#mAin').addEventListener('dropitem',e=>{if(!R||R.state!=='ask'||e.detail.to!=='ans')return;const r=judge('rid'+R.k,e.detail.v===R.k,e.detail.t);
+  if(r==='retry'){R.wrong.push(e.detail.v);drawR();return}
+  add('found',R.k);prog();R.state=r;drawR()});
+ function pick(k){if(has('found',k))artCard(k);else riddle(k)}
  sv.addEventListener('click',e=>{const g=e.target.closest('[data-a]');if(g)pick(g.dataset.a)});
  sv.addEventListener('keydown',e=>{const g=e.target.closest('[data-a]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.a)}});
- $('#eTray').onclick=e=>{const b=e.target.closest('[data-a]');if(b)artCard(b.dataset.a,false)};
+ $('#eTray').onclick=e=>{const b=e.target.closest('[data-a]');if(b)artCard(b.dataset.a)};
  HD.eras={show:render,set(i){E=i;render()}};
 }
 
 /* ---------- ③ 고조선 ---------- */
 {
- const STEPS=['기원전 2333 · 건국','8조법','기원전 194 · 위만','기원전 108 · 멸망','그 뒤 · 여러 나라'];
- const LAWS=[['사람을 죽인 사람은?','사형에 처한다','사람의 <b>생명</b>을 귀하게 여겼어요.'],['남을 다치게 한 사람은?','곡식으로 갚는다','<b>농사</b>를 지었고, 곡식이 귀한 재산이었어요.'],['남의 물건을 훔친 사람은?','노비로 삼는다<br><span style="font-size:.75em">(풀려나려면 많은 돈을 내야 함)</span>','<b>노비</b>가 있었어요 → 신분 차이가 있는 사회예요. 개인의 재산도 지켜 주었어요.']];
- let G=0;
+ const STEPS=['기원전 2333 · 건국','8조법','기원전 194 · 위만','기원전 108 · 멸망','연표 맞히기'];
+ const LAWS=[['사람을 죽인 사람은?','사형에 처한다','사람의 <b>생명</b>을 귀하게 여겼어요.'],['남을 다치게 한 사람은?','곡식으로 갚는다','<b>농사</b>를 지었고, 곡식이 귀한 재산이었어요.'],['남의 물건을 훔친 사람은?','노비로 삼는다','<b>노비</b>가 있었어요 → 신분 차이가 있는 사회예요. 풀려나려면 많은 돈을 내야 했으니 개인의 재산도 지켜 주었어요.']];
+ const ORD=[['기원전 2333년','단군왕검이 고조선을 세움'],['기원전 194년','위만이 왕이 됨'],['기원전 108년','한나라의 침략으로 멸망']];
+ let G=0;const cards={law:[0,1,2],ord:[0,1,2]};
  const tl=()=>$('#gTl').innerHTML=STEPS.map((a,i)=>(i?'<i></i>':'')+`<button data-g="${i}" class="${i===G?'cur':''}">${a}</button>`).join('');
  $('#gTl').onclick=e=>{const b=e.target.closest('[data-g]');if(b){G=+b.dataset.g;render()}};
  const box=(x,y,w,h,t,sub,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${fill}" stroke="#1a2d24" stroke-width="3"/><text x="${x+w/2}" y="${y+h/2+(sub?-4:8)}" text-anchor="middle" font-size="28" fill="#1a2d24">${t}</text>${sub?`<text x="${x+w/2}" y="${y+h/2+24}" text-anchor="middle" font-size="17" fill="#1a2d24">${sub}</text>`:''}`;
@@ -487,17 +614,19 @@ const SCN=[
   <rect x="16" y="24" width="380" height="70" rx="14" fill="#f2f0e8"/><path d="M60 94L74 140L96 94Z" fill="#f2f0e8"/><text x="206" y="53" text-anchor="middle" font-size="18" fill="#1a2d24">한나라: “남쪽 나라와 직접 거래하고 싶은데</text><text x="206" y="80" text-anchor="middle" font-size="18" fill="#1a2d24">고조선이 점점 강해지는 게 싫어!”</text>
   ${fall?`<g><path d="M250 138L300 200L270 230L330 262M380 136L350 190L392 214" stroke="#d2453f" stroke-width="6" fill="none" stroke-linecap="round"/><text x="320" y="330" text-anchor="middle" font-size="26" fill="#f5a9b8">기원전 108년, 수도 왕검성이 무너졌어요</text><path d="M60 250Q160 330 236 230" stroke="#d2453f" stroke-width="5" fill="none" marker-end="url(#ar)"/></g>`:''}
   <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d2453f"/></marker></defs></svg>`}
+ const gojoDone=()=>{if(S.law.length===3&&S.ord.length===3)stamp('gojo')};
+ function dropGame(kind){/* 8조법 / 연표: 카드를 알맞은 칸에 끌어다 놓기 */
+  const pool=shuf(cards[kind].filter(i=>!has(kind,i)));
+  return `<div class="pool">${pool.map(i=>`<button class="pchip" data-drag="${kind}-${i}">${kind==='law'?LAWS[i][1]:ORD[i][1]}</button>`).join('')||'<span class="hand" style="font-weight:700;color:var(--grn);font-size:1.2em">모두 맞혔어요!</span>'}</div>`}
  function render(){tl();const pic=$('#gPic'),tx=$('#gText');$('#gPrev').disabled=G===0;$('#gNext').textContent=G===4?'여러 나라 지도로 ▶':'다음 ▶';
   if(G===0){$('#gTitle').textContent='기원전 2333년, 고조선이 세워졌어요';
-   pic.innerHTML=`<svg viewBox="0 0 640 400" aria-label="청동기 문화와 고조선 건국"><path d="M0 330Q160 230 320 250T640 300V400H0Z" fill="rgba(185,223,159,.25)"/><path d="M80 300L210 110L340 300Z" fill="rgba(242,240,231,.12)" stroke="rgba(242,240,231,.5)" stroke-width="3"/><circle cx="520" cy="96" r="44" fill="#f6d56c"/><text x="520" y="104" text-anchor="middle" font-size="20" fill="#1a2d24">하늘</text>
+   pic.innerHTML=`<svg viewBox="0 0 640 400" aria-label="청동기 문화와 고조선 건국"><path d="M0 330Q160 230 320 250T640 300V400H0Z" fill="rgba(185,223,159,.25)"/><path d="M80 300L210 110L340 300Z" fill="rgba(242,240,231,.12)" stroke="rgba(242,240,231,.5)" stroke-width="3"/><circle cx="520" cy="96" r="44" fill="#f6d56c"/>
    <use href="#a-bipa" x="370" y="150" width="140" height="140"/><use href="#a-dolmen" x="470" y="200" width="150" height="150"/><use href="#a-mirror" x="270" y="230" width="100" height="100"/>
    <text x="210" y="352" text-anchor="middle" font-size="30" fill="#f6d56c">단군왕검</text><text x="460" y="372" text-anchor="middle" font-size="20" fill="#f2f0e7">청동기 문화를 바탕으로</text></svg>`;
    tx.innerHTML=`<div class="card hl"><h3>우리 역사 최초의 나라</h3><em>기원전 2333년</em>, <em>단군왕검</em>이 고조선을 세웠어요.<br>청동기 시대, 힘센 부족이 이웃 부족을 합쳐 나라가 되었어요.</div><div class="card"><h3>‘단군왕검’이라는 이름</h3><span class="gr">단군</span> = 하늘에 제사를 지내는 사람<br><span class="bl">왕검</span> = 나라를 다스리는 사람<br>→ 제사와 정치를 함께 맡은 지배자였어요.</div><div class="card small">단군 이야기는 고려 때 일연 스님이 쓴 「삼국유사」에 처음 실렸어요.</div>`}
-  else if(G===1){$('#gTitle').textContent='8조법으로 보는 고조선 사회';
-   pic.innerHTML=`<div class="laws">${LAWS.map((l,i)=>{const lv=S.laws.filter(x=>x[0]===i).length?Math.max(...S.laws.filter(x=>x[0]===i).map(x=>x[1])):0;
-    return `<button class="law" data-l="${i}"><span class="lq">${l[0]}</span>${lv>=1?`<span class="la">${l[1]}</span>`:''}${lv>=2?`<span class="lm">→ ${l[2]}</span>`:''}<span class="hint">${lv===0?'눌러서 법 보기':lv===1?'눌러서 알 수 있는 점 보기':'✓'}</span></button>`}).join('')}</div>`;
-   tx.innerHTML=`<div class="card hl"><h3>8조법</h3>사회 질서를 지키려고 만든 고조선의 법이에요.<br>여덟 가지 중 <em>세 가지</em>만 전해져요.</div><div class="card">카드를 <em>두 번</em> 눌러 보세요.<br>한 번: 어떤 벌을 받았을까?<br>두 번: 이 법으로 무엇을 알 수 있을까?</div>`;
-   pic.querySelector('.laws').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const i=+b.dataset.l,lv=S.laws.filter(x=>x[0]===i).length;if(lv<2){S.laws.push([i,lv+1]);save()}render();if([0,1,2].every(i=>S.laws.filter(x=>x[0]===i).length>=2))stamp('laws')}}
+  else if(G===1){$('#gTitle').textContent='8조법: 어떤 벌을 받았을까?';
+   pic.innerHTML=`<div class="laws">${LAWS.map((l,i)=>{const ok=has('law',i);return `<div class="law"><span class="lq">${l[0]}</span><div class="lslot ${ok?'ok':''}" data-drop="law-${i}" tabindex="0">${ok?`<span class="la">${l[1]}</span>`:'벌 카드를 여기로'}</div>${ok?`<span class="lm">→ ${l[2]}</span>`:''}</div>`}).join('')}${dropGame('law')}</div>`;
+   tx.innerHTML=`<div class="card hl"><h3>8조법</h3>사회 질서를 지키려고 만든 고조선의 법이에요.<br>여덟 가지 중 <em>세 가지</em>만 전해져요.</div><div class="card">아래 <em>벌 카드</em>를 알맞은 법에 끌어다 놓아요.<br>맞히면 그 법으로 <em>알 수 있는 점</em>이 나타나요.</div><p class="turnline"></p><button class="small" id="gShow" style="align-self:flex-start">정답 보기</button>`}
   else if(G===2){$('#gTitle').textContent='기원전 194년, 위만이 왕이 되었어요';
    pic.innerHTML=`<svg viewBox="0 0 640 400" aria-label="철기 문화를 받아들인 위만 조선"><use href="#a-ironsword" x="60" y="80" width="150" height="150"/><use href="#a-ironfarm" x="60" y="220" width="150" height="150"/>
    <path d="M230 210H330" stroke="#f6d56c" stroke-width="6" marker-end="url(#ay)"/><defs><marker id="ay" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#f6d56c"/></marker></defs>
@@ -508,11 +637,13 @@ const SCN=[
    const fall=pic.dataset.fall==='1';pic.innerHTML=trade(fall);pic.dataset.fall=fall?'1':'0';
    tx.innerHTML=`<div class="card"><h3>중계 무역</h3>두 나라 사이에서 물건을 <em>이어 주고</em> 이익을 얻는 무역이에요.<br>고조선은 한나라와 남쪽 나라들 사이의 길목에 있었어요.</div><div class="card"><span class="hand" style="font-weight:700;color:var(--yel)">① </span>중계 무역으로 큰 이익 → 고조선이 강해짐<br><span class="hand" style="font-weight:700;color:var(--yel)">② </span>한나라가 못마땅해함<br><span class="hand" style="font-weight:700;color:var(--yel)">③ </span>한나라의 침략 → <em>기원전 108년</em> 멸망</div><button class="${fall?'':'pri'}" id="gFall">${fall?'다시 무역 보기':'기원전 108년, 한나라의 침략!'}</button>`;
    $('#gFall').onclick=()=>{pic.dataset.fall=fall?'0':'1';render()}}
-  else{$('#gTitle').textContent='고조선이 무너진 뒤에는?';
-   pic.innerHTML=`<svg viewBox="0 0 640 400" aria-label="고조선 이후 여러 나라">${box(220,30,200,80,'고조선','기원전 108년 멸망','rgba(242,240,231,.5)')}<g stroke="#f6d56c" stroke-width="4">${[60,190,320,450,580].map(x=>`<path d="M320 110L${x} 230"/>`).join('')}</g>
-   ${[['부여',60,'#e3a0b9'],['고구려',190,'#9dd3f0'],['옥저',320,'#b9df9f'],['동예',450,'#f6d56c'],['삼한',580,'#f5a9b8']].map(([t,x,c])=>`<circle cx="${x}" cy="270" r="50" fill="${c}" stroke="#1a2d24" stroke-width="3"/><text x="${x}" y="280" text-anchor="middle" font-size="26" fill="#1a2d24">${t}</text>`).join('')}
-   <text x="320" y="370" text-anchor="middle" font-size="20" fill="#f2f0e7">기원전 2세기경부터 · 철기 문화를 바탕으로</text></svg>`;
-   tx.innerHTML=`<div class="card hl"><h3>여러 나라의 등장</h3>고조선이 무너진 뒤, 철기 문화를 바탕으로 <em>부여, 고구려, 옥저, 동예, 삼한</em>이 생겨났어요.</div><div class="card">어디에 있었고, 어떤 풍습이 있었을까?<br>지도에서 알아봐요!</div>`}}
+  else{$('#gTitle').textContent='고조선 연표를 완성해요';
+   pic.innerHTML=`<div class="ord">${ORD.map((o,i)=>{const ok=has('ord',i);return `<div class="yc"><div class="yr">${o[0]}</div><div class="lslot ${ok?'ok':''}" data-drop="ord-${i}" tabindex="0">${ok?o[1]:'사건 카드를 여기로'}</div></div>`}).join('')}${dropGame('ord')}</div>`;
+   tx.innerHTML=`<div class="card hl"><h3>무슨 일이 있었을까?</h3>사건 카드를 알맞은 연도 칸에 끌어다 놓아요.</div><p class="turnline"></p><button class="small" id="gShow" style="align-self:flex-start">정답 보기</button><div class="card"><h3>그 뒤에는?</h3>고조선이 무너진 뒤, 철기 문화를 바탕으로 <em>여러 나라</em>가 생겨났어요.<br>어디에 있었고 어떤 풍습이 있었는지 지도에서 맞혀 봐요!</div>`}
+  const gs=$('#gShow');if(gs)gs.onclick=()=>{const kind=G===1?'law':'ord',i=cards[kind].find(i=>!has(kind,i));if(i===undefined)return;reveal(kind+i);add(kind,i);render();gojoDone()};
+  teams()}
+ $('#gPic').addEventListener('dropitem',e=>{const [kd,ti]=(e.detail.to||'').split('-'),[kv,vi]=e.detail.v.split('-');if(!ti||kd!==kv||has(kd,+ti))return;
+  const r=judge(kd+ti,ti===vi,e.detail.t);if(r==='ok'||r==='fail'){add(kd,+ti);render();gojoDone()}});
  $('#gPrev').onclick=()=>{if(G>0){G--;render()}};$('#gNext').onclick=()=>{if(G<4){G++;render()}else go('nations')};
  HD.gojoseon={show:render};
 }
@@ -529,37 +660,45 @@ const SCN=[
   {k:'dongye',n:'동예',c:'#f6d56c',at:[127.95,38.55],bl:[[128.1,38.6,1.0,1.05]],place:'지금의 강원도 동해안',f:['왕 없이 ‘삼로’가 다스림','특산물: 단궁(활), 과하마(말), 반어피(가죽)','제천 행사 ‘무천’','남의 땅을 침범하면 노비·소·말로 갚음']},
   {k:'samhan',n:'삼한',c:'#f5a9b8',at:[127.75,35.75],bl:[[126.9,36.0,1.1,1.4],[128.85,36.2,1.0,0.95],[128.25,35.2,0.85,0.5]],sub:[['마한',126.85,36.4],['진한',128.95,36.5],['변한',128.2,35.05]],place:'한반도 남쪽 · 마한, 진한, 변한',f:['군장이 각 마을을 다스림','제사장 ‘천군’이 신성한 곳 ‘소도’를 다스림','벼농사가 발달','일 년에 두 번 제천 행사를 엶']}
  ];
- const CH=[['영고','buyeo'],['순장','buyeo'],['마가·우가·저가·구가','buyeo'],['동맹','goguryeo'],['활쏘기·말타기 무예','goguryeo'],['신랑이 신부 집에서 삶','goguryeo'],['민며느리제','okjeo'],['무천','dongye'],['단궁·과하마·반어피','dongye'],['천군과 소도','samhan'],['마한·진한·변한','samhan'],['일 년에 두 번 제천 행사','samhan']];
- const NK=Object.fromEntries(NAT.map(n=>[n.k,n]));
- const sv=$('#nMap svg');let sel=null;
+ const QZ=[['제천 행사 ‘영고’를 연 나라는?','buyeo','영고'],['왕이 죽으면 모시던 사람도 함께 묻은(순장) 나라는?','buyeo','순장'],['마가·우가·저가·구가가 지역을 나누어 다스린 나라는?','buyeo','마가·우가·저가·구가'],
+  ['제천 행사 ‘동맹’을 연 나라는?','goguryeo','동맹'],['산이 많아 농사가 어려웠고, 활쏘기·말타기를 중요하게 여긴 나라는?','goguryeo','활쏘기·말타기'],['결혼하면 신랑이 신부 집에서 한동안 산 나라는?','goguryeo','신랑이 신부 집에서 삶'],
+  ['여자아이를 데려와 기른 뒤 며느리로 삼은(민며느리제) 나라는?','okjeo','민며느리제'],
+  ['제천 행사 ‘무천’을 연 나라는?','dongye','무천'],['단궁(활)·과하마(말)·반어피(가죽)가 특산물인 나라는?','dongye','단궁·과하마·반어피'],['남의 땅을 침범하면 노비·소·말로 갚게 한 나라는?','dongye','남의 땅 침범하면 갚음'],
+  ['제사장 ‘천군’이 신성한 곳 ‘소도’를 다스린 나라는?','samhan','천군과 소도'],['벼농사가 발달하고, 일 년에 두 번 제천 행사를 연 나라는?','samhan','벼농사·두 번의 제천 행사']];
+ const sv=$('#nMap svg');let qOrder=null;
  const pl=pts=>pts.map((p,i)=>(i?'L':'M')+px(p[0]).toFixed(1)+' '+py(p[1]).toFixed(1)).join('')+'Z';
  const line=pts=>pts.map((p,i)=>(i?'L':'M')+px(p[0]).toFixed(1)+' '+py(p[1]).toFixed(1)).join('');
  const landD=LAND.map(pl).join('');
  const RIV=[['압록강',[[128.05,41.95],[127.4,41.45],[126.9,41.75],[126.3,41.3],[125.4,40.8],[124.9,40.45],[124.35,39.95]],[125.0,40.25]],['두만강',[[128.1,42.0],[128.9,42.1],[129.5,42.45],[129.9,42.95],[130.3,42.75],[130.7,42.3]],[130.6,43.25]],['쑹화강',[[128.05,42.0],[127.6,42.6],[127.0,43.2],[126.55,43.85],[126.4,44.6],[126.2,45.2],[126.7,45.75],[127.6,46.1],[129.5,46.9]],[128.4,46.0]]];
- function draw(){const rev=k=>has('rev',k);let o=`<defs><clipPath id="lc"><path d="${landD}"/></clipPath></defs><rect width="536" height="600" fill="rgba(157,211,240,.10)"/><path d="${landD}" fill="#3d5a45" stroke="rgba(242,240,231,.55)" stroke-width="1.2" stroke-linejoin="round"/>`;
-  o+=`<g clip-path="url(#lc)">${NAT.map(n=>n.bl.map(([lo,la,rx,ry])=>`<ellipse cx="${px(lo)}" cy="${py(la)}" rx="${rx*K*KX}" ry="${ry*K}" fill="${rev(n.k)?n.c:'rgba(242,240,231,.10)'}" fill-opacity="${rev(n.k)?.8:1}" stroke="${rev(n.k)?'none':'rgba(242,240,231,.45)'}" stroke-dasharray="5 5" stroke-width="2"/>`).join('')).join('')}</g>`;
-  o+=RIV.map(([n,pts,[lo,la]])=>`<path d="${line(pts)}" fill="none" stroke="#9dd3f0" stroke-width="2.6" stroke-linecap="round"/><text x="${px(lo)}" y="${py(la)}" text-anchor="middle" font-size="15" fill="#9dd3f0" paint-order="stroke" stroke="#21372d" stroke-width="3.5">${n}</text>`).join('');
+ const named=k=>has('names',k),allNamed=()=>NAT.every(n=>named(n.k));
+ const curQ=()=>{if(!qOrder)qOrder=shuf(QZ.map((q,i)=>i));return qOrder.find(i=>!has('nq',i))};
+ function draw(){let o=`<defs><clipPath id="lc"><path d="${landD}"/></clipPath></defs><rect width="536" height="600" fill="rgba(157,211,240,.10)"/><path d="${landD}" fill="#3d5a45" stroke="rgba(242,240,231,.55)" stroke-width="1.2" stroke-linejoin="round"/>`;
+  o+=NAT.map(n=>{const r=named(n.k),x=px(n.at[0]),y=py(n.at[1]);
+   return `<g data-drop="${n.k}"><g clip-path="url(#lc)">${n.bl.map(([lo,la,rx,ry])=>`<ellipse cx="${px(lo)}" cy="${py(la)}" rx="${rx*K*KX}" ry="${ry*K}" fill="${r?n.c:'rgba(242,240,231,.10)'}" fill-opacity="${r?.8:1}" stroke="${r?'rgba(26,45,36,.4)':'rgba(242,240,231,.45)'}" stroke-dasharray="5 5" stroke-width="2"/>`).join('')}</g>
+    ${r?`<text x="${x}" y="${y+8}" text-anchor="middle" font-size="26" fill="#1a2d24" paint-order="stroke" stroke="#f2f0e7" stroke-width="5">${n.n}</text>${(n.sub||[]).map(([t,lo,la])=>`<text x="${px(lo)}" y="${py(la)}" text-anchor="middle" font-size="14" fill="#1a2d24" paint-order="stroke" stroke="#f2f0e7" stroke-width="3">${t}</text>`).join('')}`
+     :`<rect x="${x-36}" y="${y-17}" width="72" height="34" rx="8" fill="#f2f0e7" stroke="#1a2d24" stroke-width="2"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" fill="#9a8f70">?</text>`}</g>`}).join('');
+  o+=`<g pointer-events="none">`+RIV.map(([n,pts,[lo,la]])=>`<path d="${line(pts)}" fill="none" stroke="#9dd3f0" stroke-width="2.6" stroke-linecap="round"/><text x="${px(lo)}" y="${py(la)}" text-anchor="middle" font-size="15" fill="#9dd3f0" paint-order="stroke" stroke="#21372d" stroke-width="3.5">${n}</text>`).join('');
   o+=`<path d="M${px(128.07)} ${py(42.0)-11}l9 14h-18z" fill="#f2f0e7"/><text x="${px(128.07)+12}" y="${py(42.0)+4}" font-size="15" fill="#f2f0e7" paint-order="stroke" stroke="#21372d" stroke-width="3.5">백두산</text>`;
-  o+=[['동해',131.3,39.3],['황해',123.9,36.4],['남해',127.6,33.75]].map(([t,lo,la])=>`<text x="${px(lo)}" y="${py(la)}" text-anchor="middle" font-size="22" fill="#9dd3f0" opacity=".85">${t}</text>`).join('');
-  o+=NAT.map(n=>{const x=px(n.at[0]),y=py(n.at[1]);
-   if(rev(n.k))return `<g class="blank" data-n="${n.k}" tabindex="0" role="button" aria-label="${n.n}"><text x="${x}" y="${y+8}" text-anchor="middle" font-size="26" fill="#1a2d24" paint-order="stroke" stroke="#f2f0e7" stroke-width="5">${n.n}</text>${(n.sub||[]).map(([t,lo,la])=>`<text x="${px(lo)}" y="${py(la)}" text-anchor="middle" font-size="14" fill="#1a2d24" paint-order="stroke" stroke="#f2f0e7" stroke-width="3">${t}</text>`).join('')}</g>`;
-   return `<g class="blank" data-n="${n.k}" tabindex="0" role="button" aria-label="나라 이름 보기"><rect x="${x-34}" y="${y-16}" width="68" height="32" rx="8" fill="#f2f0e7" stroke="#1a2d24" stroke-width="2"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" fill="#9a8f70">?</text></g>`}).join('');
+  o+=[['동해',131.3,39.3],['황해',123.9,36.4],['남해',127.6,33.75]].map(([t,lo,la])=>`<text x="${px(lo)}" y="${py(la)}" text-anchor="middle" font-size="22" fill="#9dd3f0" opacity=".85">${t}</text>`).join('')+'</g>';
   sv.innerHTML=o}
- function side(){const allRev=NAT.every(n=>has('rev',n.k)),left=CH.filter((c,i)=>!has('match',i));
-  $('#nGuide').innerHTML=!allRev?`<h3>1. 지도의 <em>빈칸</em>을 눌러 보세요</h3>나라 이름과 자리가 나타나요. (${S.rev.length}/5)`
-   :left.length?`<h3>2. 낱말 카드를 나라에 짝지어요</h3>낱말을 하나 고른 뒤, <em>지도</em>나 아래 <em>나라 카드</em>를 눌러요. (${S.match.length}/${CH.length})`
-   :`<h3>모든 짝을 찾았어요!</h3>부여 <em>영고·순장</em> · 고구려 <em>동맹</em> · 옥저 <em>민며느리제</em> · 동예 <em>무천</em> · 삼한 <em>소도·천군</em>`;
-  $('#nChips').innerHTML=allRev?CH.map(([t],i)=>has('match',i)?'':`<button class="chip ${sel===i?'sel':''}" data-c="${i}">${t}</button>`).join(''):'';
-  $('#nCards').innerHTML=NAT.map(n=>{const r=has('rev',n.k);const got=CH.map((c,i)=>[c,i]).filter(([c,i])=>c[1]===n.k&&has('match',i));
-   return `<button class="nc ${r?'rev':''}" data-n="${n.k}" ${r?'':'disabled'}><h3><i style="background:${r?n.c:'transparent'};border:2px solid ${n.c}"></i>${r?n.n:'?'}</h3>${r?`<div class="small">${n.place}</div><ul>${n.f.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<div class="small">지도에서 찾아보세요</div>'}${got.length?`<div class="got">${got.map(([c])=>`<span class="chip done">✓ ${c[0]}</span>`).join('')}</div>`:''}</button>`}).join('')}
+ function side(){const q=curQ(),done=allNamed()&&q===undefined;
+  $('#nGuide').innerHTML=!allNamed()?`<h3>1. 나라 이름표를 지도에 붙여요</h3>이름표를 끌어다 알맞은 <em>?</em> 자리에 놓아요. (${S.names.length}/5)<p class="turnline small" style="margin:.3em 0 0"></p>`
+   :!done?`<h3>2. 어느 나라의 풍습일까?</h3>문제 카드를 끌어다 <em>지도</em>나 아래 <em>나라 카드</em>에 놓아요. (${S.nq.length}/${QZ.length})<p class="turnline small" style="margin:.3em 0 0"></p>`
+   :`<h3>모두 맞혔어요!</h3>부여 <em>영고·순장</em> · 고구려 <em>동맹</em> · 옥저 <em>민며느리제</em> · 동예 <em>무천</em> · 삼한 <em>소도·천군</em>`;
+  $('#nQ').innerHTML=!allNamed()?`<div class="pool" style="justify-content:flex-start;margin:0">${shuf(NAT.filter(n=>!named(n.k))).map(n=>`<button class="pchip" data-drag="nm-${n.k}">${n.n}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="small" id="nShow" style="min-height:36px">정답 보기</button></div>`
+   :!done?`<div class="row"><button class="qcard" data-drag="q-${q}"><small>문제 ${S.nq.length+1}</small>${QZ[q][0]}</button><button class="small" id="nShow" style="min-height:36px">정답 보기</button></div>`:'';
+  $('#nCards').innerHTML=NAT.map(n=>{const r=named(n.k),got=QZ.map((x,i)=>[x,i]).filter(([x,i])=>x[1]===n.k&&has('nq',i)),all=QZ.filter(x=>x[1]===n.k).length===got.length;
+   return `<div class="nc" ${allNamed()?`data-drop="${n.k}" tabindex="0"`:''}><h3><i style="background:${r?n.c:'transparent'};border:2px solid ${n.c}"></i>${r?n.n:'?'}</h3>${r?`<div class="small">${n.place}</div>`:'<div class="small">지도에 이름표를 붙여요</div>'}
+    ${done?`<ul>${n.f.map(x=>`<li>${x}</li>`).join('')}</ul>`:got.length?`<div class="got">${got.map(([x])=>`<span class="chip done">✓ ${x[2]}</span>`).join('')}</div>`:''}${r&&!done&&!all&&got.length===0?'<div class="small">풍습을 맞히면 여기에 모여요</div>':''}</div>`}).join('');
+  const ns=$('#nShow');if(ns)ns.onclick=()=>{if(!allNamed()){const n=NAT.find(n=>!named(n.k));reveal('nm'+n.k);add('names',n.k)}else{reveal('q'+q);add('nq',q)}render();fin()};
+  teams()}
  function render(){draw();side()}
- function hitN(k,el){if(!has('rev',k)){add('rev',k);render();return}
-  if(sel===null)return;const ok=CH[sel][1]===k;if(ok){add('match',sel);sel=null;render();if(CH.every((c,i)=>has('match',i)))stamp('nations')}
-  else{const c=$(`#nChips [data-c="${sel}"]`);if(c){c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}}}
- sv.addEventListener('click',e=>{const g=e.target.closest('[data-n]');if(g)hitN(g.dataset.n)});
- sv.addEventListener('keydown',e=>{const g=e.target.closest('[data-n]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();hitN(g.dataset.n)}});
- $('#nChips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){sel=sel===+b.dataset.c?null:+b.dataset.c;side()}};
- $('#nCards').onclick=e=>{const b=e.target.closest('[data-n]');if(b&&!b.disabled)hitN(b.dataset.n,b)};
+ function fin(){if(allNamed()&&curQ()===undefined)stamp('nations')}
+ $('#nations').addEventListener('dropitem',e=>{const v=e.detail.v,to=e.detail.to;if(!NAT.some(n=>n.k===to))return;
+  if(v.startsWith('nm-')){const k=v.slice(3);if(named(to))return;const r=judge('nm'+k,k===to,e.detail.el);
+   if(r==='ok')add('names',k);else if(r==='fail')add('names',k);render();return}
+  if(v.startsWith('q-')){const i=+v.slice(2);if(has('nq',i))return;const r=judge('q'+i,QZ[i][1]===to,e.detail.el);
+   if(r==='ok'||r==='fail'){add('nq',i);if(r==='fail')toast(`정답은 ${NAT.find(n=>n.k===QZ[i][1]).n}!`,'no')}render();fin()}});
  HD.nations={show:render};
 }
 
@@ -572,20 +711,25 @@ const SCN=[
   quiz()}
  function quiz(){const box=$('#dQuiz');
   if(S.found.length<8){box.innerHTML=`<h3>시대 맞히기</h3><p>유물을 <em>8개 이상</em> 모으면 열려요.<br><span class="small">지금 ${S.found.length}개</span></p><button data-go="eras">유물 찾으러 가기</button>`;return}
-  if(!q||q.done&&q.ack){const ks=[...S.found].sort(()=>Math.random()-.5).slice(0,6);q={ks,i:0,ok:0,ans:null}}
-  if(q.i>=q.ks.length){const pass=q.ok>=5;if(pass)stamp('quiz');q.done=true;
-   box.innerHTML=`<h3>시대 맞히기 결과</h3><p class="hand" style="font-weight:700;font-size:1.3em">${q.ok}/${q.ks.length} 맞혔어요! ${pass?'<em>도장 획득!</em>':'5개 이상이면 도장!'}</p><button class="pri" id="qR">다시 하기</button>`;$('#qR').onclick=()=>{q.ack=true;quiz()};return}
+  if(!q)q={ks:shuf(S.found).slice(0,8),i:0,ans:null};
+  if(q.i>=q.ks.length){stamp('quiz');box.innerHTML=`<h3>시대 맞히기 끝!</h3><p>${q.ks.length}문제를 모두 풀었어요.</p><p class="turnline"></p><button class="pri" id="qR">다시 하기</button>`;$('#qR').onclick=()=>{q=null;quiz()};teams();return}
   const a=AK[q.ks[q.i]];
-  box.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">시대 맞히기</h3><span class="small">${q.i+1}/${q.ks.length} · 맞힘 ${q.ok}</span></div><div class="bigq">${ico(a.k)}<div class="hand" style="font-weight:700;font-size:1.3em">${a.n}<br><span class="small">어느 시대 것일까?</span></div></div><div class="row" id="qBtns" style="margin-top:8px">${ERA.map((e,i)=>`<button data-q="${i}" class="${q.ans!==null?(i===a.e?'pri':q.ans===i?'on':''):''}">${e.n}</button>`).join('')}</div>${q.ans!==null?`<p class="small" style="margin-bottom:0">${q.ans===a.e?'<em>정답!</em> ':'<span class="pk">아쉬워요.</span> '}${a.n}은(는) ${ERA[a.e].n} 시대 ${a.site?'유적':'유물'}이에요.</p>`:''}`;
-  box.querySelector('#qBtns').onclick=e=>{const b=e.target.closest('[data-q]');if(!b||q.ans!==null)return;q.ans=+b.dataset.q;if(q.ans===a.e)q.ok++;quiz();setTimeout(()=>{q.i++;q.ans=null;quiz()},1500)}}
- $('#dRows').onclick=e=>{const b=e.target.closest('[data-a]');if(b){artCard(b.dataset.a,false);return}const c=e.target.closest('[data-e]');if(c){go('eras');HD.eras.set(+c.dataset.e)}};
- let armed=false;$('#dReset').onclick=()=>{if(!armed){armed=true;$('#dReset').textContent='정말 지울까요? 한 번 더 누르면 지워져요';setTimeout(()=>{armed=false;$('#dReset').textContent='도감·도장 모두 지우기'},4000);return}
-  S={found:[],stamps:[],laws:[],rev:[],match:[]};save();armed=false;q=null;$('#dReset').textContent='도감·도장 모두 지우기';prog();render()};
+  box.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">시대 맞히기</h3><span class="small">${q.i+1}/${q.ks.length}</span></div>
+   <div class="bigq">${q.ans?ico(a.k):`<button class="ocard" data-drag="${a.k}" style="width:110px">${ico(a.k)}<span>${a.n}</span></button>`}<div class="hand" style="font-weight:700;font-size:1.2em">${q.ans?`${a.n}<br><span class="small">${ERA[a.e].n} 시대 ${a.site?'유적':'유물'}이에요.</span>`:'이 유물을 알맞은 시대 칸에<br>끌어다 놓아요'}</div></div>
+   <div class="eraboxes" style="margin-top:8px">${ERA.map((e,i)=>`<div data-drop="era-${i}" tabindex="0" style="${q.ans&&i===a.e?'background:var(--grn);color:var(--board2);border-style:solid':''}">${e.n}</div>`).join('')}</div>
+   <div class="row" style="margin-top:6px;justify-content:space-between">${q.ans?`<button class="pri" id="qN">다음 ▶</button>`:`<span class="turnline small"></span><button class="small" id="qS" style="min-height:36px">정답 보기</button>`}</div>`;
+  teams();
+  if(q.ans){$('#qN').onclick=()=>{q.i++;q.ans=null;quiz()};return}
+  $('#qS').onclick=()=>{reveal('dq'+q.i);q.ans='show';quiz()}}
+ $('#dQuiz').addEventListener('dropitem',e=>{if(!q||q.ans||!(e.detail.to||'').startsWith('era-'))return;const a=AK[q.ks[q.i]],r=judge('dq'+q.i,+e.detail.to.slice(4)===a.e,e.detail.t);if(r!=='retry'){q.ans=r;quiz()}});
+ $('#dRows').onclick=e=>{const b=e.target.closest('[data-a]');if(b){artCard(b.dataset.a);return}const c=e.target.closest('[data-e]');if(c){go('eras');HD.eras.set(+c.dataset.e)}};
+ let armed=false;$('#dReset').onclick=()=>{if(!armed){armed=true;$('#dReset').textContent='정말 지울까요? 한 번 더 누르면 지워져요';setTimeout(()=>{armed=false;$('#dReset').textContent='도감·도장·점수 모두 지우기'},4000);return}
+  const tn=S.tn;S=fresh();S.tn=tn;save();armed=false;q=null;$('#dReset').textContent='도감·도장·점수 모두 지우기';prog();teams();render()};
  HD.dogam={show:render};
 }
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
-prog();
+prog();teams();
 const h0=location.hash.slice(1);go(SC.some(s=>s.id===h0)?h0:'ruler');
 }
 </script>
