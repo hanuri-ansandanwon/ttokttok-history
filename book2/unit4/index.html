@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>똑똑 한국사 2권 4차시 · 되돌아보기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 교실 칠판 앞에서 함께 탐험하는 판서 수업 (80일간의 세계 일주 수업과 같은 시리즈)
+   IDEA: 초록 칠판 + 분필, 시대마다 '발굴 현장' 그림 속에서 유물을 찾아 도감에 모으는 게임
+   PICTURE: 시대별 마을 그림(반짝이는 곳 = 숨은 유물) / 한반도 지도 / 연표 자 / 중계 무역 그림
+   COLOUR and TYPE: 칠판 초록, 분필 흰색·노랑, 도장 빨강 / Gaegu + Gowun Dodum
+   LAYOUT: 위 탭, 큰 그림 + 옆 설명, 아래 유물 칸·도장판 */
+:root{color-scheme:dark;--paper:#f2f0e8;--onpaper:#1a2d25;--board:#21372d;--board2:#1a2d24;--chalk:#f2f0e7;--dim:rgba(242,240,231,.66);--faint:rgba(242,240,231,.22);--yel:#f6d56c;--pink:#f5a9b8;--blue:#9dd3f0;--grn:#b9df9f;--wood:#7b502c;--ink:#d2453f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#3a2716;color:var(--chalk);font:clamp(16px,1.15vw,23px)/1.5 'Gowun Dodum','Noto Sans KR',sans-serif;overflow-x:clip}
+.app{height:100vh;height:100dvh;display:flex;padding:clamp(4px,.7vw,12px)}
+.board{flex:1;min-height:0;display:flex;flex-direction:column;border:clamp(6px,.9vw,14px) solid var(--wood);border-radius:12px;background:radial-gradient(60% 50% at 20% 30%,rgba(255,255,255,.05),transparent 70%),radial-gradient(50% 60% at 80% 70%,rgba(255,255,255,.035),transparent 70%),var(--board);box-shadow:inset 0 0 90px rgba(0,0,0,.38),0 4px 0 #5c3a1e;position:relative}
+.hand,h2,h3,button,.tag,.big{font-family:'Gaegu','Gowun Dodum',cursive}
+header.top{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px clamp(12px,2vw,26px);border-bottom:2px dashed var(--faint)}
+.brand{font-family:'Gaegu';font-weight:700;font-size:1.05em;color:var(--dim);margin-right:auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.prog{font-family:'Gaegu';font-weight:700;border-color:var(--yel)!important;color:var(--yel)!important}
+main{flex:1;position:relative;overflow:auto;min-height:0;display:flex;flex-direction:column}
+.scene{display:none;flex:1;min-height:0;flex-direction:column;gap:clamp(8px,1.6vh,22px);padding:clamp(10px,1.8vh,24px) clamp(14px,2.4vw,44px) clamp(14px,2.4vh,32px)}
+.scene.on{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-weight:700;font-size:clamp(26px,2.3vw,44px);line-height:1.1;margin:0;text-wrap:balance}
+h3{font-weight:700;font-size:1.3em;line-height:1.15;margin:0 0 .3em}
+.tag{display:inline-block;color:var(--board2);background:var(--yel);padding:0 .45em;border-radius:6px;font-size:.62em;margin-right:.35em;vertical-align:.18em}
+em{font-style:normal;color:var(--yel);font-weight:700}
+.pk{color:var(--pink)}.bl{color:var(--blue)}.gr{color:var(--grn)}
+p{margin:.3em 0 .6em}
+.card{border:2px solid var(--faint);border-radius:14px;padding:.6em .9em;background:rgba(0,0,0,.08)}
+.card.hl{border-color:var(--yel);background:rgba(246,213,108,.08)}
+button{font-weight:700;font-size:1em;color:var(--chalk);background:rgba(255,255,255,.05);border:2px solid rgba(242,240,231,.55);border-radius:12px;min-height:44px;padding:.1em .85em;cursor:pointer;line-height:1.2}
+button:hover{background:rgba(255,255,255,.12)}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button.pri{background:var(--yel);color:var(--board2);border-color:var(--yel)}
+button.on{background:var(--chalk);color:var(--board2);border-color:var(--chalk)}
+button:disabled{opacity:.35;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{font-size:.84em;color:var(--dim)}
+svg text{font-family:'Gaegu','Gowun Dodum',cursive;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--yel);height:44px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ① 시간 자 */
+.rulerfig{position:relative;flex:1;min-height:200px}
+.rulerfig svg{position:absolute;inset:0;width:100%;height:100%}
+.rread{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(12px,2vw,36px);align-items:center}
+.rread .yr{font-family:'Gaegu';font-weight:700;font-size:clamp(30px,3vw,56px);line-height:1;color:var(--chalk)}
+.rread .cn{font-family:'Gaegu';font-weight:700;font-size:clamp(24px,2.3vw,42px);line-height:1.1;color:var(--yel)}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{font-size:.92em;padding:0 .6em;border-width:1.5px}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:clamp(10px,1.4vw,22px)}
+.quiz .q{font-family:'Gaegu';font-weight:700;font-size:1.35em;line-height:1.2}
+.quiz .ch{display:flex;gap:8px;flex-wrap:wrap;margin:.4em 0}
+.quiz .ch button{flex:1;min-width:0;white-space:nowrap;padding:0 .4em}
+.quiz .ch button.ok{background:var(--grn);color:var(--board2);border-color:var(--grn)}
+.quiz .ch button.no{background:var(--pink);color:var(--board2);border-color:var(--pink)}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--dim)}.dots i.o{background:var(--grn);border-color:var(--grn)}.dots i.x{background:var(--pink);border-color:var(--pink)}
+@media(max-width:1000px){.r3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rread{grid-template-columns:minmax(0,1fr)}}
+
+/* ② 시대 여행 */
+.eras{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.eras button{display:inline-flex;align-items:center;gap:.4em}
+.eras button .c{font-size:.8em;opacity:.8}
+.eras button.cur{background:var(--yel);color:var(--board2);border-color:var(--yel)}
+.eras .arr{color:var(--yel);font-family:'Gaegu';font-weight:700}
+.ewrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(12px,1.8vw,32px)}
+.sbox{position:relative;min-height:0}
+.sbox svg{position:absolute;inset:0;width:100%;height:100%;border-radius:14px}
+.spot{cursor:pointer}
+.spot .tw{animation:tw 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.12)}}
+.spot:hover .ring{stroke:#fff}
+.einfo{display:flex;flex-direction:column;gap:8px;overflow:auto}
+.einfo dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.25em .8em}
+.einfo dt{font-family:'Gaegu';font-weight:700;color:var(--yel);white-space:nowrap}
+.einfo dd{margin:0}
+.tray{display:flex;gap:clamp(6px,1vw,14px);flex-wrap:wrap;align-items:stretch}
+.slot{width:clamp(78px,7vw,120px);border:2px dashed var(--faint);border-radius:12px;text-align:center;padding:4px 4px 2px;font-family:'Gaegu';font-weight:700;font-size:.9em;line-height:1.1;background:none;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.slot svg{width:70%;aspect-ratio:1}
+.slot.got{border:2px solid var(--yel);background:rgba(246,213,108,.08);cursor:pointer}
+.slot .qm{font-size:2em;color:var(--faint);line-height:1.3}
+.trayhd{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:900px){.ewrap{grid-template-columns:minmax(0,1fr);flex:none}.sbox{aspect-ratio:16/9}}
+
+/* ③ 고조선 */
+.gtl{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.gtl button{border-radius:999px;font-size:1em}
+.gtl button.cur{background:var(--yel);color:var(--board2);border-color:var(--yel)}
+.gtl i{flex:1;min-width:16px;height:3px;background:var(--faint)}
+.gwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(12px,2vw,36px);align-items:stretch}
+.gpic{position:relative;min-height:260px}
+.gpic>svg{position:absolute;inset:0;width:100%;height:100%}
+.laws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,18px);height:100%;align-content:center}
+.law{background:var(--paper);color:var(--onpaper);border:none;border-radius:14px;padding:.8em .7em;min-height:220px;text-align:left;display:flex;flex-direction:column;gap:.4em;box-shadow:0 5px 0 rgba(0,0,0,.3);font-family:'Gowun Dodum',sans-serif;font-weight:400}
+.law:hover{background:#fffbe9}
+.law .lq{font-family:'Gaegu';font-weight:700;font-size:1.35em;line-height:1.15}
+.law .la{font-family:'Gaegu';font-weight:700;font-size:1.25em;color:#b23a34;line-height:1.15}
+.law .lm{border-top:2px dashed #c9c2ae;padding-top:.4em;font-size:.95em}
+.law .hint{margin-top:auto;font-family:'Gaegu';font-weight:700;color:#7b6a48}
+.gtext{display:flex;flex-direction:column;gap:10px;overflow:auto}
+@media(max-width:900px){.gwrap{grid-template-columns:minmax(0,1fr);flex:none}.gpic{min-height:320px}.laws{grid-template-columns:minmax(0,1fr)}.law{min-height:0}}
+
+/* ④ 여러 나라 */
+.nwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(12px,2vw,36px)}
+.mbox{position:relative;min-height:0}
+.mbox svg{position:absolute;inset:0;width:100%;height:100%}
+.blank{cursor:pointer}.blank:hover rect{fill:#fff3c4}
+.nright{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+.ncards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.nc{border:2px solid var(--faint);border-radius:14px;padding:.45em .7em;background:rgba(0,0,0,.08);text-align:left;font-family:'Gowun Dodum',sans-serif;font-weight:400;cursor:default;min-height:0;display:block;width:100%}
+.nc.rev{cursor:pointer}
+.nc.rev:hover{background:rgba(255,255,255,.08)}
+.nc h3{font-size:1.2em;margin:0 0 .15em;display:flex;gap:.4em;align-items:center}
+.nc h3 i{width:.8em;height:.8em;border-radius:50%;display:inline-block}
+.nc ul{margin:.1em 0 0;padding-left:1.1em;font-size:.9em}
+.nc .got{display:flex;flex-wrap:wrap;gap:4px;margin-top:.3em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:'Gaegu';font-weight:700;border:2px solid var(--yel);border-radius:999px;padding:0 .7em;min-height:40px;font-size:1em;background:rgba(246,213,108,.06)}
+.chip.sel{background:var(--yel);color:var(--board2)}
+.chip.done{border-color:var(--grn);color:var(--grn);background:none;min-height:30px;font-size:.88em;cursor:default}
+@media(max-width:900px){.nwrap{grid-template-columns:minmax(0,1fr);flex:none}.mbox{aspect-ratio:.9}}
+
+/* ⑤ 도감 */
+.dg{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(12px,2vw,36px);flex:1;min-height:0}
+.dgl{display:flex;flex-direction:column;gap:8px;overflow:auto}
+.dgrow{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:10px;align-items:center}
+.dgrow .en{font-family:'Gaegu';font-weight:700;font-size:1.2em;color:var(--yel);line-height:1.05}
+.dgrow .en small{display:block;color:var(--dim);font-size:.68em}
+.dgcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.dc{aspect-ratio:1.15;justify-content:center;background:var(--paper);color:var(--onpaper);border:none;border-radius:12px;padding:6px 4px 4px;text-align:center;font-family:'Gaegu';font-weight:700;font-size:.95em;line-height:1.1;box-shadow:0 4px 0 rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;min-height:0}
+.dc svg{width:auto;height:62%;aspect-ratio:1}
+.dc.no{background:rgba(242,240,231,.07);color:var(--dim);box-shadow:none;border:2px dashed var(--faint);cursor:default}
+.dc.no .qm{font-size:2.2em;line-height:1.4;color:var(--faint)}
+.meter{height:14px;border-radius:99px;background:rgba(242,240,231,.12);overflow:hidden}
+.meter b{display:block;height:100%;background:var(--yel);border-radius:99px;transition:width .5s}
+.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed var(--faint);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Gaegu';font-weight:700;font-size:.82em;line-height:1.05;color:var(--dim);padding:6px}
+.st.on{border:3px solid var(--ink);color:#fff;background:radial-gradient(circle,rgba(210,69,63,.9),rgba(170,40,36,.92));transform:rotate(-8deg);box-shadow:0 0 0 3px rgba(210,69,63,.35)}
+.dgr{display:flex;flex-direction:column;gap:10px;overflow:auto}
+.eq button{flex:1;min-width:5em}
+.eq .bigq{display:flex;align-items:center;gap:12px}
+.eq .bigq svg{width:90px;height:90px;background:var(--paper);border-radius:12px;padding:6px;flex:none}
+@media(max-width:1000px){.dg{grid-template-columns:minmax(0,1fr);flex:none}.dgcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 창 */
+.modal{position:fixed;inset:0;background:rgba(8,16,12,.72);display:none;align-items:center;justify-content:center;padding:clamp(8px,2vw,30px);z-index:20}
+.modal.on{display:flex;animation:fade .25s}
+.mb{position:relative;width:min(760px,100%);max-height:100%;overflow:auto;background:var(--board);border:clamp(5px,.7vw,10px) solid var(--wood);border-radius:14px;padding:clamp(14px,2vw,28px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.mclose{position:absolute;top:10px;right:10px}
+.acard{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(12px,2vw,28px);align-items:center}
+.acard .pic{background:var(--paper);border-radius:16px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.acard .pic svg{width:78%;height:78%}
+.new{display:inline-block;font-family:'Gaegu';font-weight:700;color:var(--board2);background:var(--grn);border-radius:6px;padding:0 .4em;font-size:.95em}
+.stampbig{width:min(260px,60vw);aspect-ratio:1;margin:10px auto;border-radius:50%;border:6px solid var(--ink);color:#fff;background:radial-gradient(circle,#d2453f,#a8302b);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Gaegu';font-weight:700;font-size:1.5em;line-height:1.1;text-align:center;transform:rotate(-8deg);animation:thud .45s cubic-bezier(.2,1.6,.4,1)}
+.stampbig b{font-size:1.5em}
+@keyframes thud{from{transform:rotate(-8deg) scale(2.2);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
+@media(max-width:600px){.acard{grid-template-columns:minmax(0,1fr)}.acard .pic{width:60%;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 끌어다 놓기 · 팀 */
+[data-drag]{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+[data-drag].sel{outline:3px solid var(--yel);outline-offset:2px}
+[data-drag].dragging{opacity:.3}
+.ghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg) scale(1.06);opacity:.95;box-shadow:0 10px 24px rgba(0,0,0,.45);margin:0}
+.hot{outline:3px solid var(--yel)!important;outline-offset:3px;background:rgba(246,213,108,.18)!important}
+g.hot{outline:none!important}
+g.hot ellipse,g.hot rect{stroke:#f6d56c!important;stroke-width:4!important;stroke-dasharray:none!important}
+.dropbox{border:3px dashed var(--yel);border-radius:14px;min-height:88px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Gaegu';font-weight:700;font-size:1.15em;color:var(--yel);padding:.4em;background:rgba(246,213,108,.05)}
+.tm{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tm .t{font-family:'Gaegu';font-weight:700;border:2px solid var(--faint);border-radius:999px;padding:0 .7em;min-height:40px;display:inline-flex;align-items:center;gap:.3em;white-space:nowrap}
+.tm .t.cur{background:var(--yel);color:var(--board2);border-color:var(--yel)}
+.tm .t.cur:after{content:'차례';font-size:.75em;background:var(--board2);color:var(--yel);border-radius:6px;padding:0 .3em}
+.tm button{min-height:40px;padding:0 .6em;font-size:.9em}
+header.top button{padding:0 .6em}
+header.top{gap:6px 10px}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:70;background:var(--paper);color:var(--onpaper);font-family:'Gaegu';font-weight:700;font-size:clamp(20px,1.8vw,32px);padding:.25em 1em;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.toast.ok{background:var(--grn)}.toast.no{background:var(--pink)}
+.opts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ocard{background:var(--paper);color:var(--onpaper);border:none;border-radius:14px;width:clamp(110px,12vw,150px);padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:'Gaegu';font-weight:700;font-size:1.05em;line-height:1.1;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.ocard svg{width:72%;aspect-ratio:1}
+.ocard:disabled{opacity:.3;box-shadow:none}
+.rid{display:flex;flex-direction:column;gap:12px}
+.hint{font-size:1.1em;margin:0}
+.hint b{font-family:'Gaegu';color:var(--yel)}
+.turnline{font-family:'Gaegu';font-weight:700;color:var(--dim)}
+.turnline em{font-size:1.15em}
+.lslot{border:2.5px dashed #b9a87a;border-radius:10px;min-height:52px;display:flex;align-items:center;justify-content:center;font-family:'Gaegu';font-weight:700;color:#9a8a5c;text-align:center;padding:.2em}
+.pool{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;grid-column:1/-1}
+.pchip{font-family:'Gaegu';font-weight:700;background:var(--paper);color:var(--onpaper);border:none;border-radius:12px;padding:.2em .9em;min-height:48px;font-size:1.1em;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.ord{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:center;height:100%}
+.ord .yc{text-align:center}
+.ord .yr{font-family:'Gaegu';font-weight:700;font-size:1.4em;color:var(--yel)}
+.ord .lslot{border-color:var(--yel);color:var(--dim);min-height:90px;background:rgba(0,0,0,.1)}
+.ord .lslot.ok,.law .lslot.ok{border-style:solid;color:var(--onpaper);background:var(--paper)}
+.qcard{background:var(--paper);color:var(--onpaper);border:none;border-radius:14px;padding:.5em 1em;font-family:'Gaegu';font-weight:700;font-size:1.25em;line-height:1.2;box-shadow:0 5px 0 rgba(0,0,0,.3);text-align:left;max-width:100%}
+.qcard small{display:block;font-size:.7em;color:#7b6a48}
+.eraboxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.eraboxes div{border:2px dashed var(--yel);border-radius:10px;min-height:56px;display:flex;align-items:center;justify-content:center;font-family:'Gaegu';font-weight:700;color:var(--yel);text-align:center}
+.yslot{display:inline-flex;min-width:6.5em;min-height:52px;vertical-align:middle;margin:0 .2em}
+.tset{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+@media(max-width:700px){.ord{grid-template-columns:minmax(0,1fr)}.toast{white-space:normal;width:90vw;text-align:center}}
+
+/* 2단원 */
+.fgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,22px)}
+.fc{border-radius:16px;background:var(--paper);color:var(--onpaper);padding:.6em .8em;display:flex;flex-direction:column;gap:6px;box-shadow:0 5px 0 rgba(0,0,0,.3);border-top:12px solid var(--c)}
+.fc h3{font-size:1.6em;margin:0;color:var(--onpaper)}
+.fc .story{font-size:.92em;color:#4b5a50;min-height:2.8em}
+.fc .lab{font-family:'Gaegu';font-weight:700;color:#7b6a48;font-size:.9em;margin-bottom:-4px}
+.fc .lslot{min-height:46px;font-size:1.05em}
+.fc .lslot.ok{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 30%,#fff);color:var(--onpaper)}
+.frow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.frow .pool{flex:1}
+.fside{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:clamp(12px,2vw,36px)}
+.hright{display:flex;flex-direction:column;gap:10px;overflow:auto}
+.bigslot{min-height:64px;font-size:1.2em}
+.uwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(12px,2vw,36px)}
+.tline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
+.tline .yc{text-align:center}
+.tline .yr{font-family:'Gaegu';font-weight:700;font-size:1.3em;color:var(--yel)}
+.tline .lslot{border-color:var(--yel);color:var(--dim);min-height:78px;background:rgba(0,0,0,.1);flex-direction:column}
+.tline .lslot.ok{border-style:solid;background:var(--paper);color:var(--onpaper)}
+.tline .lslot small{font-family:'Gowun Dodum';font-weight:400;font-size:.72em;color:#5b5a4c;line-height:1.25}
+.heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hero{background:var(--paper);color:var(--onpaper);border-radius:16px;padding:.7em .8em;display:flex;flex-direction:column;gap:6px;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.hero .yr{font-family:'Gaegu';font-weight:700;color:#b23a34;font-size:1.15em}
+.hero h3{color:var(--onpaper);margin:0}
+.hero .lslot.ok{border-style:solid;background:#fff4cf;color:var(--onpaper)}
+.dgcards6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.natboxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.natboxes div{border:2px dashed var(--yel);border-radius:10px;min-height:48px;display:flex;align-items:center;justify-content:center;font-family:'Gaegu';font-weight:700;color:var(--yel);text-align:center}
+.dgrow .en{font-size:1.15em}
+@media(max-width:1000px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));flex:none}.hwrap,.uwrap{grid-template-columns:minmax(0,1fr);flex:none}#hMap{aspect-ratio:.63}.tline{grid-template-columns:repeat(2,minmax(0,1fr))}.heroes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+
+.pchip:hover,.ocard:hover,.qcard:hover,.dc:hover{background:#fffbe9}
+button.small{white-space:nowrap}
+
+/* 4단원 */
+.ecols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;flex:1;min-height:0}
+.ecol{border:2px dashed var(--c);border-radius:14px;padding:.5em;display:flex;flex-direction:column;gap:6px;background:rgba(0,0,0,.08);min-height:200px;overflow:auto}
+.ecol h3{color:var(--c);margin:0;font-size:1.25em}
+.ecol .yrs{font-size:.78em;color:var(--dim);margin-top:-4px}
+.ecol .chip.done{color:var(--chalk);border-color:var(--c);white-space:normal}
+.qcard.big{display:flex;align-items:center;gap:12px;font-size:1.35em}
+.qcard.big svg{width:72px;height:72px;flex:none}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.who .hero{min-height:0}
+.line8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:stretch}
+.line8 .yc{display:flex;flex-direction:column;gap:4px;text-align:center}
+.line8 .num{font-family:'Gaegu';font-weight:700;color:var(--yel);font-size:1.4em}
+.line8 .lslot{border-color:var(--yel);color:var(--dim);min-height:96px;background:rgba(0,0,0,.1);flex-direction:column;font-size:.95em}
+.line8 .lslot.ok{border-style:solid;background:var(--paper);color:var(--onpaper)}
+.line8 .lslot small{font-family:'Gowun Dodum';font-weight:400;font-size:.75em;color:#5b5a4c}
+.bell{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.bell .q{font-family:'Gaegu';font-weight:700;font-size:clamp(26px,2.4vw,44px);line-height:1.15;text-wrap:balance}
+.bell .dropbox{min-height:80px;font-size:1.3em}
+.mm{position:relative;flex:1;min-height:420px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:clamp(14px,2.4vw,40px);align-content:center}
+.mm>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.mm .node{position:relative;z-index:1;background:var(--paper);color:var(--onpaper);border-radius:16px;padding:.5em .7em;box-shadow:0 5px 0 rgba(0,0,0,.3);border-top:10px solid var(--c)}
+.mm .node{align-self:center}
+.mm .node h3{color:var(--onpaper);margin:0 0 .2em;font-size:1.2em}
+.mm .node .lslot{min-height:40px;display:inline-flex;min-width:6.5em;margin:2px 2px;padding:0 .5em;vertical-align:middle}
+.mm .node .lslot.ok{border-style:solid;background:#fff4cf;color:var(--onpaper)}
+.mm .center{position:relative;z-index:1;align-self:center;justify-self:center;background:var(--yel);color:var(--board2);border-radius:50%;width:min(220px,100%);aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Gaegu';font-weight:700;font-size:1.5em;line-height:1.1;padding:.6em;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,2vw,30px);min-height:300px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(90px,12vw,170px)}
+.pod .bar{width:100%;border-radius:12px 12px 0 0;display:flex;align-items:flex-start;justify-content:center;font-family:'Gaegu';font-weight:700;font-size:2.2em;color:var(--board2);padding-top:.2em}
+.pod .nm{font-family:'Gaegu';font-weight:700;font-size:1.5em}
+.pod .sc{color:var(--yel);font-family:'Gaegu';font-weight:700;font-size:1.2em}
+.cert{background:var(--paper);color:var(--onpaper);border-radius:16px;padding:1.2em 1.4em;border:6px double #c9a24a;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.3);position:relative}
+.cert h3{color:#8a2626;font-size:2em;margin:.1em 0}
+.cert .stampbig{position:absolute;right:16px;bottom:10px;width:110px;font-size:.8em;border-width:4px;animation:none}
+@media(max-width:1000px){.ecols{grid-template-columns:repeat(2,minmax(0,1fr));flex:none}.who{grid-template-columns:repeat(2,minmax(0,1fr))}.line8{grid-template-columns:repeat(4,minmax(0,1fr))}.mm{grid-template-columns:minmax(0,1fr);min-height:0}.mm>svg{display:none}.mm .center{order:-1;width:160px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sym"></defs></svg>
+
+<div class="app"><div class="board">
+<header class="top">
+ <div class="brand">똑똑 한국사 2권 4차시</div>
+ <nav class="tabs" aria-label="수업 선택">
+  <button data-go="era">① 시대 칸 정리</button>
+  <button data-go="who">② 누구일까요?</button>
+  <button data-go="line">③ 줄 세우기</button>
+  <button data-go="bell">④ 골든벨</button>
+  <button data-go="mm">⑤ 마인드맵</button>
+  <button data-go="award">⑥ 시상식</button>
+ </nav>
+ <div class="tm" id="teams" aria-label="팀 점수"></div>
+ <button class="prog" data-go="award" id="prog">도장 0/7</button>
+ <button id="fs">전체 화면</button>
+</header>
+
+<main>
+<section class="scene" id="era">
+ <h2><span class="tag">한눈에 보는 우리 역사</span>어느 시대의 일일까? 알맞은 칸에 넣어요</h2>
+ <div class="row" id="eTop"></div>
+ <div class="ecols" id="eCols"></div>
+</section>
+
+<section class="scene" id="who">
+ <h2><span class="tag">퀴즈 1</span>누구일까요? 이름 카드를 알맞은 설명에 놓아요</h2>
+ <div class="who" id="wGrid"></div>
+ <div id="wPool"></div>
+</section>
+
+<section class="scene" id="line">
+ <h2><span class="tag">퀴즈 2</span>먼저 일어난 일부터 차례대로 줄 세워요</h2>
+ <div class="line8" id="lGrid"></div>
+ <div id="lPool"></div>
+ <div class="card small" id="lHint">힌트! 처음 본 연표의 세 칸(고려 후기 → 조선 전기 → 조선 후기)을 먼저 떠올려 보세요.</div>
+</section>
+
+<section class="scene" id="bell">
+ <h2><span class="tag">도전! 골든벨</span><span id="bTitle">2-1~2-3차시 핵심 문제</span></h2>
+ <div class="bell" id="bBox"></div>
+</section>
+
+<section class="scene" id="mm">
+ <h2><span class="tag">마인드맵 완성하기</span><span id="mTitle">빈칸에 알맞은 낱말 카드를 놓아요</span></h2>
+ <div class="eras" id="mBtns"></div>
+ <div class="mm" id="mBox"></div>
+ <div id="mPool"></div>
+</section>
+
+<section class="scene" id="award">
+ <h2><span class="tag">시상식</span>오늘의 우리 역사 박사는?</h2>
+ <div class="uwrap">
+  <div id="aPod" style="display:flex;flex-direction:column;gap:14px"></div>
+  <div class="gtext" id="aSide"></div>
+ </div>
+</section>
+</main>
+
+<div class="modal" id="mA" role="dialog" aria-modal="true" aria-labelledby="mAt"><div class="mb"><button class="mclose" data-close>닫기 ✕</button><div id="mAin"></div></div></div>
+<div class="modal" id="mS" role="dialog" aria-modal="true" aria-label="도장 받기"><div class="mb" style="width:min(460px,100%);text-align:center"><button class="mclose" data-close>닫기 ✕</button><div id="mSin"></div></div></div>
+<div class="modal" id="mT" role="dialog" aria-modal="true" aria-label="팀 설정"><div class="mb" style="width:min(520px,100%);text-align:center"><button class="mclose" data-close>닫기 ✕</button><div id="mTin"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SK='#f1d3b0',INK='#2b221d';
+function person(kind,prop,robe,bg){
+ let o=`<circle cx="50" cy="50" r="48" fill="${bg}"/><path d="M16 98Q18 68 50 64Q82 68 84 98Z" fill="${robe}" stroke="${INK}" stroke-width="2"/><path d="M42 66L50 80L58 66" fill="#efe6cf" stroke="${INK}" stroke-width="1.5"/>`;
+ if(kind==='king')o+=`<circle cx="50" cy="84" r="7" fill="#d9b04e" stroke="${INK}" stroke-width="1.2"/><path d="M47 84h6M50 81v6" stroke="#b23a34" stroke-width="1.5"/>`;
+ if(kind==='gen')o+=`<path d="M22 80Q50 74 78 80M20 90Q50 84 80 90" stroke="#9aa0a8" stroke-width="2.5" fill="none"/>`;
+ if(kind==='monk')o+=`<path d="M30 70L66 98" stroke="#8a5a2a" stroke-width="8"/>`;
+ o+=`<circle cx="50" cy="44" r="16" fill="${SK}" stroke="${INK}" stroke-width="1.8"/><circle cx="44" cy="44" r="1.8" fill="${INK}"/><circle cx="56" cy="44" r="1.8" fill="${INK}"/><path d="M45 52Q50 55 55 52" stroke="${INK}" stroke-width="1.6" fill="none"/>`;
+ if(kind==='king')o+=`<path d="M34 38Q34 22 50 22Q66 22 66 38Z" fill="#1d1d1d"/><ellipse cx="40" cy="24" rx="5" ry="3" fill="#1d1d1d"/><ellipse cx="60" cy="24" rx="5" ry="3" fill="#1d1d1d"/><path d="M33 38H67" stroke="#d9b04e" stroke-width="2"/>`;
+ if(kind==='off')o+=`<path d="M35 37Q35 23 50 23Q65 23 65 37Z" fill="#1d1d1d"/><rect x="18" y="31" width="64" height="4" rx="2" fill="#1d1d1d"/>`;
+ if(kind==='gen')o+=`<path d="M32 40Q32 20 50 20Q68 20 68 40L71 44H29Z" fill="#6b6f76" stroke="${INK}" stroke-width="1.5"/><path d="M50 20V10" stroke="#b23a34" stroke-width="3"/><path d="M38 38Q44 34 47 39M53 39Q56 34 62 38" stroke="${INK}" stroke-width="1.8" fill="none"/>`;
+ if(kind==='mongol')o+=`<path d="M32 40Q32 22 50 22Q68 22 68 40Z" fill="#7a5530" stroke="${INK}" stroke-width="1.5"/><path d="M29 40Q50 34 71 40V44Q50 38 29 44Z" fill="#d9c49a" stroke="${INK}" stroke-width="1.2"/><path d="M50 22V14" stroke="#b23a34" stroke-width="3"/>`;
+ if(kind==='queen')o+=`<path d="M33 44Q30 24 50 24Q70 24 67 44Q64 34 50 33Q36 34 33 44Z" fill="#1d1d1d"/><circle cx="50" cy="22" r="7" fill="#1d1d1d"/><path d="M40 20L44 12L50 18L56 12L60 20Z" fill="#d9b04e" stroke="${INK}" stroke-width="1"/>`;
+ if(kind==='monk')o+=`<path d="M36 36Q40 30 46 32" stroke="#d9b896" stroke-width="2" fill="none"/>`;
+ const P={
+  patch:`<ellipse cx="44" cy="44" rx="5" ry="4" fill="#111"/><path d="M34 38L66 48" stroke="#111" stroke-width="1.8"/>`,
+  boat:`<path d="M62 84H94L88 94H68Z" fill="#7a5530" stroke="${INK}" stroke-width="1.5"/><path d="M78 84V66L90 82Z" fill="#efe6cf" stroke="${INK}" stroke-width="1.2"/>`,
+  scroll:`<rect x="66" y="74" width="26" height="16" rx="3" fill="#efe6cf" stroke="${INK}" stroke-width="1.5"/><circle cx="66" cy="82" r="4" fill="#c9a24a"/><circle cx="92" cy="82" r="4" fill="#c9a24a"/><path d="M71 79H87M71 84H84" stroke="${INK}" stroke-width="1"/>`,
+  book:`<path d="M64 76L78 72L92 76V94L78 90L64 94Z" fill="#4f6e9b" stroke="${INK}" stroke-width="1.5"/><path d="M78 72V90" stroke="#efe6cf" stroke-width="1.5"/>`,
+  bubble:`<path d="M66 8H94Q98 8 98 12V26Q98 30 94 30H80L72 38L74 30H66Q62 30 62 26V12Q62 8 66 8Z" fill="#fff" stroke="${INK}" stroke-width="1.5"/><circle cx="72" cy="19" r="2" fill="${INK}"/><circle cx="80" cy="19" r="2" fill="${INK}"/><circle cx="88" cy="19" r="2" fill="${INK}"/>`,
+  bow:`<path d="M80 50Q98 72 80 96" stroke="#7a5530" stroke-width="3.5" fill="none"/><path d="M80 50V96" stroke="#efe6cf" stroke-width="1"/>`,
+  star:`<path d="M82 6L86 16L97 17L89 24L91 35L82 29L73 35L75 24L67 17L78 16Z" fill="#f6d56c" stroke="${INK}" stroke-width="1.2"/>`,
+  crownq:`<path d="M68 22L72 10L79 18L84 8L89 18L96 10L98 22Z" fill="#d9b04e" stroke="${INK}" stroke-width="1.2"/><text x="83" y="38" font-size="16" text-anchor="middle" fill="#b23a34" font-family="sans-serif" font-weight="700">?</text>`,
+  compass:`<circle cx="80" cy="82" r="13" fill="#e8d8a8" stroke="${INK}" stroke-width="1.5"/><circle cx="80" cy="82" r="8" fill="none" stroke="#8a6a2a" stroke-width="1"/><path d="M80 72L83 82L80 92L77 82Z" fill="#b23a34"/>`,
+  sword:`<path d="M70 98L94 60" stroke="#9aa0a8" stroke-width="4" stroke-linecap="round"/><path d="M72 88L80 94" stroke="#7a5530" stroke-width="4"/>`,
+  cannon:`<path d="M62 88L92 76L94 82L64 94Z" fill="#2b2b30" stroke="${INK}" stroke-width="1.2"/><circle cx="70" cy="94" r="5" fill="#7a5530"/><path d="M94 70l4 -6M96 76l6 -2M92 66l0 -6" stroke="#f08a3c" stroke-width="2.5" stroke-linecap="round"/>`,
+  seal:`<rect x="70" y="72" width="22" height="22" rx="3" fill="#d2453f" stroke="${INK}" stroke-width="1.5"/><path d="M75 78H87M75 83H87M75 88H87" stroke="#fff" stroke-width="1.5"/>`};
+ return o+(P[prop]||'')}
+
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- 저장 ---------- */
+const KEY='hanuri-khist-b2-4';
+const fresh=()=>({found:[],stamps:[],er:[],eround:[],wh:[],ln:[],bq:[],mf:[],tn:2,sc:[0,0,0,0],turn:0});
+let S=fresh();
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const has=(a,k)=>S[a].includes(k),add=(a,k)=>{if(!has(a,k)){S[a].push(k);save();return true}return false};
+function prog(){$('#prog').textContent=`도장 ${S.stamps.length}/${STAMPS.length}`}
+
+/* ---------- 팀 ---------- */
+const TC=['#f6d56c','#9dd3f0','#f5a9b8','#b9df9f'];
+function teams(){$('#teams').innerHTML=Array.from({length:S.tn},(_,i)=>`<span class="t ${i===S.turn?'cur':''}">${i+1}팀 ★${S.sc[i]}</span>`).join('')+`<button id="tSet" aria-label="팀 설정">팀 설정</button>`;
+ $('#tSet').onclick=teamSet;$$('.turnline').forEach(el=>el.innerHTML=turnTxt())}
+const turnTxt=()=>`지금 차례: <em>${S.turn+1}팀</em> · 첫 번에 맞히면 ★2, 두 번째에 ★1`;
+function teamSet(){openM('mT',`<h2>팀 설정</h2><p>몇 팀으로 할까요?</p><div class="tset">${[2,3,4].map(n=>`<button data-tn="${n}" class="${S.tn===n?'pri':''}">${n}팀</button>`).join('')}</div><div class="tset"><button id="tNext">다음 팀으로 차례 넘기기</button><button id="tZero">점수 0으로</button></div><p class="small">점수: ${Array.from({length:S.tn},(_,i)=>`${i+1}팀 ★${S.sc[i]}`).join(' · ')}</p>`);
+ $('#mTin').onclick=e=>{const b=e.target.closest('[data-tn]');if(b){S.tn=+b.dataset.tn;S.turn=S.turn%S.tn;save();teams();teamSet();return}
+  if(e.target.id==='tNext'){nextTurn();teamSet()}if(e.target.id==='tZero'){S.sc=[0,0,0,0];S.turn=0;save();teams();teamSet()}}}
+function nextTurn(){S.turn=(S.turn+1)%S.tn;save();teams()}
+let tT=0;function toast(t,c=''){const el=$('#toast');el.innerHTML=t;el.className='toast on '+c;clearTimeout(tT);tT=setTimeout(()=>el.className='toast '+c,1900)}
+/* 문제 판정: 첫 번 ★2, 두 번째 ★1, 두 번 틀리면 정답 공개 후 차례 넘김 */
+const TRY={};
+function judge(key,ok,el){const tm=S.turn+1;
+ if(ok){const p=TRY[key]?1:2;delete TRY[key];S.sc[S.turn]+=p;toast(`${tm}팀 정답! +${'★'.repeat(p)}`,'ok');nextTurn();return 'ok'}
+ if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+ if(!TRY[key]){TRY[key]=1;toast(`${tm}팀, 아쉬워요! 한 번 더`,'no');return 'retry'}
+ delete TRY[key];toast(`${tm}팀, 정답을 알아봐요`,'no');nextTurn();return 'fail'}
+function reveal(key){delete TRY[key];toast('선생님이 정답을 보여 줬어요')}
+
+/* ---------- 끌어다 놓기 (마우스·터치) + 눌러서 옮기기 ---------- */
+let drag=null,selD=null;
+const hotOff=()=>$$('.hot').forEach(x=>x.classList.remove('hot'));
+function fire(d,t){hotOff();if(selD){selD.classList.remove('sel');selD=null}
+ t.dispatchEvent(new CustomEvent('dropitem',{bubbles:true,detail:{v:d.dataset.drag,el:d,t,to:t.dataset.drop}}))}
+document.addEventListener('pointerdown',e=>{const d=e.target.closest('[data-drag]');if(!d||d.disabled||e.button>0)return;e.preventDefault();drag={el:d,x:e.clientX,y:e.clientY,moved:false,g:null,hot:null}});
+document.addEventListener('pointermove',e=>{if(!drag)return;
+ if(!drag.moved){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.moved=true;const r=drag.el.getBoundingClientRect(),g=drag.el.cloneNode(true);g.classList.add('ghost');g.classList.remove('sel');g.style.width=r.width+'px';g.style.height=r.height+'px';document.body.appendChild(g);drag.g=g;drag.el.classList.add('dragging')}
+ drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
+ const u=document.elementFromPoint(e.clientX,e.clientY),t=u&&u.closest('[data-drop]');if(t!==drag.hot){hotOff();if(t)t.classList.add('hot');drag.hot=t}});
+function endDrag(e,cancel){if(!drag)return;const d=drag;drag=null;if(d.g)d.g.remove();d.el.classList.remove('dragging');hotOff();
+ if(cancel)return;if(d.moved){if(d.hot)fire(d.el,d.hot)}else{if(selD===d.el){d.el.classList.remove('sel');selD=null}else{if(selD)selD.classList.remove('sel');selD=d.el;d.el.classList.add('sel')}}}
+document.addEventListener('pointerup',e=>endDrag(e));document.addEventListener('pointercancel',e=>endDrag(e,true));
+document.addEventListener('click',e=>{const d=e.target.closest('[data-drag]');if(d&&e.detail===0){if(selD)selD.classList.remove('sel');selD=d;d.classList.add('sel');return}
+ const t=e.target.closest('[data-drop]');if(t&&selD&&document.contains(selD))fire(selD,t)});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-drop]');if(t&&t.tagName!=='BUTTON'&&selD&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fire(selD,t)}});
+
+/* ---------- 창 ---------- */
+let lastF=null,pendingStamp=null;
+function openM(id,html){if(!$('#'+id).classList.contains('on'))lastF=document.activeElement;$('#'+id+'in').innerHTML=html;const m=$('#'+id);m.classList.add('on');m.querySelector('.mclose').focus()}
+function closeM(){const m=$('.modal.on');if(!m)return;m.classList.remove('on');if(m.id==='mA')onCloseA();if(lastF&&lastF.focus)lastF.focus();if(pendingStamp){const s=pendingStamp;pendingStamp=null;setTimeout(()=>stampPop(s),150)}}
+let onCloseA=()=>{};
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.classList.contains('modal'))closeM()});
+function stamp(k){if(!add('stamps',k))return;prog();if($('.modal.on'))pendingStamp=k;else stampPop(k)}
+function stampPop(k){const n=STAMPS.find(s=>s[0]===k)[1];openM('mS',`<div class="stampbig"><span>참 잘했어요</span><b>${n}</b><span>통과!</span></div><p class="hand" style="font-weight:700;font-size:1.3em">도장을 받았어요! (${S.stamps.length}/${STAMPS.length})</p>`)}
+const artInfo=(k,top='')=>{const a=AK[k],e=ERA[a.e];return `<div class="acard"><div class="pic">${ico(k)}</div><div>${top}<span class="tag" style="font-size:.85em">${e.n} 시대 ${a.site?'유적':'유물'}</span><h2 id="mAt" style="margin:.2em 0 .3em">${a.n}</h2><p>${a.d}</p>${a.w?`<p class="small">${a.w}</p>`:''}<button class="pri" data-close>닫기</button></div></div>`};
+function artCard(k){onCloseA=()=>{};openM('mA',artInfo(k))}
+
+/* ---------- 화면 전환 ---------- */
+const SC=$$('.scene');let cur=-1;const HD={};
+function go(id){const i=SC.findIndex(s=>s.id===id);if(i<0||i===cur)return;cur=i;
+ SC.forEach((s,k)=>s.classList.toggle('on',k===i));$$('.tabs [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+ if(location.hash.slice(1)!==id){try{history.replaceState(null,'','#'+id)}catch(e){}}
+ if(HD[id]&&HD[id].show)HD[id].show()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+$('#fs').onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+
+
+/* ---------- 그림 모으기 (1~3단원) ---------- */
+const PV={kimyunhu:['monk','bow','#8a8a8a','#ececec'],gongmin:['king','scroll','#b23a34','#f6e3b0'],iseonggye:['king','bow','#b23a34','#f6e3b0'],sejong:['king','book','#b23a34','#f6e3b0'],isunsin:['gen','boat','#5b5f66','#dde3e8'],injo:['king','','#b23a34','#f6e3b0'],yeongjo:['king','seal','#b23a34','#f6e3b0'],jeongjo:['king','book','#b23a34','#f6e3b0'],jeongyakyong:['off','compass','#3e6f5b','#dcecdf'],choejeu:['off','star','#3e6f8c','#d6ebf5'],honggyeongnae:['gen','sword','#7a3b22','#f0dcc8'],salita:['mongol','bow','#7a5530','#efe0c8']};
+$('#sym').innerHTML=Object.entries(PV).map(([k,v])=>`<symbol id="a-${k}" viewBox="0 0 100 100">${person(...v)}</symbol>`).join('');
+const ico=(k,cls='')=>`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#a-${k}"/></svg>`;
+const STAMPS=[['era','시대 칸 정리'],['who','누구일까요'],['line','줄 세우기'],['bell','골든벨'],['mm0','마인드맵 1'],['mm1','마인드맵 2'],['mm2','마인드맵 3']];
+const ERA=[{n:'선사·초기 국가'}],AK={};
+const showBtn=id=>`<div class="row"><span class="turnline small"></span><button class="small" id="${id}" style="min-height:36px">정답 보기</button></div>`;
+const poolH=items=>`<div class="pool" style="justify-content:flex-start;margin:0">${items}</div>`;
+
+/* ---------- ① 시대 칸 정리 ---------- */
+{
+ const EC=[['g','고려 후기','2-1차시 · 1231 ~ 1392년','#f5a9b8'],['j','조선 전기','2-2차시 · 1392 ~ 1637년','#f6d56c'],['h','조선 후기','2-3차시 · 1650년대 ~ 1863년','#9dd3f0']];
+ const CARDS=[['몽골의 침입 (1231년)','g','salita'],['강화도로 수도를 옮김 (1232년)','g'],['김윤후, 처인성 싸움','g','kimyunhu'],['팔만대장경','g'],['삼별초의 항쟁','g'],['원의 간섭 · 공녀','g'],['공민왕의 개혁','g','gongmin'],['직지심체요절 (1377년)','g'],
+  ['위화도 회군 (1388년)','j','iseonggye'],['조선 건국 (1392년)','j'],['훈민정음 반포 (1446년)','j','sejong'],['측우기 · 앙부일구','j'],['경국대전 완성','j'],['사화','j'],['임진왜란 · 거북선','j','isunsin'],['병자호란 · 남한산성','j','injo'],
+  ['예송 논쟁','h'],['탕평비 (1742년)','h','yeongjo'],['규장각 · 수원 화성','h','jeongjo'],['거중기','h','jeongyakyong'],['모내기법 · 장시','h'],['판소리 · 탈춤','h'],['세도 정치','h'],['홍경래의 난 (1811년)','h','honggyeongnae'],['동학 (1860년)','h','choejeu']];
+ function newRound(){const by=k=>shuf(CARDS.map((c,i)=>i).filter(i=>CARDS[i][1]===k)).slice(0,4);S.eround=shuf(EC.flatMap(([k])=>by(k)));S.er=[];save()}
+ if(!S.eround||!S.eround.length)newRound();
+ const cur=()=>S.eround.find(i=>!has('er',i));
+ function render(){const q=cur();
+  $('#eTop').innerHTML=q===undefined?`<div class="card hl" style="flex:1"><b class="hand" style="color:var(--yel);font-size:1.2em">흐름 한 줄!</b> 몽골·원에 맞서고 → 새 나라 조선 → 두 번의 큰 전쟁 → 다시 일어서고 → 흔들리다</div><button class="pri" id="eNew">새 카드로 한 판 더</button>`
+   :`<button class="qcard big" data-drag="ec-${q}">${CARDS[q][2]?ico(CARDS[q][2]):''}<span><small>카드 ${S.er.length+1}/${S.eround.length}</small>${CARDS[q][0]}</span></button><span class="turnline small"></span><button class="small" id="eShow" style="min-height:36px">정답 보기</button>`;
+  $('#eCols').style.gridTemplateColumns='repeat(3,minmax(0,1fr))';$('#eCols').innerHTML=EC.map(([k,n,y,c])=>`<div class="ecol" data-drop="col-${k}" tabindex="0" style="--c:${c}"><h3>${n}</h3><div class="yrs">${y}</div>${S.er.filter(i=>CARDS[i][1]===k).map(i=>`<span class="chip done">✓ ${CARDS[i][0]}</span>`).join('')}</div>`).join('');
+  const nb=$('#eNew');if(nb)nb.onclick=()=>{newRound();render()};
+  const sb=$('#eShow');if(sb)sb.onclick=()=>{reveal('ec'+q);add('er',q);render();fin()};
+  teams()}
+ function fin(){if(cur()===undefined)stamp('era')}
+ $('#era').addEventListener('dropitem',e=>{const to=e.detail.to||'',v=e.detail.v;if(!to.startsWith('col-')||!v.startsWith('ec-'))return;const i=+v.slice(3);if(has('er',i))return;
+  const r=judge('ec'+i,CARDS[i][1]===to.slice(4),e.detail.el);if(r!=='retry'){add('er',i);if(r==='fail')toast(`정답은 ${EC.find(x=>x[0]===CARDS[i][1])[1]}!`,'no');render();fin()}});
+ HD.era={show:render};
+}
+
+/* ---------- ② 누구일까요? ---------- */
+{
+ const QW=[['처인성에서 몽골 장수 살리타를 쓰러뜨린 스님이에요.','김윤후'],['끝까지 몽골과 싸운 군대예요. (사람 아님!)','삼별초'],['몽골풍을 금지하고 원에서 벗어나려 한 왕이에요.','공민왕'],['위화도에서 군대를 돌려 조선을 세웠어요.','이성계'],
+  ['백성을 위해 훈민정음을 만든 왕이에요.','세종'],['거북선으로 바다를 지킨 장군이에요.','이순신'],['성균관 앞에 탕평비를 세운 왕이에요.','영조'],['거중기를 만든 실학자예요.','정약용']];
+ function render(){const left=QW.map((q,i)=>i).filter(i=>!has('wh',i));
+  $('#wGrid').innerHTML=QW.map((q,i)=>{const ok=has('wh',i);return `<div class="hero"><span class="yr">${i+1}</span><span style="font-size:1.05em">${q[0]}</span><div class="lslot ${ok?'ok':''}" data-drop="wh-${i}" tabindex="0" style="margin-top:auto;min-height:52px">${ok?`<b style="font-size:1.3em">${q[1]}</b>`:'?'}</div></div>`}).join('');
+  $('#wPool').innerHTML=left.length?poolH(shuf(left).map(i=>`<button class="pchip" data-drag="wh-${i}">${QW[i][1]}</button>`).join(''))+showBtn('wShow'):`<div class="card hl">8명 모두 맞혔어요! 손을 들고 이름을 말해 본 친구들, 최고예요.</div>`;
+  const b=$('#wShow');if(b)b.onclick=()=>{const i=left[0];reveal('wh'+i);add('wh',i);render();fin()};
+  teams()}
+ function fin(){if(QW.every((q,i)=>has('wh',i)))stamp('who')}
+ $('#who').addEventListener('dropitem',e=>{const [k,ti]=(e.detail.to||'').split('-'),[kv,vi]=e.detail.v.split('-');if(k!=='wh'||kv!=='wh'||has('wh',+ti))return;
+  const r=judge('wh'+ti,QW[+ti][1]===QW[+vi][1],e.detail.t);if(r!=='retry'){add('wh',+ti);render();fin()}});
+ HD.who={show:render};
+}
+
+/* ---------- ③ 줄 세우기 ---------- */
+{
+ const LE=[['㉡','몽골의 침입','1231년'],['㉦','삼별초의 항쟁','1270년'],['㉣','위화도 회군','1388년'],['㉥','훈민정음','1446년'],['㉧','임진왜란','1592년'],['㉠','병자호란','1636년'],['㉢','탕평비','1742년'],['㉤','홍경래의 난','1811년']];
+ function render(){const left=LE.map((x,i)=>i).filter(i=>!has('ln',i));
+  $('#lGrid').innerHTML=LE.map((x,i)=>{const ok=has('ln',i);return `<div class="yc"><div class="num">${i+1}</div><div class="lslot ${ok?'ok':''}" data-drop="ln-${i}" tabindex="0">${ok?`<b>${x[0]} ${x[1]}</b><small>${x[2]}</small>`:'?'}</div></div>`}).join('');
+  $('#lPool').innerHTML=left.length?poolH(shuf(left).map(i=>`<button class="pchip" data-drag="ln-${i}">${LE[i][0]} ${LE[i][1]}</button>`).join(''))+showBtn('lShow'):`<div class="card hl"><b class="hand" style="color:var(--yel);font-size:1.15em">정답</b> ㉡ → ㉦ → ㉣ → ㉥ → ㉧ → ㉠ → ㉢ → ㉤<br><span class="small">연도보다 중요한 것은 순서와 까닭이에요!</span></div>`;
+  const b=$('#lShow');if(b)b.onclick=()=>{const i=LE.findIndex((x,j)=>!has('ln',j));reveal('ln'+i);add('ln',i);render();fin()};
+  teams()}
+ function fin(){if(LE.every((x,i)=>has('ln',i)))stamp('line')}
+ $('#line').addEventListener('dropitem',e=>{const [k,ti]=(e.detail.to||'').split('-'),[kv,vi]=e.detail.v.split('-');if(k!=='ln'||kv!=='ln'||has('ln',+ti))return;
+  const r=judge('ln'+ti,ti===vi,e.detail.t);if(r!=='retry'){add('ln',+ti);render();fin()}});
+ HD.line={show:render};
+}
+
+/* ---------- ④ 골든벨 ---------- */
+{
+ const BQ=[['2-1차시','고려가 1232년 수도를 강화도로 옮긴 까닭은?',['몽골군이 바다를 건너 싸우는 데 약해서','강화도에 금이 많아서','강화도가 나라의 한가운데라서'],'몽골군은 말 타고 싸우는 데는 강했지만 바다를 건너 싸우는 데는 약했어요.'],
+  ['2-1차시','부처의 힘으로 몽골을 물리치려고 만든 것은?',['팔만대장경','직지심체요절','경국대전'],'나무판이 8만 장이 넘어 ‘팔만’대장경이에요. 합천 해인사에 있어요.'],
+  ['2-1차시','고려 왕 이름에 붙은 ‘충(忠)’ 자는 무슨 뜻일까?',['원에 충성한다','백성을 사랑한다','부처를 믿는다'],'고려는 원의 사위 나라가 되어 원의 간섭을 받았어요.'],
+  ['2-1차시','원의 힘을 믿고 백성의 땅을 빼앗아 넓은 농장을 만든 세력은?',['권문세족','신진 사대부','사림'],'호족 → 문벌 귀족 → 무신 → 권문세족으로 지배 세력이 바뀌었어요.'],
+  ['2-1차시','세계에서 가장 오래된 금속 활자 책은?',['직지심체요절','삼국유사','조선왕조실록'],'1377년 청주 흥덕사에서 찍었고, 지금은 프랑스 국립 도서관에 있어요.'],
+  ['2-2차시','이성계가 군대를 돌린 압록강의 섬은?',['위화도','강화도','진도'],'1388년 위화도 회군으로 이성계가 권력을 잡았어요.'],
+  ['2-2차시','조선이 나라를 다스린 바탕이 된 가르침은?',['유교','불교','동학'],'효도와 충성, 예절을 중요하게 여겼어요.'],
+  ['2-2차시','‘훈민정음’의 뜻은?',['백성을 가르치는 바른 소리','나라를 다스리는 큰 법','하늘과 땅의 소리'],'1443년 만들고 1446년 세상에 알렸어요.'],
+  ['2-2차시','빗물의 양을 재는 세종 때의 기구는?',['측우기','앙부일구','자격루'],'앙부일구는 해시계, 자격루는 물시계예요.'],
+  ['2-2차시','호란의 ‘호’는 어느 나라를 가리킬까?',['북쪽의 후금·청','남쪽의 일본','서쪽의 명'],'왜란의 ‘왜’는 일본, 호란의 ‘호’는 북쪽의 후금·청이에요.'],
+  ['2-3차시','붕당을 가리지 않고 인재를 고르게 뽑은 정책은?',['탕평책','북벌론','과전법'],'영조가 시작하고 정조가 이어 갔어요.'],
+  ['2-3차시','정조가 세운 왕실 도서관이자 학문 연구 기관은?',['규장각','성균관','전민변정도감'],'정약용·박제가 같은 젊은 학자들이 일했어요.'],
+  ['2-3차시','모판에서 키운 모를 논에 옮겨 심는 농사법은?',['모내기법','상감 기법','대동법'],'일손은 줄고 수확은 늘었어요.'],
+  ['2-3차시','왕의 외척 몇몇 가문이 권력을 독차지한 정치는?',['세도 정치','탕평 정치','무신 정치'],'부정부패가 심해져 백성의 삶이 어려워졌어요.'],
+  ['2-3차시','“사람은 누구나 하늘처럼 귀하다”고 가르친 최제우의 종교는?',['동학','서학','불교'],'서학(천주교)에 맞서 1860년 만들었어요.']];
+ let ans=null,opts=[];
+ const qi=()=>S.bq.length;
+ function mk(){if(qi()<BQ.length)opts=shuf(BQ[qi()][2].map((x,j)=>j))}
+ function render(){const box=$('#bBox');
+  if(qi()>=BQ.length){stamp('bell');box.innerHTML=`<div class="card hl"><h3>골든벨 끝!</h3>${BQ.length}문제를 모두 풀었어요. 시상식에서 팀 점수를 확인해요.</div><div class="row"><button class="pri" data-go="award">시상식으로 ▶</button><button id="bAgain">처음부터 다시</button></div>`;$('#bAgain').onclick=()=>{S.bq=[];save();ans=null;mk();render()};teams();return}
+  const [tag,q,ch,ex]=BQ[qi()];$('#bTitle').textContent=`${qi()+1}번 문제 · ${tag}`;
+  box.innerHTML=`<div class="meter"><b style="width:${qi()/BQ.length*100}%"></b></div><div class="q">${q}</div>
+   <div class="dropbox" data-drop="bell" tabindex="0" style="${ans?'border-style:solid;background:var(--grn);color:var(--board2)':''}">${ans?ch[0]:'정답 카드를 여기로 끌어다 놓아요'}</div>
+   ${ans?`<div class="card">${ex}</div><button class="pri" id="bNext" style="align-self:flex-start">다음 문제 ▶</button>`:poolH(opts.map(j=>`<button class="pchip" data-drag="bq-${j}">${ch[j]}</button>`).join(''))+showBtn('bShow')}`;
+  if(ans)$('#bNext').onclick=()=>{add('bq',qi());ans=null;mk();render()};
+  else $('#bShow').onclick=()=>{reveal('bq'+qi());ans='show';render()};
+  teams()}
+ $('#bell').addEventListener('dropitem',e=>{if(ans||e.detail.to!=='bell'||!e.detail.v.startsWith('bq-'))return;const j=+e.detail.v.slice(3),r=judge('bq'+qi(),j===0,e.detail.t);
+  if(r==='retry'){e.detail.el.disabled=true;return}ans=r;render()});
+ mk();HD.bell={show:render};
+}
+
+/* ---------- ⑤ 마인드맵 ---------- */
+{
+ // 빈칸은 [[낱말]]로 표시
+ const MM=[{t:'고려 후기',b:[['몽골의 침입','#f5a9b8','1232년 수도를 [[강화도]]로 · 처인성의 김윤후'],['기록과 문화','#c9a877','[[팔만대장경]] · 삼국유사 · 직지심체요절'],['끝까지 싸움','#b9df9f','[[삼별초]]: 강화도 → 진도 → 제주도'],['원의 간섭','#f6d56c','사위 나라 · 공물과 공녀 · 새 지배 세력 [[권문세족]]'],['개혁과 새 세력','#9dd3f0','[[공민왕]]의 개혁 · 신진 사대부와 신흥 무인']]},
+  {t:'조선 전기',b:[['건국','#b9df9f','1388년 [[위화도 회군]] · 1392년 조선 건국'],['도읍과 바탕','#f6d56c','도읍 [[한양]] · 나라의 바탕 유교'],['세종','#9dd3f0','[[훈민정음]] · 측우기·앙부일구'],['나라 안 다툼','#c3b1e8','훈구와 사림의 다툼, [[사화]]'],['일본의 침략','#f5a9b8','[[임진왜란]] · 이순신과 의병'],['청의 침략','#f0b37a','병자호란 · 남한산성 · [[삼전도]]의 굴욕']]},
+  {t:'조선 후기',b:[['정치','#f5a9b8','붕당 · 예송 논쟁 · 효종의 [[북벌론]]'],['영조','#f6d56c','[[탕평책]] · 탕평비 · 균역법'],['정조','#9dd3f0','[[규장각]] · 수원 화성 · 금난전권 폐지'],['사회의 변화','#b9df9f','[[모내기법]] · 장시 · 서민 문화'],['학문과 사상','#c3b1e8','[[실학]](정약용) · 서학과 동학'],['흔들리는 조선','#f0b37a','세도 정치 · [[홍경래의 난]]']]}];
+ const blanks=m=>MM[m].b.flatMap((x,bi)=>[...x[2].matchAll(/\[\[(.+?)\]\]/g)].map((mt,j)=>({id:`${m}.${bi}.${j}`,w:mt[1]})));
+ let M=0;const POSN={5:[0,2,3,5,7],6:[0,2,3,5,6,8]};
+ const doneM=m=>blanks(m).every(b=>has('mf',b.id));
+ function render(){$('#mBtns').innerHTML=MM.map((x,i)=>`<button data-m="${i}" class="${i===M?'cur':''}">${i+1}. ${x.t} <span class="c">${doneM(i)?'★':''}</span></button>`).join('');
+  const mp=MM[M],bl=blanks(M);$('#mTitle').textContent=`${mp.t} · 빈칸 ${bl.length}개`;
+  const cells=Array(9).fill('<div></div>');cells[4]=`<div class="center">${mp.t}</div>`;
+  mp.b.forEach((x,bi)=>{let j=0;const txt=x[2].replace(/\[\[(.+?)\]\]/g,(_,w)=>{const id=`${M}.${bi}.${j++}`,ok=has('mf',id);return `<span class="lslot ${ok?'ok':''}" data-drop="mf-${id}" tabindex="0">${ok?w:'?'}</span>`});
+   cells[(POSN[mp.b.length]||[0,1,2,3,5,6,7,8])[bi]]=`<div class="node" data-n style="--c:${x[1]}"><h3>${x[0]}</h3>${txt}</div>`});
+  $('#mBox').innerHTML=`<svg></svg>`+cells.join('');
+  const left=bl.filter(b=>!has('mf',b.id));
+  $('#mPool').innerHTML=left.length?poolH(shuf(left).map(b=>`<button class="pchip" data-drag="mf-${b.id}">${b.w}</button>`).join(''))+showBtn('mShow'):`<div class="card hl">마인드맵 ${M+1} 완성! ${M<2?'다음 마인드맵에 도전해요.':'정리 노트 7~9쪽 빈칸에도 도전해 보세요!'}</div>`;
+  const b=$('#mShow');if(b)b.onclick=()=>{reveal('mf'+left[0].id);add('mf',left[0].id);render();fin()};
+  lines();teams()}
+ function lines(){const box=$('#mBox'),sv=box.querySelector('svg'),c=box.querySelector('.center');if(!sv||!c)return;const R=box.getBoundingClientRect(),cr=c.getBoundingClientRect(),cx=cr.left+cr.width/2-R.left,cy=cr.top+cr.height/2-R.top;
+  sv.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);sv.innerHTML=[...box.querySelectorAll('[data-n]')].map(n=>{const r=n.getBoundingClientRect();return `<path d="M${cx} ${cy}L${r.left+r.width/2-R.left} ${r.top+r.height/2-R.top}" stroke="rgba(242,240,231,.55)" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>`}).join('')}
+ const ro=new ResizeObserver(lines);ro.observe($('#mBox'));
+ function fin(){for(const m of [0,1,2])if(doneM(m))stamp('mm'+m)}
+ $('#mBtns').onclick=e=>{const b=e.target.closest('[data-m]');if(b){M=+b.dataset.m;render()}};
+ $('#mm').addEventListener('dropitem',e=>{const to=e.detail.to||'',v=e.detail.v;if(!to.startsWith('mf-')||!v.startsWith('mf-'))return;const id=to.slice(3);if(has('mf',id))return;
+  const w=blanks(M).find(b=>b.id===v.slice(3)).w,need=blanks(M).find(b=>b.id===id).w;const r=judge('mf'+id,w===need,e.detail.t);if(r!=='retry'){add('mf',id);render();fin()}});
+ HD.mm={show:render};
+}
+
+/* ---------- ⑥ 시상식 ---------- */
+{
+ function render(){const T=Array.from({length:S.tn},(_,i)=>({i,s:S.sc[i]})).sort((a,b)=>b.s-a.s),max=Math.max(1,...T.map(t=>t.s));
+  const rank=t=>T.filter(x=>x.s>t.s).length+1,order=S.tn>=3?[T[1],T[0],T[2],T[3]].filter(Boolean):T;
+  $('#aPod').innerHTML=`<div class="podium">${order.map(t=>`<div class="pod"><span class="nm">${t.i+1}팀</span><span class="sc">★ ${t.s}</span><div class="bar" style="height:${60+t.s/max*200}px;background:${TC[t.i]}">${rank(t)}등</div></div>`).join('')}</div>`+
+   (T[0].s>0?`<div class="cert"><span class="small">한우리 똑똑 한국사 2권 · 1~4차시</span><h3>우리 역사 박사</h3><p class="hand" style="font-weight:700;font-size:1.4em;margin:.2em 0">${T.filter(t=>t.s===T[0].s).map(t=>t.i+1+'팀').join(' · ')}</p><p style="margin:0">고려 후기부터 조선 후기까지의 흐름을<br>끝까지 맞혀 낸 멋진 팀에게 이 상을 드려요.</p><div class="stampbig"><span>참 잘했어요</span></div></div>`:`<div class="card">아직 점수가 없어요. 앞의 게임을 하면 여기에 순위가 나와요.</div>`);
+  $('#aSide').innerHTML=`<div class="card"><h3>도장판</h3><div class="stamps">${STAMPS.map(([k,t])=>`<div class="st ${has('stamps',k)?'on':''}">${t}</div>`).join('')}</div></div><div class="card hl"><b class="hand" style="color:var(--yel);font-size:1.15em">오늘의 한마디</b><br>연도보다 중요한 것은 순서와 까닭이에요!</div><div class="row"><button id="aZero">점수 0으로 새 게임</button></div>`;
+  let armed=false;$('#aZero').onclick=e=>{if(!armed){armed=true;e.target.textContent='정말 지울까요? 한 번 더 누르세요';return}const tn=S.tn;S=fresh();S.tn=tn;save();prog();teams();render()};
+  teams()}
+ HD.award={show:render};
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+prog();teams();
+const h0=location.hash.slice(1);go(SC.some(s=>s.id===h0)?h0:'era');
+}
+</script>
+</body>
+</html>
