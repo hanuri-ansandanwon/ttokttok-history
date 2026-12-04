@@ -161,6 +161,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}.seq .zone{min-height:84px;min-width:7.2em;flex-direction:column;gap:0;font-size:1em}.seq .zone b{font-size:1.7em}.seq .zone span{font-size:1.15em}.seq i{font-style:normal;color:var(--yel);font-family:'Gaegu';font-weight:700;font-size:1.6em}.seq small{color:var(--yel);font-family:'Gaegu';font-weight:700}
 .zone.hot{background:rgba(246,213,108,.16);border-style:solid}
 .zone svg{width:clamp(56px,7vw,96px);height:clamp(56px,7vw,96px)}.zone span{font-family:'Gaegu';font-weight:700}
+.arwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,48px);padding:clamp(10px,2.5vh,28px) clamp(12px,3vw,40px)}
+.arimg{height:min(80vh,44vw);max-height:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;border:6px solid var(--paper);box-shadow:0 8px 0 rgba(0,0,0,.3);animation:arIn .6s ease-out}
+@keyframes arIn{from{transform:scale(.85) rotate(-3deg);opacity:0}}
+.artext{flex:0 1 520px;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,2vh,18px)}
+#arrive .say{font-size:1.35em}
+#arrive .say:before{left:-16px;top:26px}
+@media (max-width:760px),(max-aspect-ratio:1/1){.arwrap{flex-direction:column}.arimg{height:auto;width:min(80vw,46vh)}.artext{align-items:center;text-align:center}#arrive .say:before{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -185,12 +192,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <section class="scr" id="arrive">
- <div class="veil"></div>
- <div class="center">
-  <span class="tag" id="arTime"></span>
-  <h1 class="big" id="arName"></h1>
-  <div class="say" id="arSay"></div>
-  <button class="btn y" id="arGo" style="font-size:1.7em">게임 시작 ▶</button>
+ <div class="arwrap">
+  <img id="arImg" class="arimg" alt="">
+  <div class="artext">
+   <span class="tag" id="arTime"></span>
+   <h1 class="big" id="arName"></h1>
+   <div class="say" id="arSay"></div>
+   <button class="btn y" id="arGo" style="font-size:1.6em">게임 시작 ▶</button>
+  </div>
  </div>
 </section>
 
@@ -363,7 +372,7 @@ function map(){show('map');$('#tmMap').innerHTML=teamsHtml();
 $('#path').onclick=e=>{const b=e.target.closest('[data-st]');if(b)warp(()=>arrive(+b.dataset.st))};
 
 function arrive(i){const s=STAGES[i];show('arrive');
- $('#arrive').style.backgroundImage=`url(img/${img(s)}_scene.jpg)`;
+ $('#arImg').src=`img/${img(s)}_scene.jpg`;
  $('#arTime').textContent=s.t;$('#arName').innerHTML=s.boss?`<em>${s.n}</em>`:`<em>${s.n}</em> 도착!`;$('#arSay').textContent=s.hello;
  $('#arGo').onclick=()=>startStage(i);
 }
