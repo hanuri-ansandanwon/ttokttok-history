@@ -11,7 +11,7 @@
 :root{--board:#21372d;--board2:#1a2d24;--wood:#7b502c;--chalk:#f2f0e7;--dim:rgba(242,240,231,.66);--faint:rgba(242,240,231,.28);--yel:#f6d56c;--pink:#f5a9b8;--blue:#9dd3f0;--grn:#b9df9f;--paper:#f4f1ea;--ink:#2b221d}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:#3a2716;color:var(--chalk);font:clamp(15px,1.25vw,22px)/1.45 'Gowun Dodum',sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+body{margin:0;background:#3a2716;color:var(--chalk);font:clamp(14px,min(1.25vw,2.4vh),22px)/1.45 'Gowun Dodum',sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;cursor:pointer}
 .app{position:fixed;inset:0;padding:clamp(4px,.8vw,12px);display:flex}
 .board{flex:1;position:relative;display:flex;flex-direction:column;border:clamp(6px,.9vw,14px) solid var(--wood);border-radius:14px;background:radial-gradient(60% 50% at 20% 30%,rgba(255,255,255,.05),transparent 70%),var(--board);box-shadow:inset 0 0 80px rgba(0,0,0,.35);overflow:hidden}
@@ -81,15 +81,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .burst{position:absolute;pointer-events:none;z-index:60;font-size:1.6em;animation:bs .9s forwards}
 @keyframes bs{to{transform:translate(var(--dx),var(--dy)) rotate(160deg);opacity:0}}
 /* title / map / arrive / clear */
-.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,22px);padding:20px;text-align:center}
-.big{font-family:'Gaegu';font-weight:700;font-size:clamp(34px,4.6vw,76px);line-height:1.05;margin:0;color:var(--chalk)}
+.center{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(6px,1.6vh,22px);padding:clamp(8px,2vh,20px);text-align:center}
+.big{font-family:'Gaegu';font-weight:700;font-size:clamp(26px,min(4.6vw,7.2vh),76px);line-height:1.05;margin:0;color:var(--chalk)}
 .big em{font-style:normal;color:var(--yel)}
 .sub{font-family:'Gaegu';font-weight:700;color:var(--dim);font-size:1.25em;margin:0}
-.btn{background:var(--paper);color:var(--ink);border:0;border-radius:18px;padding:.5em 1.3em;font-family:'Gaegu';font-weight:700;font-size:1.4em;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.btn{background:var(--paper);color:var(--ink);border:0;border-radius:18px;padding:.4em 1.2em;font-family:'Gaegu';font-weight:700;font-size:1.4em;box-shadow:0 5px 0 rgba(0,0,0,.3)}
 .btn.y{background:var(--yel);color:#3a2a06}
 .btn.sel{outline:4px solid var(--yel);outline-offset:3px}
 .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.tportrait{width:clamp(130px,16vw,230px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:6px solid var(--paper);box-shadow:0 8px 0 rgba(0,0,0,.3);animation:float 3s ease-in-out infinite}
+.tportrait{width:clamp(80px,min(16vw,25vh),230px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:6px solid var(--paper);box-shadow:0 8px 0 rgba(0,0,0,.3);animation:float 3s ease-in-out infinite}
 .tportrait img{width:100%;height:100%;object-fit:cover}
 @keyframes float{50%{transform:translateY(-10px) rotate(1.5deg)}}
 .path{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(4px,1vw,10px) 0;max-width:1300px}
@@ -103,7 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .node.lock{cursor:not-allowed}.node.lock .ph img{filter:brightness(0);opacity:.45}.node.lock b,.node.lock small{color:var(--dim)}
 .node .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Gaegu';font-weight:700;font-size:2.6em;color:var(--yel)}
 .unlock{display:flex;align-items:center;gap:16px;background:rgba(0,0,0,.2);border:3px dashed var(--yel);border-radius:18px;padding:8px 18px}
-.unlock .tportrait{width:clamp(70px,min(9vw,13vh),140px);animation:none;border-width:4px}
+.unlock .tportrait{width:clamp(56px,min(8vw,11vh),140px);animation:none;border-width:4px}
 .unlock img{animation:reveal 1.6s .6s both}
 @keyframes reveal{0%{filter:brightness(0);transform:scale(.85)}60%{filter:brightness(0);transform:scale(.85)}80%{filter:brightness(1.6);transform:scale(1.08)}100%{filter:none;transform:none}}
 .unlock b{font-family:'Gaegu';font-size:1.5em;color:var(--yel);display:block}
@@ -120,14 +120,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .warp b{font-family:'Gaegu';font-size:clamp(30px,4vw,64px);color:var(--yel);z-index:2}
 @keyframes spin{to{transform:rotate(360deg)}}
 .cards{display:flex;gap:clamp(8px,1.4vw,18px);flex-wrap:wrap;justify-content:center;perspective:900px}
-.fc{width:clamp(86px,min(12vw,17vh),170px);aspect-ratio:3/4;position:relative;transform-style:preserve-3d;transition:transform .7s}
+.fc{width:clamp(70px,min(11vw,15vh),170px);aspect-ratio:3/4;position:relative;transform-style:preserve-3d;transition:transform .7s}
 .fc.flip{transform:rotateY(180deg)}
 .fc>div{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
 .fc .bk{background:repeating-linear-gradient(45deg,#c9a24a 0 10px,#d9b45a 10px 20px);border:5px solid var(--paper);font-family:'Gaegu';font-size:2.4em;color:#fff}
 .fc .fr{background:var(--paper);color:var(--ink);transform:rotateY(180deg)}
 .fc .fr svg{width:70%;height:auto}
 .fc .fr b{font-family:'Gaegu';font-size:1.15em;line-height:1.1}
-.stars{font-size:2.2em;letter-spacing:4px;color:var(--yel)}
+.stars{font-size:clamp(22px,min(2.2em,5vh),40px);line-height:1.1;letter-spacing:4px;color:var(--yel)}
 /* modal */
 .modal{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(10,18,14,.72);padding:16px}
 .modal.on{display:flex}
@@ -175,7 +175,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <h1 class="big">똑똑이와 떠나는<br><em>시간 여행</em></h1>
   <p class="sub">고려 후기 → 조선 전기 → 조선 후기 → 역사 줄 세우기</p>
   <div class="btns" id="modeBtns"></div>
-  <button class="btn y" id="goStart" style="font-size:1.8em">출발하기 ▶</button>
+  <button class="btn y" id="goStart" style="font-size:1.6em">출발하기 ▶</button>
  </div>
 </section>
 
