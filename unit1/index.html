@@ -99,6 +99,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes glow{50%{box-shadow:0 0 0 8px rgba(246,213,108,.35)}}
 .node b{font-family:'Gaegu';font-size:1.2em}.node small{color:var(--yel);font-family:'Gaegu';font-weight:700;min-height:1.3em}
 .node .ck{position:absolute;right:6%;bottom:6%;background:var(--grn);color:#1d3a12;border-radius:50%;width:30%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2em}
+.node.lock{cursor:not-allowed}.node.lock .ph img{filter:brightness(0);opacity:.45}.node.lock b,.node.lock small{color:var(--dim)}
+.node .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Gaegu';font-weight:700;font-size:2.6em;color:var(--yel)}
+.unlock{display:flex;align-items:center;gap:16px;background:rgba(0,0,0,.2);border:3px dashed var(--yel);border-radius:18px;padding:8px 18px}
+.unlock .tportrait{width:clamp(70px,min(9vw,13vh),140px);animation:none;border-width:4px}
+.unlock img{animation:reveal 1.6s .6s both}
+@keyframes reveal{0%{filter:brightness(0);transform:scale(.85)}60%{filter:brightness(0);transform:scale(.85)}80%{filter:brightness(1.6);transform:scale(1.08)}100%{filter:none;transform:none}}
+.unlock b{font-family:'Gaegu';font-size:1.5em;color:var(--yel);display:block}
 .link{width:clamp(14px,2.4vw,40px);border-top:4px dotted var(--faint);margin-bottom:2.5em}
 #arrive{background-size:cover;background-position:center}
 #arrive .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,32,26,.15),rgba(20,32,26,.25) 45%,rgba(20,32,26,.9))}
@@ -112,7 +119,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .warp b{font-family:'Gaegu';font-size:clamp(30px,4vw,64px);color:var(--yel);z-index:2}
 @keyframes spin{to{transform:rotate(360deg)}}
 .cards{display:flex;gap:clamp(8px,1.4vw,18px);flex-wrap:wrap;justify-content:center;perspective:900px}
-.fc{width:clamp(110px,12vw,170px);aspect-ratio:3/4;position:relative;transform-style:preserve-3d;transition:transform .7s}
+.fc{width:clamp(86px,min(12vw,17vh),170px);aspect-ratio:3/4;position:relative;transform-style:preserve-3d;transition:transform .7s}
 .fc.flip{transform:rotateY(180deg)}
 .fc>div{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
 .fc .bk{background:repeating-linear-gradient(45deg,#c9a24a 0 10px,#d9b45a 10px 20px);border:5px solid var(--paper);font-family:'Gaegu';font-size:2.4em;color:#fff}
@@ -193,12 +200,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <section class="scr" id="clear">
- <div class="center">
+ <div class="center" style="gap:clamp(6px,1.4vh,16px)">
   <p class="sub" id="clSub"></p>
   <h1 class="big" id="clTitle"></h1>
   <div class="stars" id="clStars"></div>
   <p class="sub" id="clMsg">카드를 눌러 뒤집어 봐요!</p>
   <div class="cards" id="clCards"></div>
+  <div class="unlock" id="clUn"></div>
   <div class="btns"><button class="btn" id="clMap">지도로</button><button class="btn y" id="clNext">다음 시대로 ▶</button></div>
  </div>
 </section>
@@ -335,7 +343,7 @@ $('#goStart').onclick=()=>{tone([400]);warp(map)};
 
 function map(){show('map');$('#tmMap').innerHTML=teamsHtml();
  const nx=STAGES.findIndex(s=>!S.clear[s.k]);
- $('#path').innerHTML=STAGES.map((s,i)=>`${i?'<span class="link"></span>':''}<button class="node ${S.clear[s.k]?'done':''} ${i===nx?'nx':''}" data-st="${i}"><span class="ph"><img src="img/${s.k}.jpg" alt="">${S.clear[s.k]?'<span class="ck">✓</span>':''}</span><b>${s.boss?'★ ':''}${s.n}</b><small>${S.clear[s.k]?'★'.repeat(Math.min(3,S.stars[s.k]||0)):(i===nx?'여기로 출발!':'')}</small></button>`).join('');
+ $('#path').innerHTML=STAGES.map((s,i)=>{const lk=nx>=0&&i>nx;return `${i?'<span class="link"></span>':''}<button class="node ${S.clear[s.k]?'done':''} ${i===nx?'nx':''} ${lk?'lock':''}" ${lk?'disabled':`data-st="${i}"`}><span class="ph"><img src="img/${s.k}.jpg" alt="">${S.clear[s.k]?'<span class="ck">✓</span>':''}${lk?'<span class="lk">?</span>':''}</span><b>${lk?'???':(s.boss?'★ ':'')+s.n}</b><small>${S.clear[s.k]?'★'.repeat(Math.min(3,S.stars[s.k]||0)):(i===nx?'여기로 출발!':lk?'잠겨 있어요':'')}</small></button>`}).join('');
  $('#mapMsg').textContent=nx<0?'모든 시대를 여행했어요!':'반짝이는 시대를 눌러 출발해요';
 }
 $('#path').onclick=e=>{const b=e.target.closest('[data-st]');if(b)warp(()=>arrive(+b.dataset.st))};
@@ -430,7 +438,9 @@ function stageClear(){const s=STAGES[R.si];S.clear[s.k]=1;S.stars[s.k]=Math.max(
  const max=R.qs.length*2,st=R.st>=max?3:R.st>=max*.6?2:1;$('#clStars').textContent='★'.repeat(st)+'☆'.repeat(3-st);
  $('#clMsg').textContent='유물 카드를 눌러 뒤집어 봐요!';
  $('#clCards').innerHTML=s.reward.map(k=>`<div class="fc" data-k="${k}"><div class="bk">?</div><div class="fr">${ico(k)}<b>${AK[k].n}</b></div></div>`).join('');
- const nx=STAGES.findIndex(x=>!S.clear[x.k]);$('#clNext').style.display=nx<0?'none':'';$('#clNext').onclick=()=>warp(()=>arrive(nx))}
+ const nx=STAGES.findIndex(x=>!S.clear[x.k]);$('#clNext').style.display=nx<0?'none':'';
+ const ns=STAGES[nx];$('#clUn').style.display=ns?'':'none';
+ if(ns){$('#clUn').innerHTML=`<div class="tportrait"><img src="img/${ns.k}.jpg" alt=""></div><div style="text-align:left"><b>${ns.boss?'마지막 관문이 열렸어요!':'새 옷 잠금 해제!'}</b><span class="hand" style="font-size:1.25em">${ns.boss?'똑똑이와 함께 마지막 도전!':ns.host+'로 변신했어요. 다음 시대: '+ns.n}</span></div>`;setTimeout(()=>tone([523,784,1046],.14),1700)}$('#clNext').onclick=()=>warp(()=>arrive(nx))}
 $('#clCards').onclick=e=>{const c=e.target.closest('.fc');if(!c)return;
  if(!c.classList.contains('flip')){c.classList.add('flip');tone([700,1050],.1);if(!S.found.includes(c.dataset.k))S.found.push(c.dataset.k);
   if(!$$('#clCards .fc:not(.flip)').length)$('#clMsg').textContent=`도감에 ${$$('#clCards .fc').length}장이 들어갔어요! (카드를 누르면 설명이 나와요)`}
