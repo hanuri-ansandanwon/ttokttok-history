@@ -379,30 +379,30 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ra
 
 /* ---------- 저장 ---------- */
 const KEY='hanuri-khist-b3-2';
-const fresh=()=>({found:[],stamps:[],tn:2,sc:[0,0,0,0],turn:0});
+const fresh=()=>({found:[],stamps:[],tn:1,sc:[0,0,0,0],turn:0});
 let S=fresh();
-try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(S,v)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+try{localStorage.removeItem(KEY)}catch(e){}
+const save=()=>{};
 const has=(a,k)=>S[a].includes(k),add=(a,k)=>{if(!has(a,k)){S[a].push(k);save();return true}return false};
 function prog(){$('#prog').textContent=`인물 ${S.found.length}/${ART.length} · 도장 ${S.stamps.length}/${STAMPS.length}`}
 
 /* ---------- 팀 ---------- */
 const TC=['#f6d56c','#9dd3f0','#f5a9b8','#b9df9f'];
-function teams(){$('#teams').innerHTML=Array.from({length:S.tn},(_,i)=>`<span class="t ${i===S.turn?'cur':''}">${i+1}팀 ★${S.sc[i]}</span>`).join('')+`<button id="tSet" aria-label="팀 설정">팀 설정</button>`;
+function teams(){$('#teams').innerHTML=(S.tn===1?`<span class="t">내 별 ★${S.sc[0]}</span>`:Array.from({length:S.tn},(_,i)=>`<span class="t ${i===S.turn?'cur':''}">${i+1}팀 ★${S.sc[i]}</span>`).join(''))+`<button id="tSet" aria-label="혼자 또는 팀 설정">${S.tn===1?'혼자':S.tn+'팀'} ▾</button>`;
  $('#tSet').onclick=teamSet;$$('.turnline').forEach(el=>el.innerHTML=turnTxt())}
-const turnTxt=()=>`지금 차례: <em>${S.turn+1}팀</em> · 첫 번에 맞히면 ★2, 두 번째에 ★1`;
-function teamSet(){openM('mT',`<h2>팀 설정</h2><p>몇 팀으로 할까요?</p><div class="tset">${[2,3,4].map(n=>`<button data-tn="${n}" class="${S.tn===n?'pri':''}">${n}팀</button>`).join('')}</div><div class="tset"><button id="tNext">다음 팀으로 차례 넘기기</button><button id="tZero">점수 0으로</button></div><p class="small">점수: ${Array.from({length:S.tn},(_,i)=>`${i+1}팀 ★${S.sc[i]}`).join(' · ')}</p>`);
- $('#mTin').onclick=e=>{const b=e.target.closest('[data-tn]');if(b){S.tn=+b.dataset.tn;S.turn=S.turn%S.tn;save();teams();teamSet();return}
+const turnTxt=()=>S.tn===1?`첫 번에 맞히면 ★2, 두 번째에 ★1`:`지금 차례: <em>${S.turn+1}팀</em> · 첫 번에 맞히면 ★2, 두 번째에 ★1`;
+let START=1;function teamSet(){openM('mT',`<h2>${START?'어떻게 할까요?':'혼자 · 팀 설정'}</h2><p>집에서는 <b>혼자 하기</b>, 교실에서는 <b>팀 대항전</b>을 골라요.</p><div class="tset">${[1,2,3,4].map(n=>`<button data-tn="${n}" class="${S.tn===n?'pri':''}">${n===1?'혼자 하기':n+'팀'}</button>`).join('')}</div><div class="tset"><button id="tNext">다음 팀으로 차례 넘기기</button><button id="tZero">점수 0으로</button></div><p class="small">점수: ${Array.from({length:S.tn},(_,i)=>`${i+1}팀 ★${S.sc[i]}`).join(' · ')}</p>`);
+ $('#mTin').onclick=e=>{const b=e.target.closest('[data-tn]');if(b){S.tn=+b.dataset.tn;S.turn=S.turn%S.tn;save();teams();if(START){START=0;closeM();return}teamSet();return}
   if(e.target.id==='tNext'){nextTurn();teamSet()}if(e.target.id==='tZero'){S.sc=[0,0,0,0];S.turn=0;save();teams();teamSet()}}}
 function nextTurn(){S.turn=(S.turn+1)%S.tn;save();teams()}
 let tT=0;function toast(t,c=''){const el=$('#toast');el.innerHTML=t;el.className='toast on '+c;clearTimeout(tT);tT=setTimeout(()=>el.className='toast '+c,1900)}
 /* 문제 판정: 첫 번 ★2, 두 번째 ★1, 두 번 틀리면 정답 공개 후 차례 넘김 */
-const TRY={};
+const TRY={};const who=(n,c)=>S.tn===1?'':n+'팀'+(c?', ':' ');
 function judge(key,ok,el){const tm=S.turn+1;
- if(ok){const p=TRY[key]?1:2;delete TRY[key];S.sc[S.turn]+=p;toast(`${tm}팀 정답! +${'★'.repeat(p)}`,'ok');nextTurn();return 'ok'}
+ if(ok){const p=TRY[key]?1:2;delete TRY[key];S.sc[S.turn]+=p;toast(`${who(tm)}정답! +${'★'.repeat(p)}`,'ok');nextTurn();return 'ok'}
  if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
- if(!TRY[key]){TRY[key]=1;toast(`${tm}팀, 아쉬워요! 한 번 더`,'no');return 'retry'}
- delete TRY[key];toast(`${tm}팀, 정답을 알아봐요`,'no');nextTurn();return 'fail'}
+ if(!TRY[key]){TRY[key]=1;toast(`${who(tm,1)}아쉬워요! 한 번 더`,'no');return 'retry'}
+ delete TRY[key];toast(`${who(tm,1)}정답을 알아봐요`,'no');nextTurn();return 'fail'}
 function reveal(key){delete TRY[key];toast('선생님이 정답을 보여 줬어요')}
 
 /* ---------- 끌어다 놓기 (마우스·터치) + 눌러서 옮기기 ---------- */
@@ -548,7 +548,7 @@ buildTabs();
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 prog();teams();
-const h0=location.hash.slice(1);go(SC.some(s=>s.id===h0)?h0:'lost');
+const h0=location.hash.slice(1);go(SC.some(s=>s.id===h0)?h0:'lost');teamSet();/*start*/
 }
 </script>
 </body>
