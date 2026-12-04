@@ -292,7 +292,7 @@ button.small{white-space:nowrap}
 <header class="top">
  <div class="brand">똑똑 한국사 2권 4차시</div>
  <nav class="tabs" aria-label="수업 선택">
-  <button data-go="era">① 시대 칸 정리</button>
+  <button data-go="era">① 사건 찾기·순서</button>
   <button data-go="who">② 누구일까요?</button>
   <button data-go="line">③ 줄 세우기</button>
   <button data-go="bell">④ 골든벨</button>
@@ -306,7 +306,7 @@ button.small{white-space:nowrap}
 
 <main>
 <section class="scene" id="era">
- <h2><span class="tag">한눈에 보는 우리 역사</span>어느 시대의 일일까? 알맞은 칸에 넣어요</h2>
+ <h2><span class="tag">한눈에 보는 우리 역사</span>설명에 맞는 사건을 찾고, 일어난 순서대로 눌러요</h2>
  <div class="row" id="eTop"></div>
  <div class="ecols" id="eCols"></div>
 </section>
@@ -456,30 +456,62 @@ $('#fs').onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscre
 const PV={kimyunhu:['monk','bow','#8a8a8a','#ececec'],gongmin:['king','scroll','#b23a34','#f6e3b0'],iseonggye:['king','bow','#b23a34','#f6e3b0'],sejong:['king','book','#b23a34','#f6e3b0'],isunsin:['gen','boat','#5b5f66','#dde3e8'],injo:['king','','#b23a34','#f6e3b0'],yeongjo:['king','seal','#b23a34','#f6e3b0'],jeongjo:['king','book','#b23a34','#f6e3b0'],jeongyakyong:['off','compass','#3e6f5b','#dcecdf'],choejeu:['off','star','#3e6f8c','#d6ebf5'],honggyeongnae:['gen','sword','#7a3b22','#f0dcc8'],salita:['mongol','bow','#7a5530','#efe0c8']};
 $('#sym').innerHTML=Object.entries(PV).map(([k,v])=>`<symbol id="a-${k}" viewBox="0 0 100 100">${person(...v)}</symbol>`).join('');
 const ico=(k,cls='')=>`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#a-${k}"/></svg>`;
-const STAMPS=[['era','시대 칸 정리'],['who','누구일까요'],['line','줄 세우기'],['bell','골든벨'],['mm0','마인드맵 1'],['mm1','마인드맵 2'],['mm2','마인드맵 3']];
+const STAMPS=[['era','사건 찾기·순서'],['who','누구일까요'],['line','줄 세우기'],['bell','골든벨'],['mm0','마인드맵 1'],['mm1','마인드맵 2'],['mm2','마인드맵 3']];
 const ERA=[{n:'선사·초기 국가'}],AK={};
 const showBtn=id=>`<div class="row"><span class="turnline small"></span><button class="small" id="${id}" style="min-height:36px">정답 보기</button></div>`;
 const poolH=items=>`<div class="pool" style="justify-content:flex-start;margin:0">${items}</div>`;
 
-/* ---------- ① 시대 칸 정리 ---------- */
+/* ---------- ① 사건 찾기 · 순서 맞추기 ---------- */
 {
- const EC=[['g','고려 후기','2-1차시 · 1231 ~ 1392년','#f5a9b8'],['j','조선 전기','2-2차시 · 1392 ~ 1637년','#f6d56c'],['h','조선 후기','2-3차시 · 1650년대 ~ 1863년','#9dd3f0']];
- const CARDS=[['몽골의 침입 (1231년)','g','salita'],['강화도로 수도를 옮김 (1232년)','g'],['김윤후, 처인성 싸움','g','kimyunhu'],['팔만대장경','g'],['삼별초의 항쟁','g'],['원의 간섭 · 공녀','g'],['공민왕의 개혁','g','gongmin'],['직지심체요절 (1377년)','g'],
-  ['위화도 회군 (1388년)','j','iseonggye'],['조선 건국 (1392년)','j'],['훈민정음 반포 (1446년)','j','sejong'],['측우기 · 앙부일구','j'],['경국대전 완성','j'],['사화','j'],['임진왜란 · 거북선','j','isunsin'],['병자호란 · 남한산성','j','injo'],
-  ['예송 논쟁','h'],['탕평비 (1742년)','h','yeongjo'],['규장각 · 수원 화성','h','jeongjo'],['거중기','h','jeongyakyong'],['모내기법 · 장시','h'],['판소리 · 탈춤','h'],['세도 정치','h'],['홍경래의 난 (1811년)','h','honggyeongnae'],['동학 (1860년)','h','choejeu']];
- function newRound(){const by=k=>shuf(CARDS.map((c,i)=>i).filter(i=>CARDS[i][1]===k)).slice(0,4);S.eround=shuf(EC.flatMap(([k])=>by(k)));S.er=[];save()}
- if(!S.eround||!S.eround.length)newRound();
- const cur=()=>S.eround.find(i=>!has('er',i));
- function render(){const q=cur();
-  $('#eTop').innerHTML=q===undefined?`<div class="card hl" style="flex:1"><b class="hand" style="color:var(--yel);font-size:1.2em">흐름 한 줄!</b> 몽골·원에 맞서고 → 새 나라 조선 → 두 번의 큰 전쟁 → 다시 일어서고 → 흔들리다</div><button class="pri" id="eNew">새 카드로 한 판 더</button>`
-   :`<button class="qcard big" data-drag="ec-${q}">${CARDS[q][2]?ico(CARDS[q][2]):''}<span><small>카드 ${S.er.length+1}/${S.eround.length}</small>${CARDS[q][0]}</span></button><span class="turnline small"></span><button class="small" id="eShow" style="min-height:36px">정답 보기</button>`;
-  $('#eCols').style.gridTemplateColumns='repeat(3,minmax(0,1fr))';$('#eCols').innerHTML=EC.map(([k,n,y,c])=>`<div class="ecol" data-drop="col-${k}" tabindex="0" style="--c:${c}"><h3>${n}</h3><div class="yrs">${y}</div>${S.er.filter(i=>CARDS[i][1]===k).map(i=>`<span class="chip done">✓ ${CARDS[i][0]}</span>`).join('')}</div>`).join('');
-  const nb=$('#eNew');if(nb)nb.onclick=()=>{newRound();render()};
-  const sb=$('#eShow');if(sb)sb.onclick=()=>{reveal('ec'+q);add('er',q);render();fin()};
+ const FIND=[['1231년부터 몽골이 여러 번 쳐들어온 전쟁이에요.','몽골의 침입',['임진왜란','병자호란']],
+  ['부처님의 힘으로 몽골을 물리치려고 새긴 8만여 장의 경판이에요.','팔만대장경',['직지심체요절','경국대전']],
+  ['몽골과 화해한 뒤에도 끝까지 맞서 싸운 군대의 항쟁이에요.','삼별초의 항쟁',['위화도 회군','홍경래의 난']],
+  ['이성계가 압록강의 섬에서 군대를 돌려 권력을 잡은 사건이에요.','위화도 회군',['무신정변','병자호란']],
+  ['세종이 백성을 위해 만든 글자를 널리 알린 일이에요.','훈민정음 반포',['경국대전 완성','탕평비 건립']],
+  ['나라를 다스리는 기본 법전이에요. 성종 때 완성했어요.','경국대전',['훈민정음','팔만대장경']],
+  ['1592년 일본이 쳐들어와 7년 동안 이어진 전쟁이에요.','임진왜란',['병자호란','몽골의 침입']],
+  ['1636년 청이 쳐들어와 인조가 남한산성으로 피한 전쟁이에요.','병자호란',['임진왜란','홍경래의 난']],
+  ['영조가 붕당을 가리지 않고 인재를 고루 쓰려 한 정책이에요.','탕평책',['세도 정치','공민왕의 개혁']],
+  ['정조가 거중기를 이용해 쌓은 성이에요.','수원 화성',['남한산성','처인성']],
+  ['몇몇 힘센 가문이 나랏일을 마음대로 한 정치예요.','세도 정치',['탕평책','붕당 정치']],
+  ['1811년 평안도 사람들이 차별에 맞서 일어난 사건이에요.','홍경래의 난',['동학 창시','삼별초의 항쟁']]];
+ const ORD=[['몽골의 침입','1231년'],['팔만대장경 완성','1251년'],['공민왕의 개혁','1350년대'],['위화도 회군','1388년'],['조선 건국','1392년']];
+ const ORD2=[['조선 건국','1392년'],['훈민정음 반포','1446년'],['경국대전 완성','1485년'],['임진왜란','1592년'],['병자호란','1636년']];
+ const ORD3=[['병자호란','1636년'],['탕평비 건립','1742년'],['수원 화성 완성','1796년'],['홍경래의 난','1811년'],['동학 창시','1860년']];
+ const ORD4=[['팔만대장경 완성','1251년'],['훈민정음 반포','1446년'],['임진왜란','1592년'],['수원 화성 완성','1796년']];
+ const OS=[ORD,ORD2,ORD3,ORD4];
+ let Q=[],qi=0,step=0,busy=false,oc=[];
+ function newRound(){const f=shuf(FIND.map((x,i)=>i)).slice(0,6).map(i=>({t:'f',i}));const o=shuf(OS.map((x,i)=>i)).slice(0,2).map(i=>({t:'o',i}));
+  Q=[f[0],f[1],f[2],o[0],f[3],f[4],f[5],o[1]];qi=0;startQ()}
+ function startQ(){step=0;busy=false;const q=Q[qi];if(q&&q.t==='o')oc=shuf(OS[q.i].map((x,i)=>i));render()}
+ function render(){const q=Q[qi];
+  if(!q){$('#eTop').innerHTML=`<div class="card hl" style="flex:1"><b class="hand" style="color:var(--yel);font-size:1.2em">8문제 끝!</b> 몽골과의 전쟁 → 조선 건국 → 훈민정음 → 임진왜란·병자호란 → 탕평책 → 세도 정치</div><button class="pri" id="eNew">새 문제로 한 판 더</button>`;$('#eCols').innerHTML='';$('#eNew').onclick=newRound;teams();return}
+  const head=`<span class="hand" style="color:var(--yel);font-size:1.15em">문제 ${qi+1} / ${Q.length}</span><span class="turnline small"></span><button class="small" id="eShow" style="min-height:36px">정답 보기</button>`;
+  $('#eCols').style.gridTemplateColumns='1fr';
+  if(q.t==='f'){const F=FIND[q.i];
+   $('#eTop').innerHTML=head;
+   $('#eCols').innerHTML=`<div class="card" style="font-size:1.35em;text-align:center;padding:18px"><b class="hand" style="color:var(--yel)">어떤 사건일까요?</b><br>${F[0]}</div><div class="pool" style="justify-content:center;gap:14px">${shuf([F[1],...F[2]]).map(o=>`<button class="pchip" data-pick="${o}" style="font-size:1.3em;padding:.6em 1.2em">${o}</button>`).join('')}</div>`}
+  else{const O=OS[q.i];
+   $('#eTop').innerHTML=head;
+   $('#eCols').innerHTML=`<div class="card" style="font-size:1.25em;text-align:center"><b class="hand" style="color:var(--yel)">먼저 일어난 사건부터 차례로 눌러요!</b></div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center">${O.map((x,i)=>`<div class="lslot ${i<step?'ok':''}" style="min-width:8.5em;min-height:64px;flex-direction:column">${i<step?`<b>${x[0]}</b><small>${x[1]}</small>`:`<b class="hand" style="font-size:1.4em">${i+1}</b>`}</div>${i<O.length-1?'<b class="hand" style="color:var(--yel);font-size:1.4em">→</b>':''}`).join('')}</div>
+    <div class="pool" style="justify-content:center;gap:12px">${oc.filter(i=>i>=step).map(i=>`<button class="pchip" data-ord="${i}" style="font-size:1.25em;padding:.55em 1.1em">${O[i][0]}</button>`).join('')}</div>`}
+  $('#eShow').onclick=()=>{if(busy)return;const k='e'+qi;reveal(k);
+   if(q.t==='f'){const b=$(`#eCols [data-pick="${FIND[q.i][1]}"]`);if(b)b.classList.add('ok')}else{step=OS[q.i].length;render()}
+   busy=true;setTimeout(next,900)};
   teams()}
- function fin(){if(cur()===undefined)stamp('era')}
- $('#era').addEventListener('dropitem',e=>{const to=e.detail.to||'',v=e.detail.v;if(!to.startsWith('col-')||!v.startsWith('ec-'))return;const i=+v.slice(3);if(has('er',i))return;
-  const r=judge('ec'+i,CARDS[i][1]===to.slice(4),e.detail.el);if(r!=='retry'){add('er',i);if(r==='fail')toast(`정답은 ${EC.find(x=>x[0]===CARDS[i][1])[1]}!`,'no');render();fin()}});
+ function next(){qi++;if(qi>=Q.length)stamp('era');startQ()}
+ $('#eCols').addEventListener('click',e=>{if(busy)return;const q=Q[qi];if(!q)return;
+  const p=e.target.closest('[data-pick]');
+  if(p&&q.t==='f'){const ok=p.dataset.pick===FIND[q.i][1];const r=judge('e'+qi,ok,p);
+   if(r==='retry'){p.disabled=true;p.style.opacity=.4;return}
+   if(r==='fail'){toast(`정답은 ${FIND[q.i][1]}!`,'no');const b=$(`#eCols [data-pick="${FIND[q.i][1]}"]`);if(b)b.classList.add('ok')}else p.classList.add('ok');
+   busy=true;setTimeout(next,900);return}
+  const o=e.target.closest('[data-ord]');
+  if(o&&q.t==='o'){const i=+o.dataset.ord,O=OS[q.i];
+   if(i===step){step++;if(step>=O.length){judge('e'+qi,true,o);render();busy=true;setTimeout(next,1100)}else render()}
+   else{const r=judge('e'+qi,false,o);if(r==='fail'){toast('순서를 함께 확인해요!','no');step=O.length;render();busy=true;setTimeout(next,1500)}}}});
+ newRound();
  HD.era={show:render};
 }
 

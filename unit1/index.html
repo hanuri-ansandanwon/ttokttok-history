@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .zone svg{width:clamp(56px,7vw,96px);height:clamp(56px,7vw,96px)}.zone span{font-family:'Gaegu';font-weight:700}
 .zone.done{border-style:solid;background:rgba(185,223,159,.14);border-color:var(--grn);color:var(--chalk)}
 .chips{display:flex;flex-wrap:wrap;gap:clamp(8px,1.2vw,16px);justify-content:center}
-.chip{touch-action:none;background:var(--paper);color:var(--ink);border:0;border-radius:16px;padding:.55em 1em;font-family:'Gaegu';font-weight:700;font-size:1.25em;box-shadow:0 5px 0 rgba(0,0,0,.3);display:inline-flex;flex-direction:column;align-items:center;gap:2px;min-width:5.5em;transition:transform .15s}
+.chip{background:var(--paper);color:var(--ink);border:0;border-radius:16px;padding:.55em 1em;font-family:'Gaegu';font-weight:700;font-size:1.25em;box-shadow:0 5px 0 rgba(0,0,0,.3);display:inline-flex;flex-direction:column;align-items:center;gap:2px;min-width:5.5em;transition:transform .15s}
 .chip:hover{background:#fffbe9;transform:translateY(-3px)}
 .chip svg{width:clamp(56px,7vw,96px);height:clamp(56px,7vw,96px)}
 .chip.sel{outline:4px solid var(--yel);outline-offset:3px}
@@ -68,7 +68,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .row .zone{min-height:clamp(56px,8vh,80px)}
 .ox{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,24px)}
 .ox .zone{font-size:4em;min-height:clamp(120px,22vh,220px)}
-.ox .zone.o{color:var(--blue);border-color:var(--blue)}.ox .zone.x{color:var(--pink);border-color:var(--pink)}
+.ox .zone.zo{color:var(--blue);border-color:var(--blue)}.ox .zone.zx{color:var(--pink);border-color:var(--pink)}
+.gates .box{min-height:clamp(64px,12vh,130px)}.boxes{flex:0 1 auto}.box{min-height:clamp(100px,18vh,200px)}
 .stmt{font-size:1.4em;max-width:30em;line-height:1.35}
 .next{align-self:center;background:var(--yel);color:#3a2a06;border:0;border-radius:99px;padding:.45em 1.8em;font-family:'Gaegu';font-weight:700;font-size:1.5em;box-shadow:0 5px 0 rgba(0,0,0,.3);animation:nb 1.2s infinite}
 @keyframes nb{50%{transform:translateY(-4px)}}
@@ -153,6 +154,13 @@ button{font:inherit;color:inherit;cursor:pointer}
  .say.ok:before{border-bottom-color:#dff3cf;border-right-color:transparent}.say.no:before{border-bottom-color:#fde0e4;border-right-color:transparent}
  .row{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr!important}
 }
+.box{background:transparent;color:inherit;font:inherit;cursor:pointer}.box:hover{background:rgba(246,213,108,.1)}
+.ox .zone{background:transparent;cursor:pointer}.ox .zone:hover{background:rgba(255,255,255,.06)}.ox .zone.done{background:rgba(185,223,159,.2)}
+.chip.wrong{opacity:.35}.chip.used{visibility:hidden}
+.chip.cur{cursor:default;transform:scale(1.08)}.chip.cur:hover{background:var(--paper);transform:scale(1.08)}
+.seq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}.seq .zone{min-height:84px;min-width:7.2em;flex-direction:column;gap:0;font-size:1em}.seq .zone b{font-size:1.7em}.seq .zone span{font-size:1.15em}.seq i{font-style:normal;color:var(--yel);font-family:'Gaegu';font-weight:700;font-size:1.6em}.seq small{color:var(--yel);font-family:'Gaegu';font-weight:700}
+.zone.hot{background:rgba(246,213,108,.16);border-style:solid}
+.zone svg{width:clamp(56px,7vw,96px);height:clamp(56px,7vw,96px)}.zone span{font-family:'Gaegu';font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -319,14 +327,18 @@ const STAGES=[
   reward:[],qs:[{t:'boss'}]}
 ];
 const ERAN=['구석기','신석기','청동기','철기'];
-const NO=['어? 다시 생각해 볼까?','음… 그건 아닌 것 같아!','아깝다! 한 번 더!'];
+const BOSS={say:'유물 카드를 알맞은 시대 문으로 보내 줘!'};const DGN='유물 도감';
 
+
+const NO=['어? 다시 생각해 볼까?','음… 그건 아닌 것 같아!','아깝다! 한 번 더!'];
+const GC=['#f5a9b8','#9dd3f0','#f6d56c','#b9df9f','#f0b37a','#c3b1e8'];
 /* ---------- 상태 (저장하지 않음) ---------- */
 const S={tn:1,sc:[0,0,0,0],turn:0,found:[],clear:{},stars:{}};
 let R=null;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const AK=Object.fromEntries(ART.map(a=>[a.k,a]));
 const lab=v=>AK[v]?`${ico(v)}<span>${AK[v].n}</span>`:`<span>${v}</span>`;
+const img=s=>s.img||s.k;
 
 /* ---------- 소리 ---------- */
 let AC=null,mute=false;
@@ -343,13 +355,13 @@ $('#goStart').onclick=()=>{tone([400]);warp(map)};
 
 function map(){show('map');$('#tmMap').innerHTML=teamsHtml();
  const nx=STAGES.findIndex(s=>!S.clear[s.k]);
- $('#path').innerHTML=STAGES.map((s,i)=>{const lk=nx>=0&&i>nx;return `${i?'<span class="link"></span>':''}<button class="node ${S.clear[s.k]?'done':''} ${i===nx?'nx':''} ${lk?'lock':''}" ${lk?'disabled':`data-st="${i}"`}><span class="ph"><img src="img/${s.k}.jpg" alt="">${S.clear[s.k]?'<span class="ck">✓</span>':''}${lk?'<span class="lk">?</span>':''}</span><b>${lk?'???':(s.boss?'★ ':'')+s.n}</b><small>${S.clear[s.k]?'★'.repeat(Math.min(3,S.stars[s.k]||0)):(i===nx?'여기로 출발!':lk?'잠겨 있어요':'')}</small></button>`}).join('');
- $('#mapMsg').textContent=nx<0?'모든 시대를 여행했어요!':'반짝이는 시대를 눌러 출발해요';
+ $('#path').innerHTML=STAGES.map((s,i)=>{const lk=nx>=0&&i>nx;return `${i?'<span class="link"></span>':''}<button class="node ${S.clear[s.k]?'done':''} ${i===nx?'nx':''} ${lk?'lock':''}" ${lk?'disabled':`data-st="${i}"`}><span class="ph"><img src="img/${img(s)}.jpg" alt="">${S.clear[s.k]?'<span class="ck">✓</span>':''}${lk?'<span class="lk">?</span>':''}</span><b>${lk?'???':(s.boss?'★ ':'')+s.n}</b><small>${S.clear[s.k]?'★'.repeat(Math.min(3,S.stars[s.k]||0)):(i===nx?'여기로 출발!':lk?'잠겨 있어요':'')}</small></button>`}).join('');
+ $('#mapMsg').textContent=nx<0?'모든 관문을 통과했어요!':'반짝이는 곳을 눌러 출발해요';
 }
 $('#path').onclick=e=>{const b=e.target.closest('[data-st]');if(b)warp(()=>arrive(+b.dataset.st))};
 
 function arrive(i){const s=STAGES[i];show('arrive');
- $('#arrive').style.backgroundImage=`url(img/${s.k}_scene.jpg)`;
+ $('#arrive').style.backgroundImage=`url(img/${img(s)}_scene.jpg)`;
  $('#arTime').textContent=s.t;$('#arName').innerHTML=s.boss?`<em>${s.n}</em>`:`<em>${s.n}</em> 도착!`;$('#arSay').textContent=s.hello;
  $('#arGo').onclick=()=>startStage(i);
 }
@@ -357,7 +369,7 @@ function arrive(i){const s=STAGES[i];show('arrive');
 /* ---------- 스테이지 ---------- */
 function startStage(i){const s=STAGES[i];
  R={si:i,qi:0,hearts:3,st:0,combo:0,qs:s.qs};
- show('play');$('#hImg').src=`img/${s.k}.jpg`;$('#hNm').textContent=s.host;$('#pStage').textContent=s.n;
+ show('play');$('#hImg').src=`img/${img(s)}.jpg`;$('#hNm').textContent=s.host;$('#pStage').textContent=s.n;
  renderQ()}
 function bar(){const s=STAGES[R.si];
  $('#pDots').innerHTML=s.boss?'':R.qs.map((_,i)=>`<i class="${i<R.qi?'f':i===R.qi?'c':''}"></i>`).join('');
@@ -365,89 +377,106 @@ function bar(){const s=STAGES[R.si];
  $('#pTeams').innerHTML=teamsHtml()}
 function say(t,c=''){const el=$('#say');el.className='say '+c;el.innerHTML=t}
 function host(c){const p=$('#hPic');p.classList.remove('joy','oops');void p.offsetWidth;p.classList.add(c)}
-function renderQ(){const q=R.qs[R.qi];R.mist=0;R.done=false;bar();
- const turn=S.tn>1?`<span class="hand" style="color:var(--yel)">${S.turn+1}팀 차례! </span>`:'';
+const turnTag=()=>S.tn>1?`<span class="hand" style="color:#b8860b">${S.turn+1}팀 차례! </span>`:'';
+const opt=(v,attr)=>`<button class="chip" ${attr}>${lab(v)}</button>`;
+
+function renderQ(){const q=R.qs[R.qi];R.mist=0;R.done=false;R.step=0;bar();
  const qa=$('#qa');$('#teach').style.display='';
- if(q.t==='pick'){say(turn+q.q);
-  qa.innerHTML=`<div class="zone" data-drop="a">여기로 끌어다 놓아요</div><div class="chips">${shuf(q.opts).map(o=>`<button class="chip" data-drag="${o}">${lab(o)}</button>`).join('')}</div>`}
- else if(q.t==='ox'){say(turn+'이 말이 맞으면 O, 틀리면 X로 보내 줘!');
-  qa.innerHTML=`<div class="chips"><button class="chip stmt" data-drag="s">“${q.q}”</button></div><div class="ox"><div class="zone o" data-drop="O">O</div><div class="zone x" data-drop="X">X</div></div>`}
- else if(q.t==='sort'){say(turn+q.q);
-  qa.innerHTML=`<div class="boxes" style="grid-template-columns:repeat(${q.boxes.length},1fr)">${q.boxes.map(b=>`<div class="box" data-drop="${b[0]}" style="--c:${b[2]}"><h3>${b[1]}</h3><div class="in"></div></div>`).join('')}</div><div class="chips">${shuf(q.items.map((it,i)=>i)).map(i=>`<button class="chip" data-drag="${i}">${lab(q.items[i][0])}</button>`).join('')}</div>`;
-  R.left=q.items.length}
- else if(q.t==='match'){say(turn+q.q);
-  qa.innerHTML=`<div class="rows">${q.slots.map((s,i)=>`<div class="row"><span class="p">${s[0]}</span><div class="zone" data-drop="${i}">?</div></div>`).join('')}</div><div class="chips">${shuf(q.slots.map((s,i)=>i)).map(i=>`<button class="chip" data-drag="${i}">${q.slots[i][1]}</button>`).join('')}</div>`;
-  R.left=q.slots.length}
+ if(q.t==='pick'){say(turnTag()+q.q);
+  qa.innerHTML=`<div class="zone" id="ans">정답을 눌러요!</div><div class="chips">${shuf(q.opts).map(o=>opt(o,`data-pick="${o}"`)).join('')}</div>`}
+ else if(q.t==='ox'){say(turnTag()+'이 말이 맞으면 O, 틀리면 X를 눌러 줘!');
+  qa.innerHTML=`<div class="zone stmt" style="color:var(--chalk)">“${q.q}”</div><div class="ox"><button class="zone zo" data-ox="O">O</button><button class="zone zx" data-ox="X">X</button></div>`}
+ else if(q.t==='sort'){R.order=shuf(q.items.map((x,i)=>i));renderSort()}
+ else if(q.t==='match'){R.order=shuf(q.slots.map((x,i)=>i));renderMatch()}
+ else if(q.t==='order'){R.order=shuf(q.items.map((x,i)=>i));renderOrder()}
  else if(q.t==='boss')bossStart();
 }
-function onDrop(v,zone,chip){if(R.done)return;const q=R.qs[R.qi],z=zone.dataset.drop;
- if(q.t==='pick'){if(v===q.a){zone.classList.add('done');zone.innerHTML=lab(v);chip.classList.add('used');good();finishQ()}else bad(chip,()=>reveal())}
- else if(q.t==='ox'){if(z===q.a){zone.classList.add('done');chip.classList.add('used');good();finishQ()}else bad(zone,()=>reveal())}
- else if(q.t==='sort'){const it=q.items[+v];if(it[1]===z){zone.querySelector('.in').insertAdjacentHTML('beforeend',`<span>${lab(it[0])}</span>`);chip.remove();sOk();host('joy');if(--R.left===0){good(1);finishQ()}else say('좋아! 계속해 볼까?','ok')}else bad(chip)}
- else if(q.t==='match'){if(+v===+z&&!zone.classList.contains('done')){zone.classList.add('done');zone.textContent=q.slots[+v][1];chip.remove();sOk();host('joy');if(--R.left===0){good(1);finishQ()}else say('좋아! 계속해 볼까?','ok')}else bad(chip)}
- else if(q.t==='boss')bossDrop(v,z,zone);
-}
+function renderSort(){const q=R.qs[R.qi],cur=R.order[R.step];
+ say(turnTag()+q.q);
+ $('#qa').innerHTML=`<div class="chips">${cur===undefined?'':`<div class="chip cur">${lab(q.items[cur][0])}<small class="hand" style="color:#8a6a2a">${R.step+1} / ${q.items.length}</small></div>`}</div>
+  <div class="boxes" style="grid-template-columns:repeat(${q.boxes.length},1fr)">${q.boxes.map((b,bi)=>`<button class="box" data-box="${b[0]}" style="--c:${b[2]||GC[bi]}"><h3>${b[1]}</h3><div class="in">${R.order.slice(0,R.step).filter(i=>q.items[i][1]===b[0]).map(i=>`<span>${lab(q.items[i][0])}</span>`).join('')}</div></button>`).join('')}</div>`}
+function renderMatch(){const q=R.qs[R.qi];
+ say(turnTag()+q.q);
+ $('#qa').innerHTML=`<div class="rows">${q.slots.map((s,i)=>`<div class="row"><span class="p">${s[0]}</span><div class="zone ${i<R.step?'done':i===R.step?'hot':''}">${i<R.step?s[1]:i===R.step?'어떤 걸까?':'?'}</div></div>`).join('')}</div>
+  <div class="chips">${R.order.filter(i=>i>=R.step).map(i=>`<button class="chip" data-m="${i}">${q.slots[i][1]}</button>`).join('')}</div>`}
+function renderOrder(){const q=R.qs[R.qi];
+ say(turnTag()+q.q);
+ $('#qa').innerHTML=`<div class="seq">${q.items.map((x,i)=>`<div class="zone ${i<R.step?'done':i===R.step?'hot':''}">${i<R.step?`<span>${x[0]}</span><small>${x[1]||''}</small>`:`<b>${i+1}</b>`}</div>${i<q.items.length-1?'<i>→</i>':''}`).join('')}</div>
+  <div class="chips">${R.order.filter(i=>i>=R.step).map(i=>`<button class="chip" data-o="${i}">${q.items[i][0]}</button>`).join('')}</div>`}
+
+$('#qa').addEventListener('click',e=>{if(!R||R.done)return;const q=R.qs[R.qi];
+ let b;
+ if(q.t==='pick'&&(b=e.target.closest('[data-pick]'))){if(b.dataset.pick===q.a){const z=$('#ans');z.classList.add('done');z.innerHTML=lab(q.a);b.classList.add('used');good();finishQ()}else{b.classList.add('wrong');b.disabled=true;bad(b,reveal)}}
+ else if(q.t==='ox'&&(b=e.target.closest('[data-ox]'))){if(b.dataset.ox===q.a){b.classList.add('done');good();finishQ()}else bad(b,reveal)}
+ else if(q.t==='sort'&&(b=e.target.closest('[data-box]'))){const it=q.items[R.order[R.step]];if(it[1]===b.dataset.box){R.step++;sOk();host('joy');if(R.step>=q.items.length){renderSort();good(1);finishQ()}else{renderSort();say('좋아! 다음 카드!','ok')}}else bad(b)}
+ else if(q.t==='match'&&(b=e.target.closest('[data-m]'))){if(+b.dataset.m===R.step){R.step++;sOk();host('joy');renderMatch();if(R.step>=q.slots.length){good(1);finishQ()}else say('좋아! 다음 칸도 찾아 줘!','ok')}else bad(b)}
+ else if(q.t==='order'&&(b=e.target.closest('[data-o]'))){if(+b.dataset.o===R.step){R.step++;sOk();host('joy');renderOrder();if(R.step>=q.items.length){good(1);finishQ()}else say(`좋아! 그다음은?`,'ok')}else bad(b)}
+ else if(q.t==='boss'&&(b=e.target.closest('[data-gate]')))bossPick(+b.dataset.gate,b);
+});
 function good(quiet){if(!quiet)sOk();host('joy');burst()}
 function bad(el,onFail){R.mist++;sNo();host('oops');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
  say(NO[Math.random()*NO.length|0],'no');
  if(S.tn===1){R.hearts--;bar();const hs=$$('#pHearts b');if(hs[R.hearts])hs[R.hearts].classList.add('pop');if(R.hearts<=0){R.done=true;setTimeout(gameOver,700);return}}
- const q=R.qs[R.qi];if(onFail&&R.mist>=2){R.done=true;setTimeout(()=>{onFail()},600)}}
-function reveal(){const q=R.qs[R.qi];R.done=true;R.mist=9;
- if(q.t==='pick'){const z=$('#qa [data-drop]');z.classList.add('done');z.innerHTML=lab(q.a);$$('#qa .chip').forEach(c=>c.classList.add('used'))}
- else if(q.t==='ox'){$(`#qa [data-drop="${q.a}"]`).classList.add('done');$$('#qa .chip').forEach(c=>c.classList.add('used'))}
- else if(q.t==='sort'){q.items.forEach((it,i)=>{const c=$(`#qa [data-drag="${i}"]`);if(c){$(`#qa [data-drop="${it[1]}"] .in`).insertAdjacentHTML('beforeend',`<span>${lab(it[0])}</span>`);c.remove()}})}
- else if(q.t==='match'){q.slots.forEach((s,i)=>{const z=$(`#qa [data-drop="${i}"]`);if(!z.classList.contains('done')){z.classList.add('done');z.textContent=s[1]}});$$('#qa .chip').forEach(c=>c.remove())}
+ if(onFail&&R.mist>=2){R.done=true;setTimeout(onFail,600)}}
+function reveal(){const q=R.qs[R.qi];R.done=true;
+ if(q.t==='pick'){const z=$('#ans');z.classList.add('done');z.innerHTML=lab(q.a);$$('#qa [data-pick]').forEach(c=>c.classList.add('used'))}
+ else if(q.t==='ox'){$(`#qa [data-ox="${q.a}"]`).classList.add('done')}
+ else if(q.t==='sort'){R.step=q.items.length;renderSort()}
+ else if(q.t==='match'){R.step=q.slots.length;renderMatch()}
+ else if(q.t==='order'){R.step=q.items.length;renderOrder()}
  finishQ(1)}
-function finishQ(revealed){R.done=true;const q=R.qs[R.qi];
- let p=revealed?0:R.mist===0?2:R.mist===1?1:(q.t==='sort'||q.t==='match'?1:0);
+function finishQ(revealed){R.done=true;const q=R.qs[R.qi];const multi=q.t==='sort'||q.t==='match'||q.t==='order';
+ let p=revealed?0:R.mist===0?2:R.mist===1?1:(multi?1:0);
  S.sc[S.turn]+=p;R.st+=p;
  say((revealed?'정답은 이거야! ':'')+q.ok+(p?` <span style="color:#b8860b">+${'★'.repeat(p)}</span>`:''),revealed?'':'ok');
  if(p===2){R.combo++;if(R.combo>=2)comboPop(R.combo)}else R.combo=0;
  if(S.tn>1)S.turn=(S.turn+1)%S.tn;
  bar();$('#teach').style.display='none';
- $('#qa').insertAdjacentHTML('beforeend',`<button class="next" id="nx">${R.qi<R.qs.length-1?'다음 문제 ▶':'시대 클리어! ▶'}</button>`);
+ $('#qa').insertAdjacentHTML('beforeend',`<button class="next" id="nx">${R.qi<R.qs.length-1?'다음 문제 ▶':'관문 통과! ▶'}</button>`);
  $('#nx').onclick=()=>{R.qi++;if(R.qi<R.qs.length)renderQ();else stageClear()}}
 function comboPop(n){const d=document.createElement('div');d.className='combo';d.textContent=`${n}연속 정답!`;$('.board').appendChild(d);tone([880,1175,1568],.09);setTimeout(()=>d.remove(),1200)}
 function burst(){const b=$('#hPic').getBoundingClientRect(),bd=$('.board').getBoundingClientRect();
- for(let i=0;i<10;i++){const s=document.createElement('span');s.className='burst';s.textContent='★';s.style.color=['#f6d56c','#f5a9b8','#9dd3f0','#b9df9f'][i%4];
+ for(let i=0;i<10;i++){const s=document.createElement('span');s.className='burst';s.textContent='★';s.style.color=GC[i%4];
   s.style.left=(b.left-bd.left+b.width/2)+'px';s.style.top=(b.top-bd.top+b.height/3)+'px';const a=Math.random()*6.28,r=80+Math.random()*90;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');$('.board').appendChild(s);setTimeout(()=>s.remove(),950)}}
 $('#teach').onclick=()=>{if(!R||R.done)return;const q=R.qs[R.qi];if(q.t==='boss'){bossEnd();return}reveal()};
 $('#toMap').onclick=()=>{clearInterval(R&&R.tmr);map()};
-function gameOver(){clearInterval(R.tmr);$('#ovImg').src=`img/${STAGES[R.si].k}.jpg`;$('#over').classList.add('on');tone([392,330,262],.25,'sine',.1)}
+function gameOver(){clearInterval(R.tmr);$('#ovImg').src=`img/${img(STAGES[R.si])}.jpg`;$('#over').classList.add('on');tone([392,330,262],.25,'sine',.1)}
 $('#ovGo').onclick=()=>{$('#over').classList.remove('on');startStage(R.si)};
 
-/* ---------- 보스: 60초 유물 보내기 ---------- */
+/* ---------- 보스: 60초 카드 보내기 ---------- */
 function bossStart(){R.items=shuf(ART.map(a=>a.k)).slice(0,10);R.bi=0;R.ok=0;R.time=60;
- say((S.tn>1?`<span style="color:#b8860b">팀끼리 돌아가며 한 장씩! </span>`:'')+'유물 카드를 알맞은 시대 문으로 보내 줘!');
- $('#qa').innerHTML=`<div class="timer" id="tmr"><i style="width:100%"></i></div><div class="chips" id="bCard"></div><div class="boxes" style="grid-template-columns:repeat(4,1fr)">${ERAN.map((n,i)=>`<div class="box" data-drop="${i}" style="--c:${['#f5a9b8','#9dd3f0','#f6d56c','#b9df9f'][i]}"><h3>${n}</h3><div class="in"></div></div>`).join('')}</div>`;
+ say((S.tn>1?`<span style="color:#b8860b">팀끼리 돌아가며 한 장씩! </span>`:'')+BOSS.say);
+ $('#qa').innerHTML=`<div class="timer" id="tmr"><i style="width:100%"></i></div><div class="chips" id="bCard"></div><div class="boxes gates" style="grid-template-columns:repeat(${ERAN.length>4?3:ERAN.length},1fr)">${ERAN.map((n,i)=>`<button class="box" data-gate="${i}" style="--c:${GC[i%GC.length]}"><h3>${n}</h3><div class="in"></div></button>`).join('')}</div>`;
  bossCard();R.tmr=setInterval(()=>{R.time--;const t=$('#tmr');if(!t){clearInterval(R.tmr);return}t.querySelector('i').style.width=(R.time/60*100)+'%';t.classList.toggle('low',R.time<=10);if(R.time<=10&&R.time>0)tone([1200],.05,'square',.03);if(R.time<=0)bossEnd()},1000)}
-function bossCard(){const k=R.items[R.bi];$('#bCard').innerHTML=k?`<button class="chip" data-drag="${k}">${lab(k)}<small class="hand" style="color:#8a6a2a">${R.bi+1} / ${R.items.length}</small></button>`:''}
-function bossDrop(v,z,zone){const a=AK[v];
- if(a.e===+z){R.ok++;S.sc[S.turn]+=1;R.st+=1;sOk();host('joy');zone.querySelector('.in').insertAdjacentHTML('beforeend',`<span>${ico(v)}</span>`);say(`좋아! ${a.n}은(는) ${ERAN[a.e]} 시대 유물이야.`,'ok')}
- else{sNo();host('oops');zone.classList.add('shake');setTimeout(()=>zone.classList.remove('shake'),500);say(`앗! ${a.n}은(는) ${ERAN[a.e]} 시대 유물이야.`,'no');
+function bossCard(){const k=R.items[R.bi];$('#bCard').innerHTML=k?`<div class="chip cur">${lab(k)}<small class="hand" style="color:#8a6a2a">${R.bi+1} / ${R.items.length}</small></div>`:''}
+function bossPick(g,zone){const k=R.items[R.bi],a=AK[k];
+ if(a.e===g){R.ok++;S.sc[S.turn]+=1;R.st+=1;sOk();host('joy');zone.querySelector('.in').insertAdjacentHTML('beforeend',`<span>${ico(k)}</span>`);say(`좋아! ${a.n} → ${ERAN[a.e]}`,'ok')}
+ else{sNo();host('oops');zone.classList.add('shake');setTimeout(()=>zone.classList.remove('shake'),500);say(`앗! ${a.n}은(는) ${ERAN[a.e]}이야.`,'no');
   if(S.tn===1){R.hearts--;bar();if(R.hearts<=0){R.done=true;setTimeout(gameOver,700);return}}}
  if(S.tn>1)S.turn=(S.turn+1)%S.tn;bar();
  R.bi++;if(R.bi>=R.items.length)bossEnd();else bossCard()}
-function bossEnd(){if(R.done)return;clearInterval(R.tmr);R.done=true;$('#bCard').innerHTML='';say(`끝! 유물 ${R.items.length}개 중 ${R.ok}개를 제자리로 보냈어!`,'ok');
+function bossEnd(){if(R.done)return;clearInterval(R.tmr);R.done=true;$('#bCard').innerHTML='';say(`끝! ${R.items.length}장 중 ${R.ok}장을 제자리로 보냈어!`,'ok');
  $('#qa').insertAdjacentHTML('beforeend',`<button class="next" id="nx">결과 보기 ▶</button>`);$('#nx').onclick=stageClear;$('#teach').style.display='none'}
 
 /* ---------- 클리어 · 보상 카드 ---------- */
 function stageClear(){const s=STAGES[R.si];S.clear[s.k]=1;S.stars[s.k]=Math.max(S.stars[s.k]||0,R.st);sWin();
  if(s.boss){finalScreen();return}
- show('clear');$('#clSub').textContent=s.t;$('#clTitle').innerHTML=`<em>${s.n}</em> 클리어!`;
+ show('clear');$('#clSub').textContent=s.t;$('#clTitle').innerHTML=`<em>${s.n}</em> 통과!`;
  const max=R.qs.length*2,st=R.st>=max?3:R.st>=max*.6?2:1;$('#clStars').textContent='★'.repeat(st)+'☆'.repeat(3-st);
- $('#clMsg').textContent='유물 카드를 눌러 뒤집어 봐요!';
+ $('#clMsg').textContent=s.reward.length?'카드를 눌러 뒤집어 봐요!':'';
  $('#clCards').innerHTML=s.reward.map(k=>`<div class="fc" data-k="${k}"><div class="bk">?</div><div class="fr">${ico(k)}<b>${AK[k].n}</b></div></div>`).join('');
- const nx=STAGES.findIndex(x=>!S.clear[x.k]);$('#clNext').style.display=nx<0?'none':'';
+ const nx=STAGES.findIndex(x=>!S.clear[x.k]);$('#clNext').style.display=nx<0?'none':'';$('#clNext').onclick=()=>warp(()=>arrive(nx));
  const ns=STAGES[nx];$('#clUn').style.display=ns?'':'none';
- if(ns){$('#clUn').innerHTML=`<div class="tportrait"><img src="img/${ns.k}.jpg" alt=""></div><div style="text-align:left"><b>${ns.boss?'마지막 관문이 열렸어요!':'새 옷 잠금 해제!'}</b><span class="hand" style="font-size:1.25em">${ns.boss?'똑똑이와 함께 마지막 도전!':ns.host+'로 변신했어요. 다음 시대: '+ns.n}</span></div>`;setTimeout(()=>tone([523,784,1046],.14),1700)}$('#clNext').onclick=()=>warp(()=>arrive(nx))}
+ if(ns){const same=img(ns)===img(s);
+  $('#clUn').innerHTML=`<div class="tportrait"><img src="img/${img(ns)}.jpg" alt=""></div><div style="text-align:left"><b>${ns.boss?'마지막 관문이 열렸어요!':same?'다음 관문이 열렸어요!':'새 옷 잠금 해제!'}</b><span class="hand" style="font-size:1.25em">${ns.boss?'똑똑이와 함께 마지막 도전!':same?'다음: '+ns.n:ns.host+'로 변신했어요. 다음: '+ns.n}</span></div>`;
+  $('#clUn img').style.animation=same?'none':'';setTimeout(()=>tone([523,784,1046],.14),1700)}}
 $('#clCards').onclick=e=>{const c=e.target.closest('.fc');if(!c)return;
  if(!c.classList.contains('flip')){c.classList.add('flip');tone([700,1050],.1);if(!S.found.includes(c.dataset.k))S.found.push(c.dataset.k);
   if(!$$('#clCards .fc:not(.flip)').length)$('#clMsg').textContent=`도감에 ${$$('#clCards .fc').length}장이 들어갔어요! (카드를 누르면 설명이 나와요)`}
  else artInfo(c.dataset.k)};
 $('#clMap').onclick=()=>warp(map);
 function finalScreen(){show('final');const tot=S.sc.slice(0,S.tn);
- if(S.tn===1)$('#fRes').innerHTML=`<p class="stars">★ ${S.sc[0]}</p><p class="sub">유물 도감 ${S.found.length} / ${ART.length}</p>`;
+ if(S.tn===1)$('#fRes').innerHTML=`<p class="stars">★ ${S.sc[0]}</p><p class="sub">${DGN} ${S.found.length} / ${ART.length}</p>`;
  else{const o=tot.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s);
   $('#fRes').innerHTML=`<div class="pod">${o.map((t,r)=>`<div>${t.i+1}팀<span style="color:var(--yel)">★ ${t.s}</span><i style="height:${Math.max(40,150-r*35)}px">${r+1}등</i></div>`).join('')}</div>`}}
 
@@ -455,23 +484,8 @@ function finalScreen(){show('final');const tot=S.sc.slice(0,S.tn);
 function openM(h){$('#modIn').innerHTML=h;$('#mod').classList.add('on')}
 $('#mod').onclick=e=>{if(e.target.id==='mod'||e.target.closest('[data-x]'))$('#mod').classList.remove('on');const b=e.target.closest('[data-a]');if(b&&!b.classList.contains('lock'))artInfo(b.dataset.a)};
 document.addEventListener('click',e=>{if(e.target.closest('[data-dogam]'))dogam()});
-function dogam(){openM(`<h2>유물 도감 <span class="hand" style="color:var(--yel)">${S.found.length} / ${ART.length}</span></h2>`+ERAN.map((n,e)=>`<div class="era-h">${n} 시대</div><div class="dg">${ART.filter(a=>a.e===e).map(a=>{const f=S.found.includes(a.k);return `<button data-a="${a.k}" class="${f?'':'lock'}">${ico(a.k)}${f?a.n:'?'}</button>`}).join('')}</div>`).join('')+`<p class="sub" style="margin-top:10px">시대를 클리어하면 유물 카드를 얻어요.</p>`)}
+function dogam(){openM(`<h2>${DGN} <span class="hand" style="color:var(--yel)">${S.found.length} / ${ART.length}</span></h2>`+ERAN.map((n,e)=>`<div class="era-h">${n}</div><div class="dg">${ART.filter(a=>a.e===e).map(a=>{const f=S.found.includes(a.k);return `<button data-a="${a.k}" class="${f?'':'lock'}">${ico(a.k)}${f?a.n:'?'}</button>`}).join('')}</div>`).join('')+`<p class="sub" style="margin-top:10px">관문을 통과하면 카드를 얻어요.</p>`)}
 function artInfo(k){const a=AK[k];openM(`<div class="info">${ico(k)}<div><h2>${a.n} <span class="tag" style="font-size:.6em">${ERAN[a.e]}</span></h2><p style="margin:.2em 0">${a.d}</p>${a.w?`<p style="margin:0;color:var(--yel)">${a.w}</p>`:''}</div></div><p style="text-align:right;margin:10px 0 0"><button class="btn" data-dogam>도감으로</button></p>`)}
-
-/* ---------- 끌어다 놓기 (마우스·터치) + 눌러서 옮기기 ---------- */
-let drag=null,sel=null;
-const hotOff=()=>$$('.hot').forEach(x=>x.classList.remove('hot'));
-const zoneAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.closest('[data-drop]')};
-document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-drag]');if(!c||c.classList.contains('used')||(R&&R.done))return;
- e.preventDefault();drag={c,x:e.clientX,y:e.clientY,moved:false,id:e.pointerId}});
-document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
- if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){drag.moved=true;const g=drag.c.cloneNode(true);g.classList.add('ghost');g.style.width=drag.c.offsetWidth+'px';document.body.appendChild(g);drag.g=g;drag.c.classList.add('drag');if(sel){sel.classList.remove('sel');sel=null}}
- if(drag.moved){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';hotOff();const z=zoneAt(e.clientX,e.clientY);if(z)z.classList.add('hot')}});
-document.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;hotOff();
- if(d.moved){d.g.remove();d.c.classList.remove('drag');const z=zoneAt(e.clientX,e.clientY);if(z)onDrop(d.c.dataset.drag,z,d.c)}
- else{if(sel===d.c){sel.classList.remove('sel');sel=null}else{if(sel)sel.classList.remove('sel');sel=d.c;sel.classList.add('sel')}}});
-document.addEventListener('pointercancel',()=>{if(drag){if(drag.g)drag.g.remove();drag.c.classList.remove('drag');drag=null;hotOff()}});
-document.addEventListener('click',e=>{const z=e.target.closest('[data-drop]');if(z&&sel&&document.body.contains(sel)){const c=sel;sel.classList.remove('sel');sel=null;onDrop(c.dataset.drag,z,c)}});
 
 modeBtns();
 
