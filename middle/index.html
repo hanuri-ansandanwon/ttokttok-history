@@ -100,9 +100,35 @@ const UNITS=[
  ['Ⅳ. 조선의 성립과 발전',[['4-1','조선의 성립'],['4-2','사림의 성장과 성리학적 질서의 확산'],['4-3','왜란과 호란']]],
  ['Ⅴ. 조선 사회의 변동',[['5-1','왜란과 호란 이후 체제의 재정비'],['5-2','조선 후기 문화의 변화'],['5-3','조선 후기 사회 모순과 대응']]],
  ['Ⅵ. 근·현대 사회로의 전환',[['6-1','근대 국가 수립을 위한 노력'],['6-2','국권 피탈과 극복'],['6-3','민주주의의 발전'],['6-4','지속가능한 사회를 위한 과제']]]];
-const READY=['3-2'];
+const READY=['1-1','1-2','1-3','2-1','2-2','2-3','3-1','3-2','3-3','3-4','4-1','4-2','4-3','5-1','5-2','5-3','6-1','6-2','6-3','6-4'];
 </script>
+<script src="data/1-1.js"></script>
+<script src="data/1-2.js"></script>
+<script src="data/1-3.js"></script>
+<script src="data/2-1.js"></script>
+<script src="data/2-2.js"></script>
+<script src="data/2-3.js"></script>
+<script src="data/3-1.js"></script>
 <script src="data/3-2.js"></script>
+<script src="data/3-3.js"></script>
+<script src="data/3-4.js"></script>
+<script src="data/4-1.js"></script>
+<script src="data/4-2.js"></script>
+<script src="data/4-3.js"></script>
+<script src="data/5-1.js"></script>
+<script src="data/5-2.js"></script>
+<script src="data/5-3.js"></script>
+<script src="data/6-1.js"></script>
+<script src="data/6-2.js"></script>
+<script src="data/6-3.js"></script>
+<script src="data/6-4.js"></script>
+<script>
+/* 정답 위치 고르게: 문제마다 고정된 순서로 보기를 섞음(연표·보기 조합 문제는 원래 순서 유지) */
+(function(){function h(str){let x=2166136261;for(const c of str){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0}
+for(const id in QUIZ)QUIZ[id].steps.forEach(st=>st.qs.forEach(q=>{if(!q.o||q.tag==='연표'||q.tag==='보기')return;
+ let r=h(id+q.id);const idx=q.o.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){r=(Math.imul(r,1103515245)+12345)>>>0;const j=r%(i+1);[idx[i],idx[j]]=[idx[j],idx[i]]}
+ q.o=idx.map(i=>q.o[i]);q.a=idx.indexOf(q.a-1)+1;if(q.w){const w={};for(const k in q.w)w[idx.indexOf(+k-1)+1]=q.w[k];q.w=w}}))})();
+</script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY='hanuri-mid-history-v1';
@@ -135,7 +161,9 @@ $('#home').addEventListener('click',async e=>{
  if(e.target.id==='nmOk'){const v=$('#nm').value.trim();if(!v){toast('이름을 적어 주세요');return}D.name=v;save();home();return}
  if(e.target.id==='saveBtn'){D.saved=today();save();toast('저장했어요! 다음에 이어서 풀 수 있어요');home();return}
  if(e.target.id==='send'){if(!D.name){toast('먼저 이름을 적어 주세요');return}D.saved=today();save();await makeCard();return}
- if(e.target.id==='shareImg'){try{const bl=await (await fetch(C.img)).blob();const file=new File([bl],C.fname,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'한국사 진도'});return}}catch(err){}toast('사진 저장하기를 누른 뒤 카톡에서 사진으로 보내 주세요');return}
+ if(e.target.id==='saveImg'||e.target.id==='shareImg'){const bl=await (await fetch(C.img)).blob();const file=new File([bl],C.fname,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(err){if(err&&err.name==='AbortError')return}}
+  const url=URL.createObjectURL(bl);const a=document.createElement('a');a.href=url;a.download=C.fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('사진을 저장했어요! 사진첩(또는 다운로드)에서 확인해요');return}
  const b=e.target.closest('[data-u]');if(b)openUnit(b.dataset.u)});
 $('#who').onclick=()=>{const v=prompt('이름을 적어 주세요',D.name||'');if(v&&v.trim()){D.name=v.trim();save();home()}};
 $('#back').onclick=()=>{location.hash='';home()};
@@ -167,7 +195,7 @@ async function makeCard(){try{await document.fonts.ready}catch(e){}
  if(!rows.length){x.fillStyle='#8a90a0';x.font=F(400,30);x.fillText('문제를 풀고 다시 만들어 주세요.',60,y+60)}
  x.fillStyle='#8a90a0';x.font=F(400,24);x.fillText('한우리 안산단원지부 · 한국사 실전 퀴즈',60,H-50);
  C.img=cv.toDataURL('image/png');const d=new Date();C.fname=`한국사진도_${D.name||'학생'}_${d.getMonth()+1}월${d.getDate()}일.png`;
- $('#rep').innerHTML=`<div class="note" style="margin-top:12px">① <b>사진 저장하기</b>를 누르고 ② 카톡에서 선생님께 <b>사진으로</b> 보내 주세요. 저장이 안 되면 아래 사진을 <b>길게 눌러</b> 저장해요.</div><img src="${C.img}" alt="진도 확인표" style="width:100%;border:1px solid #e4e0d4;border-radius:12px"><div class="bar2"><a class="btn y" style="text-align:center;text-decoration:none" href="${C.img}" download="${C.fname}">⬇ 사진 저장하기</a>${navigator.canShare?'<button class="btn ghost" id="shareImg">바로 보내기</button>':''}</div>`;
+ $('#rep').innerHTML=`<div class="note" style="margin-top:12px">① <b>사진으로 저장·보내기</b>를 눌러요. 휴대폰 창이 뜨면 <b>‘이미지 저장’</b>(아이폰) 또는 <b>카카오톡</b>을 골라요. ② 저장한 사진을 카톡으로 선생님께 보내요. 잘 안 되면 아래 사진을 <b>길게 눌러 ‘이미지 저장’</b>을 골라요.</div><img src="${C.img}" alt="진도 확인표" style="width:100%;border:1px solid #e4e0d4;border-radius:12px"><div class="bar2"><button class="btn y" id="saveImg">📥 사진으로 저장·보내기</button></div></div>`;
  $('#rep').scrollIntoView({behavior:'smooth'})}
 /* ---------- 퀴즈 ---------- */
 let C={};
