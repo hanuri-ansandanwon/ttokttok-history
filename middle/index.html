@@ -126,20 +126,49 @@ function home(){$('#home').classList.remove('hide');$('#quiz').classList.add('hi
  UNITS.forEach(([big,list])=>{h+=`<div class="big-h">${big}</div>`;list.forEach(([id,t])=>{const ok=READY.includes(id);
   if(ok){const s=stat(id);h+=`<button class="unit" data-u="${id}">${ring(s.done/s.total)}<span class="no">${id}</span><span class="t">${t}</span><span class="r">${s.done}/${s.total}${s.mc?`<br>정답률 ${s.rate}%`:''}</span></button>`}
   else h+=`<div class="unit off"><span class="ring" style="display:flex;align-items:center;justify-content:center;color:#aaa">🔒</span><span class="no">${id}</span><span class="t">${t}</span><span class="r">준비 중</span></div>`})});
- h+=`<h2>선생님께 진도 보내기</h2><p class="muted">푼 만큼의 진도와 정답률을 카카오톡 등으로 보낼 수 있어요.</p><button class="btn y" id="send" style="width:100%">📤 내 진도 보내기</button><div id="rep"></div><p class="muted" style="margin-top:28px;font-size:12px">한우리 안산단원지부 · 문제는 교과서 학습 요소를 바탕으로 새로 만들었어요.</p>`;
+ h+=`<h2>진도 저장 · 선생님께 보내기</h2><p class="muted">푼 기록은 이 휴대폰에 자동으로 저장돼요.${D.saved?` 마지막 저장: <b>${D.saved}</b>`:''}</p><div class="bar2" style="margin:8px 0"><button class="btn ghost" id="saveBtn">💾 진도 저장하기</button><button class="btn y" id="send">📷 진도 사진 만들기</button></div><div id="rep"></div><p class="muted" style="margin-top:28px;font-size:12px">한우리 안산단원지부 · 문제는 교과서 학습 요소를 바탕으로 새로 만들었어요.</p>`;
  $('#home').innerHTML=h;window.scrollTo(0,0)}
 function report(){const L=[`[한국사 실전 퀴즈] ${D.name||'(이름 없음)'}`,`보낸 시각: ${today()}`,''];let any=0;
  READY.forEach(id=>{const s=stat(id);if(!s.done)return;any=1;L.push(`${id} ${QUIZ[id].title}`);L.push(`  진도 ${s.done}/${s.total} · 객관식 정답률 ${s.rate}% (${s.ok}/${s.mc}) · 오답 노트 ${s.wrong}개 · 마지막 ${s.last}`)});
  if(!any)L.push('아직 푼 문제가 없어요.');return L.join('\n')}
 $('#home').addEventListener('click',async e=>{
  if(e.target.id==='nmOk'){const v=$('#nm').value.trim();if(!v){toast('이름을 적어 주세요');return}D.name=v;save();home();return}
- if(e.target.id==='send'){const t=report();$('#rep').innerHTML=`<p class="muted" style="margin:10px 0 4px">아래 내용이 보내져요.</p><div class="report">${esc(t)}</div>`;
-  if(navigator.share){try{await navigator.share({text:t});return}catch(err){}}
-  try{await navigator.clipboard.writeText(t);toast('복사했어요! 카톡에 붙여 넣어 보내세요')}catch(err){toast('위 내용을 길게 눌러 복사해 주세요')}return}
+ if(e.target.id==='saveBtn'){D.saved=today();save();toast('저장했어요! 다음에 이어서 풀 수 있어요');home();return}
+ if(e.target.id==='send'){if(!D.name){toast('먼저 이름을 적어 주세요');return}D.saved=today();save();await makeCard();return}
+ if(e.target.id==='shareImg'){try{const bl=await (await fetch(C.img)).blob();const file=new File([bl],C.fname,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'한국사 진도'});return}}catch(err){}toast('사진 저장하기를 누른 뒤 카톡에서 사진으로 보내 주세요');return}
  const b=e.target.closest('[data-u]');if(b)openUnit(b.dataset.u)});
 $('#who').onclick=()=>{const v=prompt('이름을 적어 주세요',D.name||'');if(v&&v.trim()){D.name=v.trim();save();home()}};
 $('#back').onclick=()=>{location.hash='';home()};
 
+
+/* ---------- 진도 사진 ---------- */
+function rr(x,c,X,Y,W,H,R,fill,stroke){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=2;x.stroke()}}
+async function makeCard(){try{await document.fonts.ready}catch(e){}
+ const rows=READY.map(id=>({id,s:stat(id)})).filter(r=>r.s.done);
+ const W=1080,H=330+Math.max(1,rows.length)*230+120,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const F=(w,s)=>`${w} ${s}px 'Noto Sans KR',sans-serif`;
+ x.fillStyle='#fbfaf6';x.fillRect(0,0,W,H);
+ x.fillStyle='#23345c';x.fillRect(0,0,W,200);
+ x.fillStyle='#f3c64b';x.font=F(700,30);x.fillText('한국사 실전 퀴즈 · 진도 확인표',60,72);
+ x.fillStyle='#fff';x.font=F(700,64);x.fillText(D.name||'(이름 없음)',60,150);
+ x.font=F(400,30);x.textAlign='right';x.fillText(new Date().toLocaleDateString('ko-KR')+' '+today().split(' ')[1],W-60,150);x.textAlign='left';
+ const tot=rows.reduce((a,r)=>[a[0]+r.s.done,a[1]+r.s.total,a[2]+r.s.ok,a[3]+r.s.mc],[0,0,0,0]);
+ x.fillStyle='#5b6478';x.font=F(500,30);x.fillText(rows.length?`푼 단원 ${rows.length}개 · 전체 객관식 정답률 ${tot[3]?Math.round(tot[2]/tot[3]*100):0}%`:'아직 푼 단원이 없어요.',60,265);
+ let y=310;
+ rows.forEach(({id,s})=>{rr(x,0,50,y,W-100,200,24,'#ffffff','#e4e0d4');
+  x.fillStyle='#23345c';x.font=F(700,36);x.fillText(id,84,y+60);x.fillStyle='#1f2a44';x.font=F(500,34);
+  let t=QUIZ[id].title;while(x.measureText(t).width>W-320&&t.length>4)t=t.slice(0,-2);if(t!==QUIZ[id].title)t+='…';x.fillText(t,170,y+60);
+  rr(x,0,84,y+90,W-168,26,13,'#ece9df');const p=s.done/s.total;if(p>0)rr(x,0,84,y+90,Math.max(26,(W-168)*p),26,13,p>=1?'#1f7a4d':'#f3c64b');
+  x.font=F(500,30);x.fillStyle='#1f2a44';x.fillText(`진도 ${s.done}/${s.total}`,84,y+165);
+  x.fillStyle=s.rate>=80?'#1f7a4d':s.rate>=60?'#8a5a00':'#d2372c';x.fillText(`정답률 ${s.rate}%`,330,y+165);
+  x.fillStyle='#5b6478';x.fillText(`오답 ${s.wrong}개 · ${s.last||''}`,560,y+165);
+  if(p>=1){x.save();x.translate(W-150,y+50);x.rotate(-.18);x.strokeStyle='#d2372c';x.lineWidth=5;x.beginPath();x.arc(0,0,48,0,7);x.stroke();x.fillStyle='#d2372c';x.font=F(700,30);x.textAlign='center';x.fillText('완료',0,11);x.restore()}
+  y+=230});
+ if(!rows.length){x.fillStyle='#8a90a0';x.font=F(400,30);x.fillText('문제를 풀고 다시 만들어 주세요.',60,y+60)}
+ x.fillStyle='#8a90a0';x.font=F(400,24);x.fillText('한우리 안산단원지부 · 한국사 실전 퀴즈',60,H-50);
+ C.img=cv.toDataURL('image/png');const d=new Date();C.fname=`한국사진도_${D.name||'학생'}_${d.getMonth()+1}월${d.getDate()}일.png`;
+ $('#rep').innerHTML=`<div class="note" style="margin-top:12px">① <b>사진 저장하기</b>를 누르고 ② 카톡에서 선생님께 <b>사진으로</b> 보내 주세요. 저장이 안 되면 아래 사진을 <b>길게 눌러</b> 저장해요.</div><img src="${C.img}" alt="진도 확인표" style="width:100%;border:1px solid #e4e0d4;border-radius:12px"><div class="bar2"><a class="btn y" style="text-align:center;text-decoration:none" href="${C.img}" download="${C.fname}">⬇ 사진 저장하기</a>${navigator.canShare?'<button class="btn ghost" id="shareImg">바로 보내기</button>':''}</div>`;
+ $('#rep').scrollIntoView({behavior:'smooth'})}
 /* ---------- 퀴즈 ---------- */
 let C={};
 function openUnit(id){C={id,tab:null};$('#who').textContent=D.name?D.name+' ✎':'이름 입력';const u=U(id);$('#home').classList.add('hide');$('#quiz').classList.remove('hide');$('#back').classList.remove('hide');$('#pbar').classList.remove('hide');$('#ttl').textContent=id+' '+QUIZ[id].title;location.hash=id;
@@ -184,8 +213,8 @@ function grade(restore){const q=C.list[C.i],u=U(C.id),ok=C.pick===q.a;C.graded=t
  if(!restore){
   if(C.wmode){if(ok){u.wrong=u.wrong.filter(x=>x!==q.id);toast('오답 노트에서 빠졌어요!')}}
   else{u.a[q.id]={p:C.pick,ok};if(!ok&&!u.wrong.includes(q.id))u.wrong.push(q.id)}
-  u.last=today();save();tabs()}
- $('.bar2').innerHTML=`<button class="btn" id="next">${C.i<C.list.length-1?'다음 문제 →':(C.wmode?'오답 노트 끝':'이 단계 끝 →')}</button>`;
+  u.last=today();D.saved=today();save();tabs()}
+ $('#qbody .bar2').innerHTML=`<button class="btn" id="next">${C.i<C.list.length-1?'다음 문제 →':(C.wmode?'오답 노트 끝':'이 단계 끝 →')}</button>`;
  if(!restore)$('#res').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function essayCheck(restore){const q=C.list[C.i],u=U(C.id),e=u.e[q.id];
  $('#essRes').innerHTML=`<div class="model"><b>모범 답안</b><br>${esc(q.model)}</div><p style="font-weight:700;margin:14px 0 4px">채점 기준 · 내 답에 들어간 내용에 체크해요 <span id="kscore" style="color:var(--grn)">${(e.checks||[]).length} / ${q.keys.length}</span></p><div class="keys">${q.keys.map((k,i)=>`<label><input type="checkbox" ${(e.checks||[]).includes(i)?'checked':''}><span>${esc(k)}</span></label>`).join('')}</div><div class="bar2"><button class="btn" id="next">${C.i<C.list.length-1?'다음 문제 →':'이 단계 끝 →'}</button></div>`;
@@ -198,8 +227,8 @@ function summary(){const s=stat(C.id),Q=QUIZ[C.id],u=U(C.id);
  const per=Q.steps.map(st=>{const m=st.qs.filter(q=>!q.essay);const ok=m.filter(q=>u.a[q.id]&&u.a[q.id].ok).length;const dn=m.filter(q=>u.a[q.id]).length;return `<div><b>${dn?Math.round(ok/dn*100):'-'}${dn?'%':''}</b><span>${st.n.split(' · ')[1]}</span></div>`}).join('');
  const tags={};allQs(C.id).forEach(q=>{if(q.essay||!u.a[q.id])return;tags[q.tag]=tags[q.tag]||[0,0];tags[q.tag][1]++;if(u.a[q.id].ok)tags[q.tag][0]++});
  const weak=Object.entries(tags).filter(([t,[a,b]])=>a/b<0.7).map(([t])=>t);
- $('#qbody').innerHTML=`<h1 style="font-size:21px">${C.id} ${esc(Q.title)}</h1><p class="muted">${esc(Q.std)}</p><div class="sum"><div><b>${s.done}/${s.total}</b><span>진도</span></div><div><b>${s.rate}%</b><span>객관식 정답률</span></div><div><b>${s.wrong}</b><span>오답 노트</span></div></div><div class="sum">${per}</div>${s.done===s.total?(weak.length?`<div class="note">💡 <b>${weak.join(', ')}</b> 유형이 약해요. 오답 노트로 다시 풀어 보세요.</div>`:`<div class="exp ok"><b>훌륭해요!</b>모든 유형을 고르게 잘 풀었어요. 30초 개념 카드로 마무리해요.</div>`):`<div class="note">아직 ${s.total-s.done}문제가 남았어요.</div>`}<div class="bar2"><button class="btn ghost" id="toWrong">오답 노트 풀기</button><button class="btn y" id="toSend">선생님께 보내기</button></div><button class="btn ghost" id="reset" style="width:100%;font-size:13px;margin-bottom:30px">이 단원 기록 지우고 처음부터</button>`;
- $('#toWrong').onclick=()=>go('wrong');$('#toSend').onclick=()=>{home();setTimeout(()=>$('#send').click(),50)};
+ $('#qbody').innerHTML=`<h1 style="font-size:21px">${C.id} ${esc(Q.title)}</h1><p class="muted">${esc(Q.std)}</p><div class="sum"><div><b>${s.done}/${s.total}</b><span>진도</span></div><div><b>${s.rate}%</b><span>객관식 정답률</span></div><div><b>${s.wrong}</b><span>오답 노트</span></div></div><div class="sum">${per}</div>${s.done===s.total?(weak.length?`<div class="note">💡 <b>${weak.join(', ')}</b> 유형이 약해요. 오답 노트로 다시 풀어 보세요.</div>`:`<div class="exp ok"><b>훌륭해요!</b>모든 유형을 고르게 잘 풀었어요. 30초 개념 카드로 마무리해요.</div>`):`<div class="note">아직 ${s.total-s.done}문제가 남았어요.</div>`}<div class="bar2"><button class="btn ghost" id="toWrong">오답 노트 풀기</button><button class="btn y" id="toSend">📷 진도 사진 만들기</button></div><button class="btn ghost" id="reset" style="width:100%;font-size:13px;margin-bottom:30px">이 단원 기록 지우고 처음부터</button>`;
+ $('#toWrong').onclick=()=>go('wrong');$('#toSend').onclick=()=>{location.hash='';home();setTimeout(()=>$('#send').click(),50)};
  $('#reset').onclick=()=>{if(confirm('이 단원의 기록을 모두 지울까요?')){delete D.u[C.id];save();openUnit(C.id)}}}
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h)home()});
 const h0=location.hash.slice(1);if(QUIZ[h0])openUnit(h0);else home();
