@@ -177,7 +177,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section class="scr on" id="title">
  <div class="center">
-  <div class="tportrait"><img src="img/base.jpg" alt="똑똑이"></div>
+  <div class="tportrait"><img src="img/base.jpg?v=1205b" alt="똑똑이"></div>
   <p class="sub">똑똑 한국사 3권 3차시</p>
   <h1 class="big">똑똑이와 떠나는<br><em>시간 여행</em></h1>
   <p class="sub">광복과 분단 → 6·25 전쟁 → 민주주의를 지키다 → 함께 사는 세상</p>
@@ -230,7 +230,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <section class="scr" id="final">
  <div class="center">
-  <div class="tportrait"><img src="img/base.jpg" alt="똑똑이"></div>
+  <div class="tportrait"><img src="img/base.jpg?v=1205b" alt="똑똑이"></div>
   <h1 class="big"><em>시간 여행 마스터!</em></h1>
   <div id="fRes"></div>
   <div class="btns"><button class="btn" data-dogam>인물 도감 보기</button><button class="btn y" onclick="location.reload()">처음부터 다시</button></div>
@@ -342,13 +342,13 @@ $('#goStart').onclick=()=>{tone([400]);warp(map)};
 
 function map(){show('map');$('#tmMap').innerHTML=teamsHtml();
  const nx=STAGES.findIndex(s=>!S.clear[s.k]);
- $('#path').innerHTML=STAGES.map((s,i)=>{const lk=nx>=0&&i>nx;return `${i?'<span class="link"></span>':''}<button class="node ${S.clear[s.k]?'done':''} ${i===nx?'nx':''} ${lk?'lock':''}" ${lk?'disabled':`data-st="${i}"`}><span class="ph"><img src="img/${img(s)}.jpg" alt="">${S.clear[s.k]?'<span class="ck">✓</span>':''}${lk?'<span class="lk">?</span>':''}</span><b>${lk?'???':(s.boss?'★ ':'')+s.n}</b><small>${S.clear[s.k]?'★'.repeat(Math.min(3,S.stars[s.k]||0)):(i===nx?'여기로 출발!':lk?'잠겨 있어요':'')}</small></button>`}).join('');
+ $('#path').innerHTML=STAGES.map((s,i)=>{const lk=nx>=0&&i>nx;return `${i?'<span class="link"></span>':''}<button class="node ${S.clear[s.k]?'done':''} ${i===nx?'nx':''} ${lk?'lock':''}" ${lk?'disabled':`data-st="${i}"`}><span class="ph"><img src="img/${img(s)}.jpg?v=1205b" alt="">${S.clear[s.k]?'<span class="ck">✓</span>':''}${lk?'<span class="lk">?</span>':''}</span><b>${lk?'???':(s.boss?'★ ':'')+s.n}</b><small>${S.clear[s.k]?'★'.repeat(Math.min(3,S.stars[s.k]||0)):(i===nx?'여기로 출발!':lk?'잠겨 있어요':'')}</small></button>`}).join('');
  $('#mapMsg').textContent=nx<0?'모든 관문을 통과했어요!':'반짝이는 곳을 눌러 출발해요';
 }
 $('#path').onclick=e=>{const b=e.target.closest('[data-st]');if(b)warp(()=>arrive(+b.dataset.st))};
 
 function arrive(i){const s=STAGES[i];show('arrive');
- $('#arImg').src=`img/${img(s)}_scene.jpg`;
+ $('#arImg').src=`img/${img(s)}_scene.jpg?v=1205b`;
  $('#arTime').textContent=s.t;$('#arName').innerHTML=s.boss?`<em>${s.n}</em>`:`<em>${s.n}</em> 도착!`;$('#arSay').textContent=s.hello;
  $('#arGo').onclick=()=>startStage(i);
 }
@@ -356,7 +356,7 @@ function arrive(i){const s=STAGES[i];show('arrive');
 /* ---------- 스테이지 ---------- */
 function startStage(i){const s=STAGES[i];
  R={si:i,qi:0,hearts:3,st:0,combo:0,qs:s.qs};
- show('play');$('#hImg').src=`img/${img(s)}.jpg`;$('#hNm').textContent=s.host;$('#pStage').textContent=s.n;
+ show('play');$('#hImg').src=`img/${img(s)}.jpg?v=1205b`;$('#hNm').textContent=s.host;$('#pStage').textContent=s.n;
  renderQ()}
 function bar(){const s=STAGES[R.si];
  $('#pDots').innerHTML=R.qs.map((_,i)=>`<i class="${i<R.qi?'f':i===R.qi?'c':''}"></i>`).join('');
@@ -427,7 +427,7 @@ function burst(){const b=$('#hPic').getBoundingClientRect(),bd=$('.board').getBo
   s.style.left=(b.left-bd.left+b.width/2)+'px';s.style.top=(b.top-bd.top+b.height/3)+'px';const a=Math.random()*6.28,r=80+Math.random()*90;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');$('.board').appendChild(s);setTimeout(()=>s.remove(),950)}}
 $('#teach').onclick=()=>{if(!R||R.done)return;const q=R.qs[R.qi];if(q.t==='boss'){bossEnd();return}reveal()};
 $('#toMap').onclick=()=>{clearInterval(R&&R.tmr);map()};
-function gameOver(){clearInterval(R.tmr);$('#ovImg').src=`img/${img(STAGES[R.si])}.jpg`;$('#over').classList.add('on');tone([392,330,262],.25,'sine',.1)}
+function gameOver(){clearInterval(R.tmr);$('#ovImg').src=`img/${img(STAGES[R.si])}.jpg?v=1205b`;$('#over').classList.add('on');tone([392,330,262],.25,'sine',.1)}
 $('#ovGo').onclick=()=>{$('#over').classList.remove('on');startStage(R.si)};
 
 /* ---------- 보스: 60초 카드 보내기 ---------- */
@@ -455,7 +455,7 @@ function stageClear(){const s=STAGES[R.si];S.clear[s.k]=1;S.stars[s.k]=Math.max(
  const nx=STAGES.findIndex(x=>!S.clear[x.k]);$('#clNext').style.display=nx<0?'none':'';$('#clNext').onclick=()=>warp(()=>arrive(nx));
  const ns=STAGES[nx];$('#clUn').style.display=ns?'':'none';
  if(ns){const same=img(ns)===img(s);
-  $('#clUn').innerHTML=`<div class="tportrait"><img src="img/${img(ns)}.jpg" alt=""></div><div style="text-align:left"><b>${ns.boss?'마지막 관문이 열렸어요!':same?'다음 관문이 열렸어요!':'새 옷 잠금 해제!'}</b><span class="hand" style="font-size:1.25em">${ns.boss?'똑똑이와 함께 마지막 도전!':same?'다음: '+ns.n:ns.host+'로 변신했어요. 다음: '+ns.n}</span></div>`;
+  $('#clUn').innerHTML=`<div class="tportrait"><img src="img/${img(ns)}.jpg?v=1205b" alt=""></div><div style="text-align:left"><b>${ns.boss?'마지막 관문이 열렸어요!':same?'다음 관문이 열렸어요!':'새 옷 잠금 해제!'}</b><span class="hand" style="font-size:1.25em">${ns.boss?'똑똑이와 함께 마지막 도전!':same?'다음: '+ns.n:ns.host+'로 변신했어요. 다음: '+ns.n}</span></div>`;
   $('#clUn img').style.animation=same?'none':'';setTimeout(()=>tone([523,784,1046],.14),1700)}}
 $('#clCards').onclick=e=>{const c=e.target.closest('.fc');if(!c)return;
  if(!c.classList.contains('flip')){c.classList.add('flip');tone([700,1050],.1);if(!S.found.includes(c.dataset.k))S.found.push(c.dataset.k);
