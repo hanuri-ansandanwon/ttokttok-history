@@ -14,3 +14,12 @@
 - 3권 2차시 일제 강점기: `book3/unit2/`
 - 3권 3차시 현대: `book3/unit3/`
 - 3권 4차시 되돌아보기: `book3/unit4/`
+
+## 세계사 통사 · 누리와 떠나는 세계사 여행 (`world/`)
+
+- 여행 지도(단원 고르기): `world/`
+- 1호 1~4단원: `world/b1u1/` ~ `world/b1u4/`
+- 2호 1~4단원: `world/b2u1/` ~ `world/b2u4/`
+- 3호 1~4단원: `world/b3u1/` ~ `world/b3u4/`
+- 문제는 `world/data.js` 한 파일에 모여 있어요(단원마다 10문제). 게임 동작은 `world/engine.js`, 모양은 `world/style.css`.
+- 캐릭터 그림: `world/img/` (단원별 의상 `b1u1.jpg` …, 기본 `base.jpg`, 완주 화면 `friends.jpg`)
