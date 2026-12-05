@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>세계사 실전 퀴즈 · 중등 · 역사①</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfaf6;--line:#e4e0d4;--ink:#1f2a44;--sub:#5b6478;--mute:#8a90a0;--navy:#23345c;--red:#d2372c;--redbg:#fdecea;--grn:#1f7a4d;--grnbg:#e7f4ec;--yel:#f3c64b;--yelbg:#fff6dc;--card:#ffffff}
+*{box-sizing:border-box}
+html,body{margin:0;background:#ecebe4;color:var(--ink);font:16px/1.6 'Noto Sans KR',sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;min-height:100vh;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.top{height:52px}.top b{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.top .sp{display:none}
+.top button{background:rgba(255,255,255,.12);border:0;border-radius:8px;padding:6px 10px;color:#fff;font-size:14px;white-space:nowrap;flex:none}
+.pbar{height:6px;background:rgba(255,255,255,.2)}.pbar i{display:block;height:100%;background:var(--yel);transition:width .4s}
+.pad{padding:16px}
+h1{font-family:'Gowun Batang',serif;font-size:24px;margin:6px 0 4px;line-height:1.35}
+h2{font-family:'Gowun Batang',serif;font-size:19px;margin:22px 0 10px}
+.muted{color:var(--sub);font-size:14px}
+.unit{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0;display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.unit .no{font-family:'Gowun Batang',serif;font-weight:700;color:var(--navy);min-width:34px}
+.unit .t{flex:1;font-weight:500}
+.unit .r{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.unit.off{opacity:.5;cursor:default}
+.ring{width:42px;height:42px;flex:none}
+.big-h{font-size:13px;color:var(--navy);font-weight:700;margin:18px 0 4px;letter-spacing:.02em}
+.name{display:flex;gap:8px;margin:12px 0}.name input{flex:1;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--navy);color:#fff;font-weight:700}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn.y{background:var(--yel);color:#3a2a06}
+.btn:disabled{opacity:.4}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:52px;z-index:4}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:14px;color:var(--sub)}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button.lock{opacity:.45}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.qno{font-family:'Gowun Batang',serif;font-weight:700;font-size:22px;color:var(--navy)}
+.tag{font-size:12px;border-radius:6px;padding:2px 8px;background:#eef1f8;color:var(--navy);font-weight:700}
+.tag.s{background:var(--yelbg);color:#8a5a00}
+.qtext{font-size:17px;font-weight:500;margin:4px 0 12px;line-height:1.6}
+.src{border:1px solid #cfc9b8;background:#fffdf5;border-radius:4px;padding:12px 14px;margin:10px 0;font-family:'Gowun Batang',serif;font-size:15.5px;line-height:1.75;position:relative}
+.src small{display:block;text-align:right;color:var(--mute);font-family:'Noto Sans KR';font-size:12px;margin-top:4px}
+.boxv{border:1px solid #cfc9b8;border-radius:4px;padding:10px 14px;margin:10px 0;position:relative;font-size:15px}
+.boxv:before{content:'보기';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 8px;font-size:13px;font-weight:700;color:var(--sub)}
+.boxv.list:before{content:'자료'}
+.boxv p{margin:4px 0}
+.tl{margin:12px 0;padding:8px 0 8px 18px;border-left:3px solid var(--navy)}
+.tl .ev{position:relative;padding:3px 0 3px 10px;font-size:15px}
+.tl .ev:before{content:'';position:absolute;left:-25px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--navy)}
+.tl .ev b{display:inline-block;min-width:46px;color:var(--navy)}
+.tl .gap{margin:2px 0 2px 10px;font-weight:700;color:var(--red);font-size:14px}
+.opts{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font-size:15.5px;line-height:1.5;position:relative}
+.opt .n{font-family:'Gowun Batang',serif;font-weight:700;color:var(--navy);flex:none}
+.opt.sel{border-color:var(--navy);background:#eef1f8}
+.opt.ok{border-color:var(--grn);background:var(--grnbg)}
+.opt.no{border-color:var(--red);background:var(--redbg)}
+.opt .why{display:block;font-size:13.5px;color:var(--red);margin-top:4px}
+.opt.ok .why{color:var(--grn)}
+.mark{position:absolute;right:10px;top:4px;font-family:'Nanum Pen Script';font-size:34px;line-height:1;color:var(--red);pointer-events:none}
+.exp{border-radius:10px;padding:12px 14px;margin:12px 0;font-size:15px}
+.exp.ok{background:var(--grnbg);border:1px solid #bfe0cc}.exp.no{background:var(--redbg);border:1px solid #f2c5c0}
+.exp b{display:block;margin-bottom:4px}
+.bar2{display:flex;gap:8px;margin:14px 0 30px}.bar2 .btn{flex:1}
+textarea{width:100%;min-height:150px;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;line-height:1.6}
+.keys label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;margin:6px 0;font-size:15px}
+.keys input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--grn)}
+.model{background:#f4f6fb;border-left:4px solid var(--navy);padding:10px 12px;font-size:15px;margin:10px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fc{min-height:120px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:15.5px}
+.fc.flip{background:var(--navy);color:#fff;font-weight:400;font-size:14px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.sum div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.sum b{display:block;font-size:22px;color:var(--navy)}
+.sum span{font-size:12px;color:var(--sub)}
+.note{background:var(--yelbg);border:1px solid #f0dc9c;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+.report{white-space:pre-wrap;background:#fff;border:1px dashed var(--navy);border-radius:10px;padding:12px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><button id="back" class="hide">← 목록</button><b id="ttl">세계사 실전 퀴즈</b><span class="sp"></span><button id="who"></button></div>
+ <div class="pbar hide" id="pbar"><i></i></div>
+ <div id="home" class="pad"></div>
+ <div id="quiz" class="hide"><div class="tabs" id="tabs"></div><div class="pad" id="qbody"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const QUIZ={};
+const UNITS=[
+ ['Ⅰ. 역사 학습의 기초',[['1-1','역사의 의미와 역사 학습의 목적'],['1-2','역사 탐구의 절차와 방법']]],
+ ['Ⅱ. 문명의 발생과 고대 세계의 형성',[['2-1','선사 문화와 문명의 특징'],['2-2','고대 서아시아·지중해 세계의 형성'],['2-3','고대 동아시아·인도 세계의 형성']]],
+ ['Ⅲ. 세계 종교의 확산과 지역 문화의 발전',[['3-1','동아시아 문화의 형성과 발전'],['3-2','인도·서아시아·지중해 세계의 변화'],['3-3','크리스트교 문화의 확산과 변화']]],
+ ['Ⅳ. 지역 세계의 교류와 변화',[['4-1','유라시아 교역 및 문화 교류의 확대'],['4-2','동아시아·인도 지역 질서의 변화'],['4-3','서아시아와 유럽 사회의 변화']]],
+ ['Ⅴ. 제국주의와 국민 국가 건설 운동',[['5-1','유럽과 아메리카의 국민 국가 체제'],['5-2','유럽의 산업화와 제국주의'],['5-3','아시아의 국민 국가 건설 운동']]],
+ ['Ⅵ. 세계 대전과 사회 변동',[['6-1','제1차 세계 대전과 민주주의의 확산'],['6-2','대공황과 제2차 세계 대전'],['6-3','전쟁 범죄에 맞선 평화 유지 노력'],['6-4','아시아·아프리카의 민족 운동']]],
+ ['Ⅶ. 현대 세계의 전개와 과제',[['7-1','냉전 체제와 제3세계의 형성'],['7-2','민주주의와 인권의 확산'],['7-3','세계화와 지역 세계의 변화']]]];
+const READY=['1-1','1-2','2-1','2-2','2-3','3-1','3-2','3-3','4-1','4-2','4-3','5-1','5-2','5-3','6-1','6-2','6-3','6-4','7-1','7-2','7-3'];
+</script>
+<script src="data/1-1.js"></script>
+<script src="data/1-2.js"></script>
+<script src="data/2-1.js"></script>
+<script src="data/2-2.js"></script>
+<script src="data/2-3.js"></script>
+<script src="data/3-1.js"></script>
+<script src="data/3-2.js"></script>
+<script src="data/3-3.js"></script>
+<script src="data/4-1.js"></script>
+<script src="data/4-2.js"></script>
+<script src="data/4-3.js"></script>
+<script src="data/5-1.js"></script>
+<script src="data/5-2.js"></script>
+<script src="data/5-3.js"></script>
+<script src="data/6-1.js"></script>
+<script src="data/6-2.js"></script>
+<script src="data/6-3.js"></script>
+<script src="data/6-4.js"></script>
+<script src="data/7-1.js"></script>
+<script src="data/7-2.js"></script>
+<script src="data/7-3.js"></script>
+<script>
+/* 정답 위치 고르게: 문제마다 고정된 순서로 보기를 섞음(연표 문제만 원래 순서 유지) */
+(function(){function h(str){let x=2166136261;for(const c of str){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0}
+for(const id in QUIZ)QUIZ[id].steps.forEach(st=>st.qs.forEach(q=>{if(!q.o||q.tag==='연표')return;
+ let r=h(id+q.id);const idx=q.o.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){r=(Math.imul(r,1103515245)+12345)>>>0;const j=r%(i+1);[idx[i],idx[j]]=[idx[j],idx[i]]}
+ q.o=idx.map(i=>q.o[i]);q.a=idx.indexOf(q.a-1)+1;if(q.w){const w={};for(const k in q.w)w[idx.indexOf(+k-1)+1]=q.w[k];q.w=w}}))})();
+</script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='hanuri-mid-world-v1';
+let D;try{D=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){D={}}
+D.u=D.u||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const NUM='①②③④⑤';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+const today=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+function U(id){return D.u[id]=D.u[id]||{a:{},e:{},wrong:[]}}
+function allQs(id){return QUIZ[id].steps.flatMap(s=>s.qs)}
+function stat(id){const q=allQs(id),u=D.u[id]||{a:{},e:{}};let done=0,ok=0,mc=0;q.forEach(x=>{if(x.essay){if(u.e[x.id]&&u.e[x.id].done)done++}else if(u.a[x.id]){done++;mc++;if(u.a[x.id].ok)ok++}});return {done,total:q.length,ok,mc,rate:mc?Math.round(ok/mc*100):0,wrong:(u.wrong||[]).length,last:u.last||''}}
+function ring(p){const r=17,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 42 42"><circle cx="21" cy="21" r="${r}" fill="none" stroke="#e4e0d4" stroke-width="5"/><circle cx="21" cy="21" r="${r}" fill="none" stroke="#23345c" stroke-width="5" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 21 21)" stroke-linecap="round"/><text x="21" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#23345c">${Math.round(p*100)}</text></svg>`}
+
+/* ---------- 홈 ---------- */
+function home(){$('#home').classList.remove('hide');$('#quiz').classList.add('hide');$('#back').classList.add('hide');$('#pbar').classList.add('hide');$('#ttl').textContent='세계사 실전 퀴즈';
+ $('#who').textContent=D.name?D.name+' ✎':'이름 입력';
+ let h=`<p class="muted" style="margin:4px 0 0">중학교 역사① 세계사 · 학교 시험 대비</p><h1>단원별 실전 문제로<br>시험에 강해지기</h1><p class="muted" style="margin:0"><a href="../world/" style="color:var(--navy)">← 세계사 여행 지도</a> · <a href="../" style="color:var(--navy)">처음 화면</a></p>`;
+ if(!D.name)h+=`<div class="note">처음이면 이름을 적어 주세요. 선생님께 진도를 보낼 때 쓰여요. 기록은 이 휴대폰에 저장돼요.</div><div class="name"><input id="nm" placeholder="이름 (예: 김한우)" maxlength="12"><button class="btn" id="nmOk">저장</button></div>`;
+ UNITS.forEach(([big,list])=>{h+=`<div class="big-h">${big}</div>`;list.forEach(([id,t])=>{const ok=READY.includes(id);
+  if(ok){const s=stat(id);h+=`<button class="unit" data-u="${id}">${ring(s.done/s.total)}<span class="no">${id}</span><span class="t">${t}</span><span class="r">${s.done}/${s.total}${s.mc?`<br>정답률 ${s.rate}%`:''}</span></button>`}
+  else h+=`<div class="unit off"><span class="ring" style="display:flex;align-items:center;justify-content:center;color:#aaa">🔒</span><span class="no">${id}</span><span class="t">${t}</span><span class="r">준비 중</span></div>`})});
+ h+=`<h2>진도 저장 · 선생님께 보내기</h2><p class="muted">푼 기록은 이 휴대폰에 자동으로 저장돼요.${D.saved?` 마지막 저장: <b>${D.saved}</b>`:''}</p><div class="bar2" style="margin:8px 0"><button class="btn ghost" id="saveBtn">💾 진도 저장하기</button><button class="btn y" id="send">📷 진도 사진 만들기</button></div><div id="rep"></div><p class="muted" style="margin-top:28px;font-size:12px">한우리 안산단원지부 · 문제는 교과서 학습 요소를 바탕으로 새로 만들었어요.</p>`;
+ $('#home').innerHTML=h;window.scrollTo(0,0)}
+function report(){const L=[`[세계사 실전 퀴즈] ${D.name||'(이름 없음)'}`,`보낸 시각: ${today()}`,''];let any=0;
+ READY.forEach(id=>{const s=stat(id);if(!s.done)return;any=1;L.push(`${id} ${QUIZ[id].title}`);L.push(`  진도 ${s.done}/${s.total} · 객관식 정답률 ${s.rate}% (${s.ok}/${s.mc}) · 오답 노트 ${s.wrong}개 · 마지막 ${s.last}`)});
+ if(!any)L.push('아직 푼 문제가 없어요.');return L.join('\n')}
+$('#home').addEventListener('click',async e=>{
+ if(e.target.id==='nmOk'){const v=$('#nm').value.trim();if(!v){toast('이름을 적어 주세요');return}D.name=v;save();home();return}
+ if(e.target.id==='saveBtn'){D.saved=today();save();toast('저장했어요! 다음에 이어서 풀 수 있어요');home();return}
+ if(e.target.id==='send'){if(!D.name){toast('먼저 이름을 적어 주세요');return}D.saved=today();save();await makeCard();return}
+ if(e.target.id==='saveImg'||e.target.id==='shareImg'){const bl=await (await fetch(C.img)).blob();const file=new File([bl],C.fname,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(err){if(err&&err.name==='AbortError')return}}
+  const url=URL.createObjectURL(bl);const a=document.createElement('a');a.href=url;a.download=C.fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('사진을 저장했어요! 사진첩(또는 다운로드)에서 확인해요');return}
+ const b=e.target.closest('[data-u]');if(b)openUnit(b.dataset.u)});
+$('#who').onclick=()=>{const v=prompt('이름을 적어 주세요',D.name||'');if(v&&v.trim()){D.name=v.trim();save();home()}};
+$('#back').onclick=()=>{location.hash='';home()};
+
+
+/* ---------- 진도 사진 ---------- */
+function rr(x,c,X,Y,W,H,R,fill,stroke){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=2;x.stroke()}}
+async function makeCard(){try{await document.fonts.ready}catch(e){}
+ const rows=READY.map(id=>({id,s:stat(id)})).filter(r=>r.s.done);
+ const W=1080,H=330+Math.max(1,rows.length)*230+120,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const F=(w,s)=>`${w} ${s}px 'Noto Sans KR',sans-serif`;
+ x.fillStyle='#fbfaf6';x.fillRect(0,0,W,H);
+ x.fillStyle='#23345c';x.fillRect(0,0,W,200);
+ x.fillStyle='#f3c64b';x.font=F(700,30);x.fillText('세계사 실전 퀴즈 · 진도 확인표',60,72);
+ x.fillStyle='#fff';x.font=F(700,64);x.fillText(D.name||'(이름 없음)',60,150);
+ x.font=F(400,30);x.textAlign='right';x.fillText(new Date().toLocaleDateString('ko-KR')+' '+today().split(' ')[1],W-60,150);x.textAlign='left';
+ const tot=rows.reduce((a,r)=>[a[0]+r.s.done,a[1]+r.s.total,a[2]+r.s.ok,a[3]+r.s.mc],[0,0,0,0]);
+ x.fillStyle='#5b6478';x.font=F(500,30);x.fillText(rows.length?`푼 단원 ${rows.length}개 · 전체 객관식 정답률 ${tot[3]?Math.round(tot[2]/tot[3]*100):0}%`:'아직 푼 단원이 없어요.',60,265);
+ let y=310;
+ rows.forEach(({id,s})=>{rr(x,0,50,y,W-100,200,24,'#ffffff','#e4e0d4');
+  x.fillStyle='#23345c';x.font=F(700,36);x.fillText(id,84,y+60);x.fillStyle='#1f2a44';x.font=F(500,34);
+  let t=QUIZ[id].title;while(x.measureText(t).width>W-320&&t.length>4)t=t.slice(0,-2);if(t!==QUIZ[id].title)t+='…';x.fillText(t,170,y+60);
+  rr(x,0,84,y+90,W-168,26,13,'#ece9df');const p=s.done/s.total;if(p>0)rr(x,0,84,y+90,Math.max(26,(W-168)*p),26,13,p>=1?'#1f7a4d':'#f3c64b');
+  x.font=F(500,30);x.fillStyle='#1f2a44';x.fillText(`진도 ${s.done}/${s.total}`,84,y+165);
+  x.fillStyle=s.rate>=80?'#1f7a4d':s.rate>=60?'#8a5a00':'#d2372c';x.fillText(`정답률 ${s.rate}%`,330,y+165);
+  x.fillStyle='#5b6478';x.fillText(`오답 ${s.wrong}개 · ${s.last||''}`,560,y+165);
+  if(p>=1){x.save();x.translate(W-150,y+50);x.rotate(-.18);x.strokeStyle='#d2372c';x.lineWidth=5;x.beginPath();x.arc(0,0,48,0,7);x.stroke();x.fillStyle='#d2372c';x.font=F(700,30);x.textAlign='center';x.fillText('완료',0,11);x.restore()}
+  y+=230});
+ if(!rows.length){x.fillStyle='#8a90a0';x.font=F(400,30);x.fillText('문제를 풀고 다시 만들어 주세요.',60,y+60)}
+ x.fillStyle='#8a90a0';x.font=F(400,24);x.fillText('한우리 안산단원지부 · 세계사 실전 퀴즈',60,H-50);
+ C.img=cv.toDataURL('image/png');const d=new Date();C.fname=`세계사진도_${D.name||'학생'}_${d.getMonth()+1}월${d.getDate()}일.png`;
+ $('#rep').innerHTML=`<div class="note" style="margin-top:12px">① <b>사진으로 저장·보내기</b>를 눌러요. 휴대폰 창이 뜨면 <b>‘이미지 저장’</b>(아이폰) 또는 <b>카카오톡</b>을 골라요. ② 저장한 사진을 카톡으로 선생님께 보내요. 잘 안 되면 아래 사진을 <b>길게 눌러 ‘이미지 저장’</b>을 골라요.</div><img src="${C.img}" alt="진도 확인표" style="width:100%;border:1px solid #e4e0d4;border-radius:12px"><div class="bar2"><button class="btn y" id="saveImg">📥 사진으로 저장·보내기</button></div></div>`;
+ $('#rep').scrollIntoView({behavior:'smooth'})}
+/* ---------- 퀴즈 ---------- */
+let C={};
+function openUnit(id){C={id,tab:null};$('#who').textContent=D.name?D.name+' ✎':'이름 입력';const u=U(id);$('#home').classList.add('hide');$('#quiz').classList.remove('hide');$('#back').classList.remove('hide');$('#pbar').classList.remove('hide');$('#ttl').textContent=id+' '+QUIZ[id].title;location.hash=id;
+ const st=QUIZ[id].steps;let t=0;for(let i=0;i<st.length;i++){if(st[i].qs.some(q=>!answered(q))){t=i;break}if(i===st.length-1)t='sum'}
+ go(t)}
+function answered(q){const u=U(C.id);return q.essay?(u.e[q.id]&&u.e[q.id].done):!!u.a[q.id]}
+function stepDone(i){return QUIZ[C.id].steps[i].qs.every(answered)}
+function unlocked(i){return i===0||stepDone(i-1)}
+function tabs(){const st=QUIZ[C.id].steps;const u=U(C.id);
+ $('#tabs').innerHTML=st.map((s,i)=>`<button data-t="${i}" class="${C.tab===i?'on':''} ${unlocked(i)?'':'lock'}">${unlocked(i)?'':'🔒 '}${s.n}</button>`).join('')+`<button data-t="cards" class="${C.tab==='cards'?'on':''}">30초 개념 카드</button><button data-t="wrong" class="${C.tab==='wrong'?'on':''}">오답 노트 ${u.wrong.length?'('+u.wrong.length+')':''}</button><button data-t="sum" class="${C.tab==='sum'?'on':''}">결과</button>`;
+ const s=stat(C.id);$('#pbar i').style.width=(s.done/s.total*100)+'%'}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;if(/^\d$/.test(t)&&!unlocked(+t)){toast('앞 단계를 다 풀면 열려요');return}go(/^\d$/.test(t)?+t:t)};
+function go(t){C.tab=t;C.wmode=t==='wrong';
+ if(typeof t==='number'){const qs=QUIZ[C.id].steps[t].qs;C.list=qs;let i=qs.findIndex(q=>!answered(q));C.i=i<0?0:i;C.review=i<0;renderQ()}
+ else if(t==='wrong'){const u=U(C.id);C.list=allQs(C.id).filter(q=>u.wrong.includes(q.id));C.i=0;if(!C.list.length){tabs();$('#qbody').innerHTML=`<div class="note">오답 노트가 비어 있어요. 틀린 문제는 여기에 모이고, 다시 풀어서 맞히면 빠져요.</div>`;return}renderQ()}
+ else if(t==='cards')cards();else summary();
+ tabs();window.scrollTo(0,0)}
+function fig(q){let h='';
+ if(q.src)h+=`<div class="src">${esc(q.src)}<small>— ${esc(q.srcBy||'')}</small></div>`;
+ if(q.tl){const g='가나다라마바';h+=`<div class="tl">${q.tl.map((e,i)=>`<div class="ev"><b>${e[0]}</b> ${esc(e[1])}</div>${i<q.tl.length-1?`<div class="gap">(${g[i]})</div>`:''}`).join('')}</div>`}
+ if(q.box)h+=`<div class="boxv ${q.tag==='순서'?'list':''}">${q.box.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
+ return h}
+function renderQ(){const q=C.list[C.i],u=U(C.id);C.pick=null;C.graded=false;
+ const head=`<div class="qhead"><span class="qno">${C.wmode?'오답 ':''}${C.i+1}.</span><span class="tag ${q.essay?'s':''}">${q.tag}</span><span class="muted" style="margin-left:auto">${C.i+1} / ${C.list.length}</span></div>`;
+ if(q.essay){const e=u.e[q.id]||{};
+  $('#qbody').innerHTML=`${head}<div class="qtext">${esc(q.q)}</div><textarea id="ess" placeholder="교과서를 보지 말고 먼저 써 보세요.">${esc(e.text||'')}</textarea><div class="bar2"><button class="btn" id="essGo">모범 답안과 비교하기</button></div><div id="essRes"></div>`;
+  if(e.done)essayCheck(true);return}
+ const prev=!C.wmode&&u.a[q.id];
+ $('#qbody').innerHTML=`${head}<div class="qtext">${esc(q.q)}</div>${fig(q)}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i+1}"><span class="n">${NUM[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="res"></div><div class="bar2"><button class="btn" id="grade" disabled>채점하기</button></div>`;
+ if(prev){C.pick=prev.p;grade(true)}}
+$('#qbody').addEventListener('click',e=>{
+ const o=e.target.closest('[data-o]');if(o&&!C.graded){C.pick=+o.dataset.o;$$('#qbody .opt').forEach(x=>x.classList.toggle('sel',x===o));$('#grade').disabled=false;return}
+ if(e.target.id==='grade'&&!C.graded&&C.pick){grade(false);return}
+ if(e.target.id==='next'){next();return}
+ if(e.target.id==='essGo'){const t=$('#ess').value.trim();if(t.length<10){toast('조금 더 써 보세요 (10자 이상)');return}const u=U(C.id);u.e[C.list[C.i].id]={...(u.e[C.list[C.i].id]||{}),text:t,done:true,checks:(u.e[C.list[C.i].id]||{}).checks||[]};u.last=today();save();essayCheck(false);tabs();return}
+ const f=e.target.closest('.fc');if(f){f.classList.toggle('flip');f.innerHTML=f.classList.contains('flip')?f.dataset.b:f.dataset.f}});
+$('#qbody').addEventListener('change',e=>{if(e.target.matches('.keys input')){const q=C.list[C.i],u=U(C.id);u.e[q.id].checks=$$('.keys input').map((x,i)=>x.checked?i:-1).filter(i=>i>=0);save();$('#kscore').textContent=`${u.e[q.id].checks.length} / ${q.keys.length}`}});
+function grade(restore){const q=C.list[C.i],u=U(C.id),ok=C.pick===q.a;C.graded=true;
+ $$('#qbody .opt').forEach(x=>{const n=+x.dataset.o;x.classList.remove('sel');if(n===q.a){x.classList.add('ok')}if(n===C.pick&&!ok){x.classList.add('no');x.insertAdjacentHTML('beforeend','<span class="mark">✗</span>')}if(n===q.a&&C.pick===q.a)x.insertAdjacentHTML('beforeend','<span class="mark" style="color:#1f7a4d">○</span>');
+  if(q.w&&q.w[n]&&n!==q.a&&(n===C.pick||restore||true))x.querySelector('span:nth-child(2)').insertAdjacentHTML('beforeend',`<span class="why">→ ${esc(q.w[n])}</span>`)});
+ $('#res').innerHTML=`<div class="exp ${ok?'ok':'no'}"><b>${ok?'정답이에요!':'정답은 '+NUM[q.a-1]+' 이에요.'}</b>${esc(q.ex)}</div>`;
+ if(!restore){
+  if(C.wmode){if(ok){u.wrong=u.wrong.filter(x=>x!==q.id);toast('오답 노트에서 빠졌어요!')}}
+  else{u.a[q.id]={p:C.pick,ok};if(!ok&&!u.wrong.includes(q.id))u.wrong.push(q.id)}
+  u.last=today();D.saved=today();save();tabs()}
+ $('#qbody .bar2').innerHTML=`<button class="btn" id="next">${C.i<C.list.length-1?'다음 문제 →':(C.wmode?'오답 노트 끝':'이 단계 끝 →')}</button>`;
+ if(!restore)$('#res').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function essayCheck(restore){const q=C.list[C.i],u=U(C.id),e=u.e[q.id];
+ $('#essRes').innerHTML=`<div class="model"><b>모범 답안</b><br>${esc(q.model)}</div><p style="font-weight:700;margin:14px 0 4px">채점 기준 · 내 답에 들어간 내용에 체크해요 <span id="kscore" style="color:var(--grn)">${(e.checks||[]).length} / ${q.keys.length}</span></p><div class="keys">${q.keys.map((k,i)=>`<label><input type="checkbox" ${(e.checks||[]).includes(i)?'checked':''}><span>${esc(k)}</span></label>`).join('')}</div><div class="bar2"><button class="btn" id="next">${C.i<C.list.length-1?'다음 문제 →':'이 단계 끝 →'}</button></div>`;
+ $('#essGo').textContent='다시 비교하기'}
+function next(){if(C.i<C.list.length-1){C.i++;renderQ();window.scrollTo(0,0);return}
+ if(C.wmode){go('wrong');return}
+ const st=QUIZ[C.id].steps;if(C.tab<st.length-1){toast(`${st[C.tab+1].n} 열림!`);go(C.tab+1)}else go('sum')}
+function cards(){const cs=QUIZ[C.id].cards;$('#qbody').innerHTML=`<p class="muted">카드를 눌러 뒤집어요. 시험 직전 30초 복습용!</p><div class="cards">${cs.map(c=>`<div class="fc" data-f="${esc(c[0])}" data-b="${esc(c[1])}">${esc(c[0])}</div>`).join('')}</div>`}
+function summary(){const s=stat(C.id),Q=QUIZ[C.id],u=U(C.id);
+ const per=Q.steps.map(st=>{const m=st.qs.filter(q=>!q.essay);const ok=m.filter(q=>u.a[q.id]&&u.a[q.id].ok).length;const dn=m.filter(q=>u.a[q.id]).length;return `<div><b>${dn?Math.round(ok/dn*100):'-'}${dn?'%':''}</b><span>${st.n.split(' · ')[1]}</span></div>`}).join('');
+ const tags={};allQs(C.id).forEach(q=>{if(q.essay||!u.a[q.id])return;tags[q.tag]=tags[q.tag]||[0,0];tags[q.tag][1]++;if(u.a[q.id].ok)tags[q.tag][0]++});
+ const weak=Object.entries(tags).filter(([t,[a,b]])=>a/b<0.7).map(([t])=>t);
+ $('#qbody').innerHTML=`<h1 style="font-size:21px">${C.id} ${esc(Q.title)}</h1><p class="muted">${esc(Q.std)}</p><div class="sum"><div><b>${s.done}/${s.total}</b><span>진도</span></div><div><b>${s.rate}%</b><span>객관식 정답률</span></div><div><b>${s.wrong}</b><span>오답 노트</span></div></div><div class="sum">${per}</div>${s.done===s.total?(weak.length?`<div class="note">💡 <b>${weak.join(', ')}</b> 유형이 약해요. 오답 노트로 다시 풀어 보세요.</div>`:`<div class="exp ok"><b>훌륭해요!</b>모든 유형을 고르게 잘 풀었어요. 30초 개념 카드로 마무리해요.</div>`):`<div class="note">아직 ${s.total-s.done}문제가 남았어요.</div>`}<div class="bar2"><button class="btn ghost" id="toWrong">오답 노트 풀기</button><button class="btn y" id="toSend">📷 진도 사진 만들기</button></div><button class="btn ghost" id="reset" style="width:100%;font-size:13px;margin-bottom:30px">이 단원 기록 지우고 처음부터</button>`;
+ $('#toWrong').onclick=()=>go('wrong');$('#toSend').onclick=()=>{location.hash='';home();setTimeout(()=>$('#send').click(),50)};
+ $('#reset').onclick=()=>{if(confirm('이 단원의 기록을 모두 지울까요?')){delete D.u[C.id];save();openUnit(C.id)}}}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h)home()});
+const h0=location.hash.slice(1);if(QUIZ[h0])openUnit(h0);else home();
+</script>
+</body>
+</html>
