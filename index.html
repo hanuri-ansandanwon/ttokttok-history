@@ -3,53 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>똑똑한국사 게임페이지</title>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<title>똑똑 역사 게임 · 한국사 · 세계사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;background:#3a2716;font:18px/1.5 'Gowun Dodum',sans-serif;color:#f2f0e7;display:flex;padding:12px;box-sizing:border-box}
-.board{flex:1;border:12px solid #7b502c;border-radius:12px;background:#21372d;box-shadow:inset 0 0 90px rgba(0,0,0,.38);padding:clamp(20px,4vw,56px)}
-h1{font-family:'Gaegu',cursive;font-size:clamp(34px,4vw,56px);line-height:1.1;margin:0 0 .2em}
-p{color:rgba(242,240,231,.7);margin:0 0 1.4em}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;max-width:1100px}
-a,.soon{display:block;border:2px solid #f6d56c;border-radius:16px;padding:16px 18px;color:#f2f0e7;text-decoration:none;background:rgba(246,213,108,.06)}
-a:hover{background:rgba(246,213,108,.16)}
-.soon{border:2px dashed rgba(242,240,231,.25);background:none;color:rgba(242,240,231,.5)}
-h2.bk{font-family:'Gaegu',cursive;font-size:1.6em;color:#f2f0e7;margin:1.2em 0 .5em}
-b{font-family:'Gaegu',cursive;font-size:1.5em;color:#f6d56c;display:block;line-height:1.1}
-.soon b{color:rgba(242,240,231,.5)}
+*{box-sizing:border-box}
+
+body{margin:0;min-height:100vh;background:#3a2716;font:clamp(15px,min(1.3vw,2.4vh),22px)/1.5 'Gowun Dodum',sans-serif;color:#f2f0e7;display:flex;padding:clamp(6px,1vw,12px)}
+.board{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(14px,3vh,34px);border:clamp(8px,1vw,14px) solid #7b502c;border-radius:14px;background:radial-gradient(60% 50% at 20% 30%,rgba(255,255,255,.05),transparent 70%),#21372d;box-shadow:inset 0 0 90px rgba(0,0,0,.38);padding:clamp(18px,4vw,56px);text-align:center}
+h1{word-break:keep-all;font-family:'Gaegu',cursive;font-weight:700;font-size:clamp(36px,min(5vw,8vh),78px);line-height:1.05;margin:0}
+h1 em{font-style:normal;color:#f6d56c}
+.sub{font-family:'Gaegu',cursive;font-weight:700;color:rgba(242,240,231,.7);font-size:1.3em;margin:0}
+.pick{display:flex;gap:clamp(16px,3vw,48px);flex-wrap:wrap;justify-content:center;width:100%}
+.door{flex:0 1 420px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(16px,2.5vw,30px) clamp(14px,2vw,26px);border:4px solid var(--c);border-radius:28px;background:rgba(255,255,255,.04);color:inherit;text-decoration:none;box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform .2s,background .2s}
+.door:hover,.door:focus-visible{transform:translateY(-8px) rotate(-1deg);background:rgba(255,255,255,.1);outline:0}
+.door .pic{width:clamp(130px,min(20vw,30vh),240px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid #f4f1ea;background:#fff;animation:float 3s ease-in-out infinite}
+.door:nth-child(2) .pic{animation-delay:-1.5s}
+.door .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+@keyframes float{50%{transform:translateY(-10px)}}
+.door b{font-family:'Gaegu',cursive;font-size:clamp(34px,min(4vw,6.5vh),60px);line-height:1;color:var(--c)}
+.door .who{font-family:'Gaegu',cursive;font-weight:700;font-size:1.25em}
+.door small{color:rgba(242,240,231,.7);line-height:1.4}
+.door .go{margin-top:4px;font-family:'Gaegu',cursive;font-weight:700;font-size:1.4em;background:var(--c);color:#2b221d;border-radius:99px;padding:.15em 1.4em;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.foot{color:rgba(242,240,231,.5);font-size:.85em;margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body><div class="board">
-<h1>똑똑한국사 게임페이지</h1>
-<p>한우리 안산단원지부 · 단원을 골라 시작해요</p>
-<h2 class="bk">세계사 통사 · 누리와 떠나는 세계사 여행 (NEW)</h2>
-<div class="list">
- <a href="world/"><b>세계사 여행 지도 열기 ▶</b>1호 고대 문명 ~ 지역 문화권 · 2호 근대 유럽과 동아시아 · 3호 혁명의 시대 ~ 현대 세계 · 12단원 · 단원마다 10문제</a>
-</div>
-<h2 class="bk">1권 · 선사 시대 ~ 고려 전기</h2>
-<div class="list">
- <a href="unit1/"><b>1차시 똑똑이와 떠나는 시간 여행</b>구석기 · 신석기 · 청동기 · 고조선 · 철기와 여러 나라 · 마지막 관문(사건 찾기·순서)</a>
- <a href="unit2/"><b>2차시 삼국에서 남북국으로</b>고구려 · 백제 · 신라와 가야 · 삼국 통일 · 남북국 · 마지막 관문(사건 찾기·순서)</a>
- <a href="unit3/"><b>3차시 후삼국에서 고려로</b>후삼국과 고려 건국 · 왕들의 정치 · 거란의 침입 · 흔들리는 고려 · 마지막 관문(사건 찾기·순서)</a>
- <a href="unit4/"><b>4차시 1권 되돌아보기</b>선사·고조선 → 삼국·남북국 → 고려 전기 → 역사 줄 세우기 → 마지막 관문(사건 찾기·순서)</a>
-</div>
-<h2 class="bk">2권 · 고려 후기 ~ 조선 후기</h2>
-<div class="list">
- <a href="book2/unit1/"><b>1차시 고려 후기</b>몽골의 침입 · 원의 간섭 · 공민왕의 개혁 · 새로운 세력 · 마지막 관문(사건 찾기·순서)</a>
- <a href="book2/unit2/"><b>2차시 조선 전기</b>조선 건국 · 세종의 시대 · 임진왜란 · 두 번의 호란 · 마지막 관문(사건 찾기·순서)</a>
- <a href="book2/unit3/"><b>3차시 조선 후기</b>붕당과 탕평 · 정조와 실학 · 백성의 삶 · 흔들리는 조선 · 마지막 관문(사건 찾기·순서)</a>
- <a href="book2/unit4/"><b>4차시 2권 되돌아보기</b>사건 찾기 · 순서 맞추기 · 고려 후기 → 조선 전기 → 조선 후기 → 마지막 관문(사건 찾기·순서)</a>
-</div>
-<h2 class="bk">3권 · 개항기 ~ 현대</h2>
-<div class="list">
- <a href="book3/unit1/"><b>1차시 개항기</b>문을 닫다·열다 · 개화와 개혁 · 대한 제국 · 마지막 관문(사건 찾기·순서)</a>
- <a href="book3/unit2/"><b>2차시 일제 강점기</b>나라를 빼앗기다 · 3·1 운동 · 끝까지 싸우다 · 마지막 관문(사건 찾기·순서)</a>
- <a href="book3/unit3/"><b>3차시 현대</b>광복과 분단 · 6·25 전쟁 · 민주주의를 지키다 · 함께 사는 세상 · 마지막 관문(사건 찾기·순서)</a>
- <a href="book3/unit4/"><b>4차시 3권 되돌아보기</b>사건 찾기 · 순서 맞추기 · 개항기 → 일제 강점기 → 현대 → 마지막 관문(사건 찾기·순서)</a>
-</div>
-<h2 class="bk">중등 · 한능검 · 한국사 실전 퀴즈</h2>
-<div class="list">
- <a href="middle/"><b>중학교 역사② 단원별 실전 문제 (NEW)</b>시험 대비 객관식 · 사료 · 연표 · 보기 고르기 · 서술형 · 오답 노트 · 진도 저장</a>
-</div>
-</div></body>
+<body><main class="board">
+ <p class="sub">한우리 안산단원지부</p>
+ <h1>오늘은 어디로 <em>여행</em>할까?</h1>
+ <div class="pick">
+  <a class="door" href="korea/" style="--c:#f6d56c">
+   <div class="pic"><img src="unit1/img/base.jpg" alt="똑똑이"></div>
+   <b>한국사</b>
+   <span class="who">똑똑이와 떠나는 시간 여행</span>
+   <small>선사 시대부터 현대까지 · 1~3권<br>중등 한국사 실전 퀴즈</small>
+   <span class="go">들어가기 ▶</span>
+  </a>
+  <a class="door" href="world/" style="--c:#f39a3c">
+   <div class="pic"><img src="world/img/base.jpg" alt="누리"></div>
+   <b>세계사</b>
+   <span class="who">누리와 떠나는 세계 여행</span>
+   <small>고대 문명부터 현대 세계까지 · 1~3호<br>12단원 · 단원마다 10문제</small>
+   <span class="go">들어가기 ▶</span>
+  </a>
+ </div>
+ <p class="foot">혼자서도, 팀 대항전으로도 할 수 있어요</p>
+</main></body>
 </html>
