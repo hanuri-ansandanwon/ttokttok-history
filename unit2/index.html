@@ -324,6 +324,7 @@ const STAGES=[
 ];
 const ERAN=['고구려','백제','신라','가야','통일 신라','발해'];
 const BOSS={say:'문화유산 카드를 알맞은 나라 문으로 보내 줘!'};const DGN='문화유산 도감';
+/*FINAL*/Object.assign(STAGES[STAGES.length-1],{hello:'마지막 관문! 설명을 듣고 사건을 찾고, 일어난 순서대로 맞춰 줘. 하트를 지켜라!',qs:[{"t": "pick", "q": "누구일까? “5천 결사대를 이끌고 황산벌에서 싸운 백제 장군”", "opts": ["계백", "김유신", "을지문덕"], "a": "계백", "ok": "맞아! 계백 장군이야."}, {"t": "pick", "q": "어떤 것일까? “장수왕이 아버지의 업적을 새겨 세운 큰 비석”", "opts": ["광개토대왕릉비", "진흥왕 순수비", "첨성대"], "a": "광개토대왕릉비", "ok": "정답! 광개토대왕릉비야."}, {"t": "pick", "q": "어떤 나라일까? “‘해동성국’이라 불린, 고구려를 이은 나라”", "opts": ["발해", "가야", "백제"], "a": "발해", "ok": "맞아! 발해야."}, {"t": "pick", "q": "어떤 나라일까? “철이 풍부해 덩이쇠를 돈처럼 쓴 나라”", "opts": ["가야", "발해", "고구려"], "a": "가야", "ok": "정답! 가야야."}, {"t": "order", "q": "나라를 세운 순서대로 눌러 줘!", "items": [["신라 건국", "기원전 57년"], ["고구려 건국", "기원전 37년"], ["백제 건국", "기원전 18년"], ["발해 건국", "698년"]], "ok": "완벽해!"}, {"t": "order", "q": "한강의 주인이 바뀐 순서대로!", "items": [["백제 근초고왕", "4세기"], ["고구려 장수왕", "5세기"], ["신라 진흥왕", "6세기"]], "ok": "훌륭해!"}]});
 
 
 const NO=['어? 다시 생각해 볼까?','음… 그건 아닌 것 같아!','아깝다! 한 번 더!'];
@@ -342,7 +343,7 @@ function tone(fs,d=.12,type='triangle',vol=.12){if(mute)return;try{AC=AC||new (w
 const sOk=()=>tone([660,880,1100]),sNo=()=>tone([220,180],.18,'sawtooth',.06),sWin=()=>tone([523,659,784,1046,1318],.16);
 
 /* ---------- 화면 ---------- */
-function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+function show(id){$$('.combo,.burst').forEach(x=>x.remove());$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
 function warp(fn){const w=$('#warp');w.classList.add('on');tone([300,400,500,650,800],.1,'sine',.07);setTimeout(()=>{fn();w.classList.remove('on')},900)}
 function teamsHtml(){return S.tn===1?`<span class="cur">내 별 ★${S.sc[0]}</span>`:Array.from({length:S.tn},(_,i)=>`<span class="${i===S.turn?'cur':''}">${i+1}팀 ★${S.sc[i]}</span>`).join('')}
 function modeBtns(){$('#modeBtns').innerHTML=[1,2,3,4].map(n=>`<button class="btn ${S.tn===n?'sel':''}" data-tn="${n}">${n===1?'혼자 하기':n+'팀 대항전'}</button>`).join('')}
@@ -368,7 +369,7 @@ function startStage(i){const s=STAGES[i];
  show('play');$('#hImg').src=`img/${img(s)}.jpg`;$('#hNm').textContent=s.host;$('#pStage').textContent=s.n;
  renderQ()}
 function bar(){const s=STAGES[R.si];
- $('#pDots').innerHTML=s.boss?'':R.qs.map((_,i)=>`<i class="${i<R.qi?'f':i===R.qi?'c':''}"></i>`).join('');
+ $('#pDots').innerHTML=R.qs.map((_,i)=>`<i class="${i<R.qi?'f':i===R.qi?'c':''}"></i>`).join('');
  $('#pHearts').innerHTML=S.tn===1?[0,1,2].map(i=>`<b class="${i<R.hearts?'':'lost'}"><svg viewBox="0 0 24 22" width="26" height="24"><path d="M12 21L2.5 11.5A5.6 5.6 0 0 1 12 3.6A5.6 5.6 0 0 1 21.5 11.5Z" fill="currentColor"/></svg></b>`).join(''):'';
  $('#pTeams').innerHTML=teamsHtml()}
 function say(t,c=''){const el=$('#say');el.className='say '+c;el.innerHTML=t}

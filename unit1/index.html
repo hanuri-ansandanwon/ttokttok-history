@@ -337,6 +337,7 @@ const STAGES=[
 ];
 const ERAN=['구석기','신석기','청동기','철기'];
 const BOSS={say:'유물 카드를 알맞은 시대 문으로 보내 줘!'};const DGN='유물 도감';
+/*FINAL*/Object.assign(STAGES[STAGES.length-1],{hello:'마지막 관문! 설명을 듣고 사건을 찾고, 일어난 순서대로 맞춰 줘. 하트를 지켜라!',qs:[{"t": "pick", "q": "어떤 시대일까? “돌을 갈아 만든 간석기를 쓰고, 움집을 짓고 농사를 시작했어요.”", "opts": ["신석기 시대", "구석기 시대", "철기 시대"], "a": "신석기 시대", "ok": "맞아! 신석기 시대야."}, {"t": "pick", "q": "어떤 시대일까? “고인돌을 만들고, 청동 칼을 가진 지배자가 나타났어요.”", "opts": ["청동기 시대", "구석기 시대", "신석기 시대"], "a": "청동기 시대", "ok": "정답! 청동기 시대야."}, {"t": "pick", "q": "어떤 것일까? “사람을 죽이면 사형, 도둑질하면 노비가 되었던 고조선의 법”", "opts": ["8조법", "경국대전", "노비안검법"], "a": "8조법", "ok": "맞아! 고조선의 8조법이야."}, {"t": "pick", "q": "어떤 것일까? “부여에서 추수를 마치고 하늘에 지낸 제사”", "opts": ["영고", "동맹", "무천"], "a": "영고", "ok": "정답! 부여의 영고야."}, {"t": "order", "q": "시대 순서대로 눌러 줘!", "items": [["구석기 시대", "약 70만 년 전"], ["신석기 시대", "기원전 8000년경"], ["청동기 시대", "기원전 2000년경"], ["철기 시대", "기원전 5세기경"]], "ok": "완벽해!"}, {"t": "order", "q": "고조선 이야기, 순서대로 눌러 줘!", "items": [["고조선 건국", "기원전 2333년"], ["위만이 왕이 됨", "기원전 194년"], ["고조선 멸망", "기원전 108년"]], "ok": "훌륭해! 시간 여행 완주!"}]});
 
 
 const NO=['어? 다시 생각해 볼까?','음… 그건 아닌 것 같아!','아깝다! 한 번 더!'];
@@ -355,7 +356,7 @@ function tone(fs,d=.12,type='triangle',vol=.12){if(mute)return;try{AC=AC||new (w
 const sOk=()=>tone([660,880,1100]),sNo=()=>tone([220,180],.18,'sawtooth',.06),sWin=()=>tone([523,659,784,1046,1318],.16);
 
 /* ---------- 화면 ---------- */
-function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+function show(id){$$('.combo,.burst').forEach(x=>x.remove());$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
 function warp(fn){const w=$('#warp');w.classList.add('on');tone([300,400,500,650,800],.1,'sine',.07);setTimeout(()=>{fn();w.classList.remove('on')},900)}
 function teamsHtml(){return S.tn===1?`<span class="cur">내 별 ★${S.sc[0]}</span>`:Array.from({length:S.tn},(_,i)=>`<span class="${i===S.turn?'cur':''}">${i+1}팀 ★${S.sc[i]}</span>`).join('')}
 function modeBtns(){$('#modeBtns').innerHTML=[1,2,3,4].map(n=>`<button class="btn ${S.tn===n?'sel':''}" data-tn="${n}">${n===1?'혼자 하기':n+'팀 대항전'}</button>`).join('')}
@@ -381,7 +382,7 @@ function startStage(i){const s=STAGES[i];
  show('play');$('#hImg').src=`img/${img(s)}.jpg`;$('#hNm').textContent=s.host;$('#pStage').textContent=s.n;
  renderQ()}
 function bar(){const s=STAGES[R.si];
- $('#pDots').innerHTML=s.boss?'':R.qs.map((_,i)=>`<i class="${i<R.qi?'f':i===R.qi?'c':''}"></i>`).join('');
+ $('#pDots').innerHTML=R.qs.map((_,i)=>`<i class="${i<R.qi?'f':i===R.qi?'c':''}"></i>`).join('');
  $('#pHearts').innerHTML=S.tn===1?[0,1,2].map(i=>`<b class="${i<R.hearts?'':'lost'}"><svg viewBox="0 0 24 22" width="26" height="24"><path d="M12 21L2.5 11.5A5.6 5.6 0 0 1 12 3.6A5.6 5.6 0 0 1 21.5 11.5Z" fill="currentColor"/></svg></b>`).join(''):'';
  $('#pTeams').innerHTML=teamsHtml()}
 function say(t,c=''){const el=$('#say');el.className='say '+c;el.innerHTML=t}

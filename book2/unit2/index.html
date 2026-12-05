@@ -318,6 +318,7 @@ const STAGES=[
  {k:'base',n:'마지막 관문',t:'조선 전기 총정리',host:'똑똑이',boss:1,hello:'마지막 관문! 60초 안에 인물 카드를 알맞은 시기로 보내 줘. 준비됐지?',reward:[],qs:[{t:'boss'}]}];
 const ERAN=['조선 건국','나라의 발전','임진왜란','두 번의 호란'];
 const BOSS={say:'인물 카드를 알맞은 시기 문으로 보내 줘!'};const DGN='인물 도감';
+/*FINAL*/Object.assign(STAGES[STAGES.length-1],{hello:'마지막 관문! 설명을 듣고 사건을 찾고, 일어난 순서대로 맞춰 줘. 하트를 지켜라!',qs:[{"t": "pick", "q": "어떤 사건일까? “1446년 세종이 우리 글자를 널리 알렸어요.”", "opts": ["훈민정음 반포", "경국대전 완성", "한양 천도"], "a": "훈민정음 반포", "ok": "맞아! 훈민정음 반포야."}, {"t": "pick", "q": "어떤 사건일까? “이순신이 학 날개 모양으로 왜군을 둘러싸 크게 이겼어요.”", "opts": ["한산도 대첩", "명량 해전", "귀주 대첩"], "a": "한산도 대첩", "ok": "정답! 한산도 대첩이야."}, {"t": "pick", "q": "어떤 사건일까? “1636년 청이 쳐들어와 인조가 남한산성으로 피했어요.”", "opts": ["병자호란", "정묘호란", "임진왜란"], "a": "병자호란", "ok": "맞아! 병자호란이야."}, {"t": "pick", "q": "어떤 것일까? “성종 때 완성한, 나라를 다스리는 기본 법전”", "opts": ["경국대전", "훈민정음", "팔만대장경"], "a": "경국대전", "ok": "정답! 경국대전이야."}, {"t": "order", "q": "조선 전기, 순서대로!", "items": [["조선 건국", "1392년"], ["한양 천도", "1394년"], ["훈민정음 반포", "1446년"], ["경국대전 완성", "1485년"]], "ok": "완벽해!"}, {"t": "order", "q": "전쟁의 시대, 순서대로!", "items": [["임진왜란 시작", "1592년 4월"], ["한산도 대첩", "1592년 7월"], ["정묘호란", "1627년"], ["병자호란", "1636년"]], "ok": "훌륭해!"}]});
 
 
 const NO=['어? 다시 생각해 볼까?','음… 그건 아닌 것 같아!','아깝다! 한 번 더!'];
@@ -336,7 +337,7 @@ function tone(fs,d=.12,type='triangle',vol=.12){if(mute)return;try{AC=AC||new (w
 const sOk=()=>tone([660,880,1100]),sNo=()=>tone([220,180],.18,'sawtooth',.06),sWin=()=>tone([523,659,784,1046,1318],.16);
 
 /* ---------- 화면 ---------- */
-function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+function show(id){$$('.combo,.burst').forEach(x=>x.remove());$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
 function warp(fn){const w=$('#warp');w.classList.add('on');tone([300,400,500,650,800],.1,'sine',.07);setTimeout(()=>{fn();w.classList.remove('on')},900)}
 function teamsHtml(){return S.tn===1?`<span class="cur">내 별 ★${S.sc[0]}</span>`:Array.from({length:S.tn},(_,i)=>`<span class="${i===S.turn?'cur':''}">${i+1}팀 ★${S.sc[i]}</span>`).join('')}
 function modeBtns(){$('#modeBtns').innerHTML=[1,2,3,4].map(n=>`<button class="btn ${S.tn===n?'sel':''}" data-tn="${n}">${n===1?'혼자 하기':n+'팀 대항전'}</button>`).join('')}
@@ -362,7 +363,7 @@ function startStage(i){const s=STAGES[i];
  show('play');$('#hImg').src=`img/${img(s)}.jpg`;$('#hNm').textContent=s.host;$('#pStage').textContent=s.n;
  renderQ()}
 function bar(){const s=STAGES[R.si];
- $('#pDots').innerHTML=s.boss?'':R.qs.map((_,i)=>`<i class="${i<R.qi?'f':i===R.qi?'c':''}"></i>`).join('');
+ $('#pDots').innerHTML=R.qs.map((_,i)=>`<i class="${i<R.qi?'f':i===R.qi?'c':''}"></i>`).join('');
  $('#pHearts').innerHTML=S.tn===1?[0,1,2].map(i=>`<b class="${i<R.hearts?'':'lost'}"><svg viewBox="0 0 24 22" width="26" height="24"><path d="M12 21L2.5 11.5A5.6 5.6 0 0 1 12 3.6A5.6 5.6 0 0 1 21.5 11.5Z" fill="currentColor"/></svg></b>`).join(''):'';
  $('#pTeams').innerHTML=teamsHtml()}
 function say(t,c=''){const el=$('#say');el.className='say '+c;el.innerHTML=t}
