@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>똑똑 역사 게임 · 한국사 · 세계사</title>
+<title>한우리 역사 탐험대 · 한국사 · 세계사</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -11,28 +11,30 @@
 *{box-sizing:border-box}
 
 body{margin:0;min-height:100vh;background:#3a2716;font:clamp(15px,min(1.3vw,2.4vh),22px)/1.5 'Gowun Dodum',sans-serif;color:#f2f0e7;display:flex;padding:clamp(6px,1vw,12px)}
-.board{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(14px,3vh,34px);border:clamp(8px,1vw,14px) solid #7b502c;border-radius:14px;background:radial-gradient(60% 50% at 20% 30%,rgba(255,255,255,.05),transparent 70%),#21372d;box-shadow:inset 0 0 90px rgba(0,0,0,.38);padding:clamp(18px,4vw,56px);text-align:center}
+.board{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(10px,2.2vh,30px);border:clamp(8px,1vw,14px) solid #7b502c;border-radius:14px;background:radial-gradient(60% 50% at 20% 30%,rgba(255,255,255,.05),transparent 70%),#21372d;box-shadow:inset 0 0 90px rgba(0,0,0,.38);padding:clamp(14px,3vh,48px) clamp(18px,4vw,56px);text-align:center}
 h1{word-break:keep-all;font-family:'Gaegu',cursive;font-weight:700;font-size:clamp(36px,min(5vw,8vh),78px);line-height:1.05;margin:0}
 h1 em{font-style:normal;color:#f6d56c}
 .sub{font-family:'Gaegu',cursive;font-weight:700;color:rgba(242,240,231,.7);font-size:1.3em;margin:0}
 .pick{display:flex;gap:clamp(16px,3vw,48px);flex-wrap:wrap;justify-content:center;width:100%}
-.door{flex:0 1 420px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(16px,2.5vw,30px) clamp(14px,2vw,26px);border:4px solid var(--c);border-radius:28px;background:rgba(255,255,255,.04);color:inherit;text-decoration:none;box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform .2s,background .2s}
+.door{flex:0 1 420px;display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1vh,10px);padding:clamp(10px,2vh,26px) clamp(14px,2vw,26px);border:4px solid var(--c);border-radius:28px;background:rgba(255,255,255,.04);color:inherit;text-decoration:none;box-shadow:0 8px 0 rgba(0,0,0,.28);transition:transform .2s,background .2s}
 .door:hover,.door:focus-visible{transform:translateY(-8px) rotate(-1deg);background:rgba(255,255,255,.1);outline:0}
-.door .pic{width:clamp(130px,min(20vw,30vh),240px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid #f4f1ea;background:#fff;animation:float 3s ease-in-out infinite}
+.door .pic{width:clamp(110px,min(18vw,23vh),230px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid #f4f1ea;background:#fff;animation:float 3s ease-in-out infinite}
 .door:nth-child(2) .pic{animation-delay:-1.5s}
 .door .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 @keyframes float{50%{transform:translateY(-10px)}}
-.door b{font-family:'Gaegu',cursive;font-size:clamp(34px,min(4vw,6.5vh),60px);line-height:1;color:var(--c)}
+.door b{font-family:'Gaegu',cursive;font-size:clamp(30px,min(4vw,5.6vh),58px);line-height:1;color:var(--c)}
 .door .who{font-family:'Gaegu',cursive;font-weight:700;font-size:1.25em}
 .door small{color:rgba(242,240,231,.7);line-height:1.4}
 .door .go{margin-top:4px;font-family:'Gaegu',cursive;font-weight:700;font-size:1.4em;background:var(--c);color:#2b221d;border-radius:99px;padding:.15em 1.4em;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.ask{font-family:'Gaegu',cursive;font-weight:700;font-size:1.5em;margin:-.4em 0 0}
 .foot{color:rgba(242,240,231,.5);font-size:.85em;margin:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body><main class="board">
- <p class="sub">한우리 안산단원지부</p>
- <h1>오늘은 어디로 <em>여행</em>할까?</h1>
+ <p class="sub">한국사 · 세계사 도장 깨기</p>
+ <h1>한우리 <em>역사 탐험대</em></h1>
+ <p class="ask">오늘은 어디로 여행할까?</p>
  <div class="pick">
   <a class="door" href="korea/" style="--c:#f6d56c">
    <div class="pic"><img src="unit1/img/base.jpg" alt="똑똑이"></div>
